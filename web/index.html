@@ -27,6 +27,7 @@
     <button class="btn primary" id="btnConnect">Conectar</button>
     <button class="btn ghost" id="btnSim" title="Testar a interface sem o pedal">Simular</button>
   </div>
+  <label class="lang" title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><select id="lang" aria-label="Idioma" data-i18n-skip></select></label>
   <!-- só no app do Windows (janela sem barra de título): minimizar e fechar -->
   <div class="winctl" id="winctl" hidden>
     <button class="wbtn" id="winMin" aria-label="Minimizar" title="Minimizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
@@ -48,7 +49,7 @@
   <!-- EDITOR -->
   <section class="tab" role="tabpanel" aria-labelledby="tb-editor" id="tab-editor">
     <div class="bar">
-      <span class="offline" id="offline"><b>Pedal desconectado.</b> Os timbres ficam no app e vão para o pedal quando conectar.</span>
+      <span class="offline" id="offline" data-i18n><b>Pedal desconectado.</b> Os timbres ficam no app e vão para o pedal quando conectar.</span>
       <span class="dirty" id="dirty" hidden>alterações não salvas</span>
       <div class="actions">
         <button class="btn" id="btnRead">Ler do pedal</button>
@@ -87,7 +88,7 @@
         </div>
       </div>
     </div>
-    <p class="hint center">Clique no footswitch para escolher o preset (ou teclas <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>) e na luz acima dele para ligar/desligar o bloco.
+    <p class="hint center" data-i18n>Clique no footswitch para escolher o preset (ou teclas <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>) e na luz acima dele para ligar/desligar o bloco.
       Knobs: arraste, use a roda do mouse ou clique no valor para digitar.</p>
 
     <div class="details">
@@ -125,7 +126,7 @@
       <header class="shelf-head">
         <div>
           <h2 id="deckTitle">Monte sua pedaleira</h2>
-          <p class="hint">Arraste um pedal da prateleira para a tábua, ou toque num espaço vazio para escolher. A pedaleira inteira vira o <b id="deckSlot">Preset A</b>, ao vivo no pedal.</p>
+          <p class="hint" data-i18n>Arraste um pedal da prateleira para a tábua, ou toque num espaço vazio para escolher. A pedaleira inteira vira o <b id="deckSlot">Preset A</b>, ao vivo no pedal.</p>
         </div>
         <div class="deck-tools">
           <span class="deck-state" id="deckState" role="status"></span>
@@ -141,7 +142,7 @@
       <header class="shelf-head">
         <div>
           <h2 id="shelfTitle">Clássicos do rock</h2>
-          <p class="hint">Pise num pedal para levar o <b id="shelfSlot">Preset A</b> perto do som dele, ou arraste para a pedaleira acima para combinar. É uma aproximação feita com os blocos da CUBE, não o circuito original.</p>
+          <p class="hint" data-i18n>Pise num pedal para levar o <b id="shelfSlot">Preset A</b> perto do som dele, ou arraste para a pedaleira acima para combinar. É uma aproximação feita com os blocos da CUBE, não o circuito original.</p>
         </div>
         <div class="shelf-tools">
           <button class="cmp" id="btnCompare" aria-pressed="true" hidden aria-label="Comparar antes e depois, ao vivo no pedal">
@@ -170,7 +171,7 @@
   <!-- GABINETES: IR própria nos IR CAB 1–8 -->
   <section class="tab" role="tabpanel" aria-labelledby="tb-cabs" id="tab-cabs" hidden>
     <div class="bar">
-      <p class="hint" id="irIntro">Cada knob <b>IR CAB</b> de 1 a 8 toca uma resposta de caixa (IR) guardada no pedal. Aqui você troca qualquer uma por um arquivo <b>.wav</b> seu.
+      <p class="hint" id="irIntro" data-i18n>Cada knob <b>IR CAB</b> de 1 a 8 toca uma resposta de caixa (IR) guardada no pedal. Aqui você troca qualquer uma por um arquivo <b>.wav</b> seu.
         Antes de gravar, o app guarda a IR original e dá para voltar a ela.</p>
       <div class="actions">
         <button class="btn" id="irExport" title="Arquivo com os originais guardados (para guardar fora do app)">Baixar backup</button>

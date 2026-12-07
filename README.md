@@ -44,6 +44,15 @@ inteiro (knobs, cores, pedais, timbres e afinações).
 </tr>
 </table>
 
+## Versão web e idiomas
+
+A interface também roda direto no navegador (Chrome ou Edge, por causa do Web MIDI com SysEx):
+**https://lucanenni.github.io/aurora-rig/**. Está em português, inglês e italiano: o idioma segue o do
+navegador e pode ser trocado no seletor do topo (as traduções ficam em `web/i18n-dict.js`).
+
+> *Web version (English / Italiano): open the link above in Chrome or Edge, connect the pedal via USB and click
+> Connect. The language follows your browser and can be changed from the selector in the header.*
+
 ## Como usar
 
 1. Baixe o `AuroraRIG.exe` na página de **Releases**.

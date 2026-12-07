@@ -831,3 +831,9 @@ body[data-model="acoustic"] .pedal { --accent: #ffe39a; }
 .wbtn:hover { background: var(--panel-2); color: var(--text); }
 .wbtn.close:hover { background: #c42b1c; color: #fff; }
 @media (max-width: 900px) { .winctl { position: absolute; top: var(--s2); right: var(--s2); border: 0; } }
+
+/* ------------------------------------------------------------------ idioma */
+.lang { display: inline-flex; align-items: center; gap: var(--s1); color: var(--muted); }
+.lang svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.lang select { height: 36px; padding: 0 var(--s1); cursor: pointer; }
+@media (max-width: 720px) { .lang { margin-left: auto; } }

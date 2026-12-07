@@ -3,6 +3,7 @@
 // aproximações próprias, de fase mínima, 512 pontos a 48 kHz. Nomes e desenhos são próprios;
 // o gabinete de referência aparece só como descrição ("estilo …").
 import { IR_SR, IR_SAMPLES } from "./ir.js";
+import { t } from "./i18n.js";
 
 // ---------------------------------------------------------------- FFT (radix 2, in-place)
 function fft(re, im, inverse = false) {
@@ -178,7 +179,7 @@ export function cabSvg(c, uid = c.id) {
   const tolex = L.tweed ? `url(#tw-${uid})` : L.tolex;
   const corners = L.corners ? [[4, c.slant ? 14 : 4], [W - 4, 4], [4, H - 4], [W - 4, H - 4]]
     .map(([x, y]) => `<rect x="${x - (x < W / 2 ? 0 : 14)}" y="${y - (y < H / 2 ? 0 : 14)}" width="14" height="14" rx="3" fill="#c9ccd1" stroke="#6b6f76" stroke-width="1"/>`).join("") : "";
-  return `<svg class="cabsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Desenho de gabinete ${c.size}">
+  return `<svg class="cabsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("Desenho de gabinete {size}", { size: c.size })}">
     <defs>
       <pattern id="bw-${uid}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#d9cfb4"/><path d="M0 1.5h3M3 4.5h3M1.5 0v3M4.5 3v3" stroke="#a89c7c" stroke-width="1.2"/></pattern>
       <pattern id="sp-${uid}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#2b2b2b"/><circle cx="1" cy="1" r=".7" fill="#bdbdbd"/><circle cx="3" cy="3" r=".5" fill="#8a8a8a"/></pattern>

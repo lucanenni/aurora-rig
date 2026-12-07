@@ -35,18 +35,18 @@
 </header>
 
 <nav class="tabs" role="tablist">
-  <button role="tab" data-tab="editor" aria-selected="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Editor</button>
-  <button role="tab" data-tab="board"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/><circle cx="6.5" cy="15" r="1.5"/><circle cx="17.5" cy="15" r="1.5"/></svg>Pedaleira</button>
-  <button role="tab" data-tab="library"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM11 4h4v16h-4z"/><path d="M17 5l3 .8-3.8 14.4-3-.8"/></svg>Biblioteca</button>
-  <button role="tab" data-tab="cabs"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="12" r="3.5"/><circle cx="17" cy="9" r="1.5"/><circle cx="17" cy="15" r="1.5"/></svg>Gabinetes</button>
-  <button role="tab" data-tab="tuner"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-6"/><circle cx="12" cy="16" r="1.2"/></svg>Afinador</button>
-  <button role="tab" data-tab="backup"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/><path d="M12 8v4l3 2"/></svg>Backup</button>
-  <button role="tab" data-tab="log"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l4 4-4 4M11 17h8"/></svg>Log MIDI</button>
+  <button role="tab" id="tb-editor" aria-controls="tab-editor" data-tab="editor" aria-selected="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Editor</button>
+  <button role="tab" id="tb-board" aria-controls="tab-board" data-tab="board"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/><circle cx="6.5" cy="15" r="1.5"/><circle cx="17.5" cy="15" r="1.5"/></svg>Pedaleira</button>
+  <button role="tab" id="tb-library" aria-controls="tab-library" data-tab="library"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM11 4h4v16h-4z"/><path d="M17 5l3 .8-3.8 14.4-3-.8"/></svg>Biblioteca</button>
+  <button role="tab" id="tb-cabs" aria-controls="tab-cabs" data-tab="cabs"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="12" r="3.5"/><circle cx="17" cy="9" r="1.5"/><circle cx="17" cy="15" r="1.5"/></svg>Gabinetes</button>
+  <button role="tab" id="tb-tuner" aria-controls="tab-tuner" data-tab="tuner"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-6"/><circle cx="12" cy="16" r="1.2"/></svg>Afinador</button>
+  <button role="tab" id="tb-backup" aria-controls="tab-backup" data-tab="backup"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/><path d="M12 8v4l3 2"/></svg>Backup</button>
+  <button role="tab" id="tb-log" aria-controls="tab-log" data-tab="log"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l4 4-4 4M11 17h8"/></svg>Log MIDI</button>
 </nav>
 
 <main>
   <!-- EDITOR -->
-  <section class="tab" id="tab-editor">
+  <section class="tab" role="tabpanel" aria-labelledby="tb-editor" id="tab-editor">
     <div class="bar">
       <span class="offline" id="offline"><b>Pedal desconectado.</b> Os timbres ficam no app e vão para o pedal quando conectar.</span>
       <span class="dirty" id="dirty" hidden>alterações não salvas</span>
@@ -103,7 +103,7 @@
   </section>
 
   <!-- PEDALEIRA: cada bloco da CUBE Baby como um pedal, na ordem fixa do aparelho -->
-  <section class="tab" id="tab-board" hidden>
+  <section class="tab" role="tabpanel" aria-labelledby="tb-board" id="tab-board" hidden>
     <div class="bar">
       <div class="seg picks" id="picks" role="radiogroup" aria-label="Preset">
         <button role="radio" data-pick="A">Preset A</button>
@@ -155,7 +155,7 @@
   </section>
 
   <!-- BIBLIOTECA -->
-  <section class="tab" id="tab-library" hidden>
+  <section class="tab" role="tabpanel" aria-labelledby="tb-library" id="tab-library" hidden>
     <div class="bar">
       <input class="search" id="libSearch" type="search" placeholder="Buscar timbre (ex.: blues, metal, slap)" aria-label="Buscar timbre">
       <div class="actions">
@@ -168,7 +168,7 @@
   </section>
 
   <!-- GABINETES: IR própria nos IR CAB 1–8 -->
-  <section class="tab" id="tab-cabs" hidden>
+  <section class="tab" role="tabpanel" aria-labelledby="tb-cabs" id="tab-cabs" hidden>
     <div class="bar">
       <p class="hint" id="irIntro">Cada knob <b>IR CAB</b> de 1 a 8 toca uma resposta de caixa (IR) guardada no pedal. Aqui você troca qualquer uma por um arquivo <b>.wav</b> seu.
         Antes de gravar, o app guarda a IR original e dá para voltar a ela.</p>
@@ -195,7 +195,7 @@
   </section>
 
   <!-- AFINADOR -->
-  <section class="tab" id="tab-tuner" hidden>
+  <section class="tab" role="tabpanel" aria-labelledby="tb-tuner" id="tab-tuner" hidden>
     <div class="tuner">
       <div class="tuner-controls">
         <label>Entrada <select id="tunInput"><option value="">Padrão do sistema</option></select></label>
@@ -214,7 +214,7 @@
   </section>
 
   <!-- BACKUP -->
-  <section class="tab" id="tab-backup" hidden>
+  <section class="tab" role="tabpanel" aria-labelledby="tb-backup" id="tab-backup" hidden>
     <div class="bar">
       <p class="hint">Um backup do banco (A, B, C) é feito ao conectar e antes de cada gravação. Ficam os 30 mais recentes.</p>
       <div class="actions">
@@ -225,7 +225,7 @@
   </section>
 
   <!-- LOG -->
-  <section class="tab" id="tab-log" hidden>
+  <section class="tab" role="tabpanel" aria-labelledby="tb-log" id="tab-log" hidden>
     <div class="bar">
       <div class="ports">
         <label>Entrada <select id="portIn"></select></label>
@@ -244,7 +244,7 @@
     <menu><button value="cancel" class="btn">Cancelar</button><button value="ok" class="btn primary" id="dlgOk">Confirmar</button></menu>
   </form>
 </dialog>
-<div class="irbusy" id="irBusy" hidden role="alertdialog" aria-modal="true" aria-labelledby="irBusyTitle">
+<div class="irbusy" id="irBusy" hidden role="alertdialog" aria-modal="true" aria-labelledby="irBusyTitle" tabindex="-1">
   <div class="irbusy-box">
     <h3 id="irBusyTitle">Gravando</h3>
     <p id="irBusyStep" aria-live="polite"></p>

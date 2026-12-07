@@ -217,7 +217,11 @@ export function decodeMessage(sysex) {
 // ---------------------------------------------------------------- presets
 export const clamp = (name, v) => Math.max(0, Math.min(PARAM_MAX[name], Math.round(Number(v) || 0)));
 export const clampParams = (p) => Object.fromEntries(PARAMS.map((n) => [n, clamp(n, p?.[n] ?? 0)]));
-export const liveAddress = (slot, name) => LIVE_BASE + SLOTS.indexOf(slot) * SLOT_BYTES + PARAMS.indexOf(name);
+export function liveAddress(slot, name) {
+  const s = SLOTS.indexOf(slot), k = PARAMS.indexOf(name);
+  if (s < 0 || k < 0) throw new Error(`endereço ao vivo inválido (${slot}, ${name})`);
+  return LIVE_BASE + s * SLOT_BYTES + k;
+}
 
 export function decodeBank(data) {
   if (data.length !== BANK_BYTES) throw new Error(`banco precisa ter ${BANK_BYTES} bytes (veio ${data.length})`);
@@ -230,7 +234,7 @@ export function decodeBank(data) {
 
 /** Monta os 48 bytes preservando os bytes 13–15 de cada slot (não documentados). */
 export function encodeBank(slots, baseRaw) {
-  const out = baseRaw ? Uint8Array.from(baseRaw) : new Uint8Array(BANK_BYTES);
+  const out = baseRaw?.length === BANK_BYTES ? Uint8Array.from(baseRaw) : new Uint8Array(BANK_BYTES);
   SLOTS.forEach((s, i) => {
     const p = clampParams(slots[s]);
     PARAMS.forEach((n, k) => { out[i * SLOT_BYTES + k] = p[n]; });

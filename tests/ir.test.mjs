@@ -63,3 +63,22 @@ assert.ok(IR.sameBytes(IR.fromB64(IR.toB64(rebuilt)), rebuilt));
 
 assert.throws(() => IR.decodeWav(new Uint8Array(60)), /WAV/);
 console.log("ok — IR: setor, bloco ao vivo, WAV, reamostragem e corte conferidos");
+
+// ---- revisão de 07/12: WAV com NaN/Inf, IR pouco maior que 512 e cabeçalho com lixo
+{
+  const IRm = await import("../web/ir.js");
+  const s = new Float32Array(600); s[0] = 1; s[3] = NaN; s[5] = Infinity; s[519] = 0.5;
+  const wav = IRm.encodeWav(s.subarray(0, 520));
+  const dec = IRm.decodeWav(wav);
+  if (!dec.samples.every(Number.isFinite)) throw new Error("NaN/Inf passaram pelo decodeWav");
+  const prep = IRm.prepareIr(dec);
+  if (!prep.samples.every(Number.isFinite)) throw new Error("prepareIr devolveu NaN");
+  if (!prep.cut) throw new Error("IR de 520 amostras deveria ser marcada como cortada");
+  if (Math.abs(prep.samples[511]) > 1e-6) throw new Error("corte sem suavização");
+  let threw = false; try { IRm.buildSector(new Float32Array(512).fill(NaN)); } catch { threw = true; }
+  if (!threw) throw new Error("buildSector aceitou NaN");
+  const lixo = new Uint8Array(4096).fill(0x7f); lixo.set([9, 9, 9, 9], 0);
+  const ps = IRm.parseSector(lixo);
+  if (ps.volume !== 0.5 || ps.presence.join() !== "1,0,0,0") throw new Error("cabeçalho com lixo foi aceito");
+  console.log("ok — IR: NaN/Inf, corte de IR pouco maior e cabeçalho com lixo");
+}

@@ -56,7 +56,7 @@ export class CubeClient extends EventTarget {
     this.output?.close?.();
     const was = !!this.input;
     this.input = this.output = null;
-    this.waiters.splice(0).forEach((w) => w.reject(new Error("desconectado")));
+    this.waiters.splice(0).forEach((w) => { clearTimeout(w.timer); w.reject(new Error("desconectado")); });
     if (was) this.dispatchEvent(new CustomEvent("disconnected", { detail: reason }));
   }
 
@@ -81,15 +81,22 @@ export class CubeClient extends EventTarget {
 
   /** Coloca na fila: envia e espera a resposta que `match` aceitar. */
   exchange(bytes, label, match, timeoutMs = 1500) {
-    const run = () => new Promise((resolve, reject) => {
-      const w = { match, resolve, reject };
-      w.timer = setTimeout(() => {
-        this.waiters.splice(this.waiters.indexOf(w), 1);
-        reject(new Error(`o pedal não respondeu (${label})`));
-      }, timeoutMs);
-      this.waiters.push(w);
-      try { this.send(bytes, label); } catch (e) { clearTimeout(w.timer); this.waiters.pop(); reject(e); }
-    });
+    const drop = (w) => { const i = this.waiters.indexOf(w); if (i >= 0) this.waiters.splice(i, 1); };
+    const run = async () => {
+      // Depois de um "não respondeu", o ack atrasado ainda pode chegar. Os acks não dizem a que pedido
+      // respondem: espera um pouco para que ele chegue sem dono e seja descartado, em vez de confirmar o próximo.
+      if (this.desync) { this.desync = false; await sleep(600); }
+      return new Promise((resolve, reject) => {
+        const w = { match, resolve, reject };
+        w.timer = setTimeout(() => {
+          drop(w);
+          this.desync = true;
+          reject(new Error(`o pedal não respondeu (${label})`));
+        }, timeoutMs);
+        this.waiters.push(w);
+        try { this.send(bytes, label); } catch (e) { clearTimeout(w.timer); drop(w); reject(e); }
+      });
+    };
     const p = this.chain.then(run, run);
     this.chain = p.catch(() => {});
     return p;
@@ -100,10 +107,15 @@ export class CubeClient extends EventTarget {
       (m) => (m.kind === "identity-response" && m.env.checksumValid ? m.name : undefined));
   }
 
-  readMemory(mem, addr, len) {
+  /** Lê e só aceita a resposta íntegra (checksum certo e o tamanho pedido): ela pode virar backup ou base de gravação. */
+  async readMemory(mem, addr, len) {
     if (len > P.MAX_READ_BYTES) throw new Error(`leitura limitada a ${P.MAX_READ_BYTES} bytes`);
-    return this.exchange(P.readRequest(mem, addr, len), `read ${mem}:${addr.toString(16)}+${len}`,
-      (m) => (m.kind === "read-response" && m.memory === mem && m.address === addr ? m.data : undefined));
+    const r = await this.exchange(P.readRequest(mem, addr, len), `read ${mem}:${addr.toString(16)}+${len}`,
+      (m) => (m.kind === "read-response" && m.memory === mem && m.address === addr
+        ? (m.env.checksumValid && m.data.length === len ? m.data : new Error("a leitura chegou corrompida; tente de novo"))
+        : undefined));
+    if (r instanceof Error) throw r;
+    return r;
   }
 
   /** Escreve e espera o ack. O ack "recusado" às vezes vem mesmo com o valor aplicado — por isso não lançamos erro. */
@@ -146,9 +158,16 @@ export class CubeClient extends EventTarget {
     if (sector.length !== IR.IR_SECTOR) throw new Error("setor precisa ter 4096 bytes");
     const base = IR.irAddress(cab);
     const steps = IR.IR_SECTOR / IR.IR_WRITE_CHUNK;
+    this.flashing = true;
+    try {
+    await this.identify(); // resposta única: garante que nenhum ack antigo confirme o apagamento
     onProgress?.("apagando", 0);
     await this.erase(IR.IR_ROM_MEMORY, base);
     await sleep(300);
+    // A flash só grava sobre setor apagado (tudo 0xFF). Se o apagamento não aconteceu, para aqui:
+    // o gabinete que estava lá continua inteiro.
+    const head = await this.readMemory(IR.IR_ROM_MEMORY, base, P.MAX_READ_BYTES);
+    if (!head.every((b) => b === 0xff)) throw new Error("o pedal não apagou o gabinete; nada foi gravado");
     for (let o = 0, n = 0; o < IR.IR_SECTOR; o += IR.IR_WRITE_CHUNK, n++) {
       await this.writeMemory(IR.IR_ROM_MEMORY, base + o, Array.from(sector.subarray(o, o + IR.IR_WRITE_CHUNK)), 3000);
       onProgress?.("gravando", (n + 1) / steps);
@@ -157,6 +176,7 @@ export class CubeClient extends EventTarget {
     await sleep(300);
     const back = await this.readIrSector(cab, (f) => onProgress?.("conferindo", f));
     return IR.sameBytes(back, sector);
+    } finally { this.flashing = false; }
   }
 
   /** Toca a IR na RAM do pedal, sem gravar (some ao trocar de gabinete ou desligar). */
@@ -182,11 +202,13 @@ export class CubeClient extends EventTarget {
   }
 
   writeLive(slot, name, value) {
+    if (this.flashing) return Promise.reject(new Error("espere terminar a gravação do gabinete"));
     return this.writeMemory(P.LIVE_MEMORY, P.liveAddress(slot, name), [P.clamp(name, value)]);
   }
 
   /** Grava os 48 bytes na memória persistente, espelha o slot ativo na RAM ao vivo e confere lendo de volta. */
   async saveBank(bytes, liveSlot) {
+    if (bytes.length !== P.BANK_BYTES) throw new Error(`banco precisa ter ${P.BANK_BYTES} bytes`);
     await this.writeMemory(P.BANK_MEMORY, P.BANK_ADDRESS, Array.from(bytes), 5000);
     await sleep(250);
     const i = P.SLOTS.indexOf(liveSlot);
@@ -197,7 +219,7 @@ export class CubeClient extends EventTarget {
     await sleep(250);
     for (let attempt = 0; attempt < 2; attempt++) {
       const back = await this.readMemory(P.BANK_MEMORY, P.BANK_ADDRESS, P.BANK_BYTES);
-      if (back.every((b, j) => b === bytes[j])) return true;
+      if (back.length === bytes.length && back.every((b, j) => b === bytes[j])) return true;
       await sleep(250);
     }
     return false;

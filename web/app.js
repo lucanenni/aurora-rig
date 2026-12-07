@@ -9,7 +9,10 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const store = {
   get: (k, d) => { try { return JSON.parse(localStorage.getItem("cc." + k)) ?? d; } catch { return d; } },
-  set: (k, v) => localStorage.setItem("cc." + k, JSON.stringify(v)),
+  set: (k, v) => {
+    try { localStorage.setItem("cc." + k, JSON.stringify(v)); }
+    catch { if (!store.warned) { store.warned = true; toast("Sem espaço para guardar no app. Exporte a biblioteca e apague backups antigos.", true); } }
+  },
 };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const pct = (v, max) => `${Math.round((v / max) * 100)}%`;
@@ -26,7 +29,7 @@ const state = {
 P.useModel(state.model);
 let DEFAULT = P.defaultsFor(state.model);
 const defaultBank = () => {
-  const d = P.defaultsFor("guitar");
+  const d = P.defaultsFor(state.model);
   return { A: { ...d }, B: { ...d, type: 3, gain: 4 }, C: { ...d, type: 6, gain: 6 } };
 };
 state.edit = store.get("edit", null) || defaultBank();
@@ -42,6 +45,8 @@ function toast(msg, opts = {}) {
   const t = $("#toast");
   $(".msg", t).textContent = msg;
   t.classList.toggle("err", kind === "err");
+  t.setAttribute("role", kind === "err" ? "alert" : "status"); // erro é anunciado na hora pelo leitor de tela
+  t.setAttribute("aria-live", kind === "err" ? "assertive" : "polite");
   t.classList.toggle("ok", kind === "ok");
   const act = $("#toastAct");
   act.hidden = !action;
@@ -58,8 +63,10 @@ $("#toast").addEventListener("pointerleave", () => (toastTimer = setTimeout(hide
 
 // Diálogo com animação de saída mais curta que a de entrada.
 // buttons: [{ value, label, primary }] — o padrão é Cancelar + Confirmar.
+let askSeq = 0;
 function ask(title, html, okText = "Confirmar", buttons) {
   const d = $("#dlg");
+  const seq = ++askSeq;
   $("#dlgTitle").textContent = title;
   $("#dlgBody").innerHTML = html;
   const list = buttons || [{ value: "cancel", label: "Cancelar" }, { value: "ok", label: okText, primary: true }];
@@ -67,16 +74,33 @@ function ask(title, html, okText = "Confirmar", buttons) {
   d.returnValue = "";
   d.classList.remove("closing");
   d.showModal();
-  ($("input", d) || $("menu .primary", d))?.focus();
+  ($("input:checked", d) || $("input", d) || $("menu .primary", d))?.focus();
   return new Promise((resolve) => {
     const finish = (value) => {
       d.classList.add("closing");
-      setTimeout(() => { d.close(value); d.classList.remove("closing"); }, 130);
+      // só fecha se nenhum outro diálogo foi aberto nesse meio-tempo
+      setTimeout(() => { if (seq === askSeq) { d.close(value); d.classList.remove("closing"); } }, 130);
       resolve(buttons ? value : value === "ok" ? d : null);
     };
     $("form", d).onsubmit = (e) => { e.preventDefault(); finish(e.submitter?.value || "ok"); };
     d.oncancel = (e) => { e.preventDefault(); finish("cancel"); };
+    // Enter num campo confirma (sem isto o navegador usaria o primeiro botão, que é Cancelar)
+    d.onkeydown = (e) => {
+      if (e.key !== "Enter" || e.target.tagName !== "INPUT") return;
+      const pri = $("menu .primary", d);
+      if (pri) { e.preventDefault(); pri.click(); }
+    };
   });
+}
+
+// Uma operação com o pedal por vez (salvar, ler, ouvir ou gravar IR): o MIDI é uma fila só.
+let opRunning = 0;
+const pedalBusy = () => opRunning > 0 || !$("#irBusy").hidden;
+async function pedalOp(fn) {
+  if (pedalBusy()) { toast("Espere a operação com o pedal terminar."); return; }
+  opRunning++;
+  refreshButtons();
+  try { return await fn(); } finally { opRunning--; refreshButtons(); }
 }
 
 // Estado "carregando" no próprio botão (Doherty): bloqueia clique duplo e mostra progresso.
@@ -111,19 +135,23 @@ function setConn(mode, port = "") {
 // Um só lugar decide o estado dos botões. "Salvar" só se destaca quando há o que salvar (Von Restorff).
 function refreshButtons() {
   const on = !!state.client?.connected;
+  const lock = pedalBusy();
   const connect = $("#btnConnect");
+  if (connect.getAttribute("aria-busy") !== "true") connect.disabled = lock;
+  $("#btnSim").hidden = on; // conectado (pedal ou simulação): "Desconectar" é a saída
+  if ($("#btnSim").getAttribute("aria-busy") !== "true") $("#btnSim").disabled = lock;
   if (connect.getAttribute("aria-busy") !== "true") connect.textContent = on ? "Desconectar" : "Conectar";
   connect.classList.toggle("primary", !on);
   $("#offline").hidden = on;
   const dirty = isDirty();
-  for (const [sel, need] of [["#btnRead", on], ["#btnSave", on], ["#btnRevert", dirty]]) {
+  for (const [sel, need] of [["#btnRead", on && !lock], ["#btnSave", on && !lock], ["#btnRevert", dirty]]) {
     const b = $(sel);
     if (b.getAttribute("aria-busy") === "true") continue;
     b.disabled = !need; // o motivo aparece no aviso "Pedal desconectado" logo abaixo
   }
   $("#btnSave").classList.toggle("primary", on && dirty);
   const save2 = $("#btnSave2");
-  if (save2.getAttribute("aria-busy") !== "true") save2.disabled = !on;
+  if (save2.getAttribute("aria-busy") !== "true") save2.disabled = !on || lock;
   save2.classList.toggle("primary", on && dirty);
 }
 
@@ -189,15 +217,31 @@ async function readFromPedal(isConnect = false) {
   try {
     setConn("busy", "Lendo o pedal…");
     const bank = await state.client.readBank();
-    if (isConnect) addBackup(bank.raw, "ao conectar");
-    // Prevenção de erro: timbres montados com o pedal desligado não somem sem perguntar.
+    if (isConnect && !(state.client instanceof SimClient)) addBackup(bank.raw, "ao conectar");
+    // Versão errada escolhida no topo: bytes acima da faixa desta versão (ex.: Baixo com "Guitarra").
+    const fora = P.SLOTS.some((s) => P.PARAMS.some((n) => bank[s][n] > P.PARAM_MAX[n]));
+    if (fora) toast(`Os valores lidos não cabem na ${P.MODELS[state.model].name}. Confira a versão escolhida no topo antes de salvar.`, true);
+    // Prevenção de erro: edições ainda não salvas no pedal não somem sem perguntar.
     const local = state.edit;
     const differs = P.SLOTS.filter((s) => P.PARAMS.some((n) => local[s][n] !== bank[s][n]));
     state.bank = bank;
     if (isConnect && store.get("offlineEdits", false) && differs.length) {
       const choice = await ask("Qual versão usar?",
-        `<p>${differs.length > 1 ? `Os presets <b>${differs.join(", ")}</b> no app estão diferentes dos que estão` : `O preset <b>${differs[0]}</b> no app está diferente do que está`} no pedal (você editou com ele desligado).</p>`,
+        `<p>${differs.length > 1 ? `Os presets <b>${differs.join(", ")}</b> no app estão diferentes dos que estão` : `O preset <b>${differs[0]}</b> no app está diferente do que está`} no pedal (edições que ainda não foram salvas nele).</p>`,
         null, [{ value: "pedal", label: "Usar os do pedal" }, { value: "app", label: "Mandar os do app", primary: true }]);
+      if (choice !== "app" && choice !== "pedal") { // Esc ou fechar: não perde nada e não envia nada
+        renderAll();
+        toast("Os timbres do app foram mantidos e nada foi enviado. Use “Ler do pedal” ou “Salvar no pedal” quando quiser.");
+        return;
+      }
+      if (choice === "pedal") {
+        const antes = JSON.parse(JSON.stringify(local));
+        state.edit = Object.fromEntries(P.SLOTS.map((s) => [s, { ...bank[s] }]));
+        persistEdit();
+        renderAll();
+        toast("Presets do pedal carregados.", { kind: "ok", action: { label: "Desfazer", run: () => restoreSnapshot(antes) } });
+        return;
+      }
       if (choice === "app") {
         differs.forEach((s) => P.PARAMS.forEach((n) => sendLive(s, n, local[s][n])));
         store.set("offlineEdits", false);
@@ -248,7 +292,8 @@ async function flush() {
 // ------------------------------------------------------------------ edição
 function persistEdit() {
   store.set("edit", state.edit);
-  if (!state.client?.connected) store.set("offlineEdits", true);
+  // Marca edições que ainda não estão gravadas no pedal: ao conectar de novo, o app pergunta antes de trocar.
+  store.set("offlineEdits", !state.client?.connected || isDirty());
   updateDirty();
 }
 function isDirty() {
@@ -400,6 +445,7 @@ function makeKnob(name) {
     $(".fill", el).style.strokeDashoffset = ARC_LEN * (1 - f);
     $(".ptr", el).style.transform = `rotate(${-135 + f * ARC}deg)`; // via CSS para poder interpolar
     valBtn.textContent = fmt(v);
+    valBtn.title = fmt(v); // nomes longos (ex.: modelo de amp) aparecem cortados: o texto inteiro fica no tooltip
     ctl.setAttribute("aria-valuenow", v);
     ctl.setAttribute("aria-valuetext", fmt(v));
   };
@@ -480,6 +526,8 @@ function makeKnob(name) {
   ctl.addEventListener("pointercancel", end);
   ctl.addEventListener("dblclick", openEdit);
   ctl.addEventListener("wheel", (e) => {
+    // Só mexe com o knob em foco (clicado ou via Tab): rolar a página por cima não muda o som no pedal.
+    if (document.activeElement !== ctl) return;
     e.preventDefault();
     wheelAcc += e.deltaY || e.deltaX; // Shift+roda vira deltaX; trackpad manda vários deltas pequenos: acumula até um "clique"
     if (Math.abs(wheelAcc) < 50) return;
@@ -748,7 +796,7 @@ $("#btnConnect").addEventListener("click", () => connect(false));
 $("#btnSim").addEventListener("click", () => { if (state.client?.connected) state.client.disconnect(); connect(true); });
 $("#btnRead").addEventListener("click", async () => {
   if (isDirty() && !(await ask("Ler do pedal?", "<p>As alterações não salvas no editor serão substituídas pelo que está gravado no pedal.</p>", "Ler"))) return;
-  busy($("#btnRead"), () => readFromPedal());
+  pedalOp(() => busy($("#btnRead"), () => readFromPedal()));
 });
 $("#btnRevert").addEventListener("click", () => {
   if (!state.bank) return;
@@ -767,16 +815,17 @@ $("#picks").addEventListener("click", (e) => {
 });
 async function saveToPedal() {
   if (!state.client?.connected) return toast("Conecte o pedal para salvar.");
+  if (pedalBusy() || $("#dlg").open) return;
   const changed = P.SLOTS.filter((s) => state.bank && P.PARAMS.some((n) => state.bank[s][n] !== state.edit[s][n]));
   const ok = await ask("Salvar no pedal?",
     `<p>Grava os presets <b>A, B e C</b> como estão no editor na memória do pedal${changed.length ? ` (mudaram: <b>${changed.join(", ")}</b>)` : ""}.</p>
      <p class="hint">Antes, um backup do que está no pedal é guardado na aba Backup.</p>`, "Salvar");
   if (!ok) return;
-  await busy($("#btnSave"), async () => { try {
+  await pedalOp(() => busy($("#btnSave"), async () => { try {
     setConn("busy", "Gravando no pedal…");
     await flushDone();
     const before = await state.client.readMemory(P.BANK_MEMORY, P.BANK_ADDRESS, P.BANK_BYTES);
-    addBackup(before, "antes de salvar");
+    if (!(state.client instanceof SimClient)) addBackup(before, "antes de salvar");
     const bytes = P.encodeBank(state.edit, before);
     const verified = await state.client.saveBank(bytes, state.slot);
     state.bank = P.decodeBank(await state.client.readMemory(P.BANK_MEMORY, P.BANK_ADDRESS, P.BANK_BYTES));
@@ -788,12 +837,21 @@ async function saveToPedal() {
     toast(`Falha ao salvar: ${e.message}. Nada foi perdido: o backup está na aba Backup.`, true);
   } finally {
     if (state.client?.connected) setConn("on", state.client.name);
-  } });
+  } }));
 }
 const flushDone = async () => { while (flushing || pending.size) await new Promise((r) => setTimeout(r, 30)); };
 
 // ------------------------------------------------------------------ biblioteca
-const userLib = () => store.get("lib", []);
+// Normaliza um timbre guardado ou importado: só os campos conhecidos, com os tipos certos.
+const cleanLibItem = (x) => ({
+  ...(x.id ? { id: String(x.id) } : {}),
+  name: String(x.name).slice(0, 80),
+  tags: Array.isArray(x.tags) ? x.tags.map(String).filter(Boolean).slice(0, 12) : [],
+  model: P.MODELS[x.model] ? x.model : "guitar",
+  params: P.clampParams(x.params),
+  ...(x.at ? { at: +x.at || Date.now() } : {}),
+});
+const userLib = () => { const l = store.get("lib", []); return Array.isArray(l) ? l.filter((x) => x?.params && x.name).map(cleanLibItem) : []; };
 // Cada versão mostra os knobs que definem o timbre dela (a serigrafia do próprio pedal).
 const LIB_SPECS = {
   guitar: ["gain", "tone", "reverb", "mix"],
@@ -888,10 +946,10 @@ $("#lib").addEventListener("click", async (e) => {
 });
 $("#btnToLib").addEventListener("click", async () => {
   const d = await ask("Guardar na biblioteca", `<label>Nome<input type="text" id="libName" value="Meu timbre ${state.slot}"></label>
-    <label>Etiquetas (separadas por vírgula)<input type="text" id="libTags" placeholder="rock, solo"></label>`, "Guardar");
+    <label>Etiquetas (separadas por vírgula)<input type="text" id="dlgTags" placeholder="rock, solo"></label>`, "Guardar");
   if (!d) return;
   const name = $("#libName", d).value.trim() || "Sem nome";
-  const tags = $("#libTags", d).value.split(",").map((t) => t.trim()).filter(Boolean);
+  const tags = $("#dlgTags", d).value.split(",").map((t) => t.trim()).filter(Boolean);
   store.set("lib", [{ model: state.model, name, tags, params: { ...state.edit[state.slot] }, at: Date.now() }, ...userLib()]);
   renderLibrary();
   toast(`“${name}” guardado na biblioteca.`, { kind: "ok" });
@@ -907,16 +965,19 @@ $("#libExport").addEventListener("click", () => download("aurora-rig-biblioteca.
 $("#libImport").addEventListener("change", async (e) => {
   try {
     const data = JSON.parse(await e.target.files[0].text());
-    const items = (data.items || []).filter((x) => x?.params && x.name).map((x) => ({ ...x, model: P.MODELS[x.model] ? x.model : "guitar", params: P.clampParams(x.params) }));
+    if (!Array.isArray(data.items)) throw new Error("não é uma biblioteca do Aurora RIG");
+    const have = new Set(userLib().map((x) => x.model + x.name + JSON.stringify(x.params)));
+    const items = data.items.filter((x) => x?.params && typeof x.params === "object" && x.name).map(cleanLibItem)
+      .filter((x) => !have.has(x.model + x.name + JSON.stringify(x.params)));
     store.set("lib", [...items, ...userLib()]);
     renderLibrary();
-    toast(`${items.length} timbre(s) importado(s).`);
+    toast(items.length ? `${items.length} timbre(s) importado(s).` : "Nada novo: esses timbres já estão na biblioteca.", { kind: items.length ? "ok" : "info" });
   } catch (err) { toast(`Arquivo inválido: ${err.message}`, true); }
   e.target.value = "";
 });
 
 // ------------------------------------------------------------------ backup
-const backups = () => store.get("backups", []);
+const backups = () => { const l = store.get("backups", []); return Array.isArray(l) ? l.filter((b) => typeof b?.hex === "string" && b.hex.trim().split(/\s+/).length === P.BANK_BYTES) : []; };
 function addBackup(raw, why) {
   const list = backups();
   const hex = P.toHex(raw);
@@ -958,7 +1019,10 @@ function loadBankIntoEditor(raw, from) {
 $("#bkImport").addEventListener("change", async (e) => {
   try {
     const d = JSON.parse(await e.target.files[0].text());
-    const raw = d.hex ? bytesOf(d.hex) : P.encodeBank(d);
+    const hasSlots = P.SLOTS.every((s) => d?.[s] && typeof d[s] === "object");
+    if (!(typeof d?.hex === "string" || (d?.kind === "bank" && hasSlots) || hasSlots)) throw new Error("não é um backup de presets (use o arquivo baixado na aba Backup)");
+    const raw = typeof d.hex === "string" ? bytesOf(d.hex) : P.encodeBank(d);
+    if (raw.length !== P.BANK_BYTES || raw.some((b) => Number.isNaN(b))) throw new Error("o banco do arquivo está incompleto");
     loadBankIntoEditor(raw, "arquivo");
   } catch (err) { toast(`Arquivo inválido: ${err.message}`, true); }
   e.target.value = "";
@@ -1011,10 +1075,11 @@ function onPitch(hz) {
 }
 $("#tunPreset").addEventListener("change", renderTunerStrings);
 $("#tunStart").addEventListener("click", async () => {
-  if (tuner.stream) { tuner.stop(); $("#tunStart").textContent = "Começar a ouvir"; return; }
+  if (tuner.running) { tuner.stop(); $("#tunStart").textContent = "Começar a ouvir"; return; }
   try {
-    await tuner.start($("#tunInput").value);
     $("#tunStart").textContent = "Parar";
+    await tuner.start($("#tunInput").value);
+    if (!tuner.stream) return; // parado (ou trocou de aba) enquanto o Windows pedia o microfone
     const devs = await tuner.devices();
     let cur = $("#tunInput").value;
     $("#tunInput").innerHTML = `<option value="">Padrão do sistema</option>` + devs.map((d) => `<option value="${esc(d.deviceId)}">${esc(d.label || "Entrada")}</option>`).join("");
@@ -1022,7 +1087,7 @@ $("#tunStart").addEventListener("click", async () => {
     const pedal = devs.find((d) => /usb-?audio|cube/i.test(d.label));
     if (!cur && pedal) { cur = pedal.deviceId; await tuner.start(cur); }
     $("#tunInput").value = cur;
-  } catch (e) { toast(`Sem acesso ao áudio: ${e.message}`, true); }
+  } catch (e) { tuner.stop(); $("#tunStart").textContent = "Começar a ouvir"; toast(`Sem acesso ao áudio: ${e.message}`, true); }
 });
 $("#tunInput").addEventListener("change", () => { if (tuner.stream) tuner.start($("#tunInput").value); });
 
@@ -1043,7 +1108,7 @@ function irRemember(cab, sector, name) {
   const all = irStore();
   const cur = all[cab] || {};
   const b64 = IR.toB64(sector);
-  all[cab] = { ...cur, original: cur.original || b64, originalAt: cur.originalAt || Date.now(), current: b64, name: name ?? cur.name ?? "De fábrica", at: Date.now() };
+  all[cab] = { ...cur, original: cur.original || b64, originalAt: cur.originalAt || Date.now(), current: b64, name: name ?? cur.name ?? "De fábrica", at: Date.now(), unsure: false };
   irSave(all);
   irMem[cab] = sector;
 }
@@ -1079,7 +1144,7 @@ function renderCabsTab() {
     const sec = irSector(cab);
     const info = all[cab];
     const parsed = sec ? IR.parseSector(sec) : null;
-    const custom = info && info.original && info.current && info.original !== info.current;
+    const custom = info && info.original && (info.unsure || (info.current && info.original !== info.current));
     return `<article class="ircard${cur === cab ? " live" : ""}" style="--i:${cab - 1}">
       <header><h3>Gabinete ${cab}</h3>${cur === cab ? `<span class="here">no ${state.slot}</span>` : ""}</header>
       <p class="irname">${sec ? (custom ? `<b>${esc(info.name)}</b>` : "De fábrica") : "Ainda não lido"}</p>
@@ -1103,9 +1168,11 @@ function irBusy(title) {
   $("#irBusyTitle").textContent = title;
   $("#irBusy").hidden = false;
   $$("header.top, nav.tabs, main").forEach((el) => (el.inert = true)); // nada de mexer no pedal no meio da gravação
+  $("#irBusy").focus();
+  refreshButtons();
   return {
     step: (text, frac) => { $("#irBusyStep").textContent = text; $("#irBusyBar").style.transform = `scaleX(${Math.max(0.02, frac)})`; },
-    done: () => { $("#irBusy").hidden = true; $$("header.top, nav.tabs, main").forEach((el) => (el.inert = false)); },
+    done: () => { $("#irBusy").hidden = true; $$("header.top, nav.tabs, main").forEach((el) => (el.inert = false)); refreshButtons(); },
   };
 }
 const STEP_TEXT = { apagando: "Apagando o setor do gabinete…", gravando: "Gravando a IR nova…", conferindo: "Conferindo o que foi gravado…" };
@@ -1124,26 +1191,36 @@ async function reloadCabinet() {
 }
 
 async function irWrite(cab, sector, name, verb) {
+  if (pedalBusy()) throw new Error("outra operação com o pedal ainda está em andamento");
   await flushDone();
   const ui = irBusy(`${verb} o Gabinete ${cab}`);
+  const slot = state.slot;
   try {
     // 1) backup: sem o original guardado, não grava
     if (!irStore()[cab]?.original) await irRead(cab, ui, 0, 0.25);
     // 2) apagar, gravar e conferir
-    const ok = await state.client.writeIrSector(cab, sector, (step, f) => ui.step(STEP_TEXT[step], 0.25 + 0.75 * ({ apagando: 0, gravando: 0.1, conferindo: 0.75 }[step] + f * ({ apagando: 0.1, gravando: 0.65, conferindo: 0.25 }[step]))));
+    let ok;
+    try {
+      ok = await state.client.writeIrSector(cab, sector, (step, f) => ui.step(STEP_TEXT[step], 0.25 + 0.75 * ({ apagando: 0, gravando: 0.1, conferindo: 0.75 }[step] + f * ({ apagando: 0.1, gravando: 0.65, conferindo: 0.25 }[step]))));
+    } catch (e) {
+      // parou no meio: o setor pode ter ficado apagado ou pela metade. Registra para "Restaurar original" aparecer.
+      try { irRemember(cab, await state.client.readIrSector(cab), "Gravação interrompida"); }
+      catch { const all = irStore(); if (all[cab]) { all[cab].unsure = true; irSave(all); } }
+      throw e;
+    }
     irRemember(cab, sector, name);
     if (!ok) {
       // o que ficou lá é desconhecido: guarda a leitura real
       try { irRemember(cab, await state.client.readIrSector(cab), "Gravação incompleta"); } catch { /* fica o registro anterior */ }
       throw new Error("o que voltou do pedal não é igual ao que foi gravado");
     }
-    if (state.edit[state.slot].cabinet === cab) await reloadCabinet();
+    if (state.slot === slot && state.edit[slot].cabinet === cab) await reloadCabinet();
     return true;
   } finally { ui.done(); renderCabsTab(); }
 }
 
 $("#irReadAll").addEventListener("click", async () => {
-  if (!irConnected()) return;
+  if (!irConnected() || pedalBusy()) return;
   await flushDone();
   const ui = irBusy("Lendo os gabinetes");
   try {
@@ -1165,16 +1242,19 @@ $("#irImport").addEventListener("change", async (e) => {
     const data = JSON.parse(await e.target.files[0].text());
     if (data.kind !== "ir-backup" || !data.cabs) throw new Error("não é um backup de gabinetes do Aurora RIG");
     const all = irStore();
-    let n = 0;
+    let n = 0, skipped = 0;
     for (const [k, v] of Object.entries(data.cabs)) {
       const cab = +k;
-      if (!(cab >= 1 && cab <= 8) || IR.fromB64(v.original).length !== IR.IR_SECTOR) continue;
+      const okSec = (b) => { try { return typeof b === "string" && IR.fromB64(b).length === IR.IR_SECTOR; } catch { return false; } };
+      if (!(cab >= 1 && cab <= 8) || !okSec(v.original)) continue;
+      if (v.current && !okSec(v.current)) v.current = null;
+      if (all[cab]?.original && all[cab].original !== v.original) { skipped++; continue; } // o original já guardado nunca é trocado
       all[cab] = { ...(all[cab] || {}), original: v.original, originalAt: v.originalAt || Date.now(), current: all[cab]?.current || v.current || v.original, name: all[cab]?.name || v.name || "De fábrica" };
       n++;
     }
     irSave(all);
     renderCabsTab();
-    toast(`${n} original(is) importado(s). “Restaurar original” passa a usar estes.`, { kind: "ok" });
+    toast(`${n} original(is) importado(s).${skipped ? ` ${skipped} não foram trocados porque o app já guarda um original diferente para esse gabinete (outro pedal?).` : ""}`, { kind: skipped ? "err" : "ok" });
   } catch (err) { toast(`Não importou: ${err.message}.`, true); }
   e.target.value = "";
 });
@@ -1213,7 +1293,6 @@ $("#cablibSize").addEventListener("click", (e) => {
   cabSize = b.dataset.size;
   renderCabLib();
 });
-let cabAuditioning = false;
 $("#cablib").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-cl]");
   if (!b) return;
@@ -1229,15 +1308,14 @@ $("#cablib").addEventListener("click", async (e) => {
   }
   if (!irConnected()) return;
   if (b.dataset.cl === "listen") {
-    await busy(b, async () => {
+    await pedalOp(() => busy(b, async () => {
       try {
         await flushDone();
         if (state.edit[state.slot].irSection === 0) setParam("irSection", 1);
         await state.client.auditionIr(ir, 0.5);
-        cabAuditioning = true;
-        toast(`Tocando ${c.name} no pedal, sem gravar. Girar o IR CAB ou voltar volta ao gabinete gravado.`, { kind: "ok", action: { label: "Voltar", run: async () => { cabAuditioning = false; try { await reloadCabinet(); } catch { /* o próximo giro recarrega */ } } } });
+        toast(`Tocando ${c.name} no pedal, sem gravar. Girar o IR CAB ou voltar volta ao gabinete gravado.`, { kind: "ok", action: { label: "Voltar", run: () => pedalOp(async () => { try { await reloadCabinet(); } catch { /* o próximo giro recarrega */ } }) } });
       } catch (err) { toast(`Não tocou: ${err.message}.`, true); }
-    });
+    }));
     return;
   }
   // gravar: escolher o gabinete de destino
@@ -1317,12 +1395,14 @@ $("#irFile").addEventListener("change", async (e) => {
       <p class="hint">${auditioned ? "<b>Tocando no pedal agora</b>, sem gravar. " : ""}“Ouvir no pedal” toca a IR nova no lugar do gabinete atual sem gravar nada. “Gravar” apaga e regrava o Gabinete ${cab}; ${irStore()[cab]?.original ? "o original já está guardado no app" : "antes disso o app lê e guarda o original"}.</p>`,
       null, [{ value: "cancel", label: "Cancelar" }, { value: "listen", label: auditioned ? "Ouvir de novo" : "Ouvir no pedal" }, { value: "write", label: `Gravar no Gabinete ${cab}`, primary: true }]);
     if (choice === "listen") {
-      try {
-        await flushDone();
-        if (state.edit[state.slot].irSection === 0) setParam("irSection", 1);
-        await state.client.auditionIr(prep.samples, header.volume);
-        auditioned = true;
-      } catch (err) { toast(`Não tocou: ${err.message}.`, true); }
+      await pedalOp(async () => {
+        try {
+          await flushDone();
+          if (state.edit[state.slot].irSection === 0) setParam("irSection", 1);
+          await state.client.auditionIr(prep.samples, header.volume);
+          auditioned = true;
+        } catch (err) { toast(`Não tocou: ${err.message}.`, true); }
+      });
       continue;
     }
     if (choice === "write") {
@@ -1364,9 +1444,9 @@ const DECK_ROLES = {
 const classicById = (id) => CLASSICS.find((c) => c.id === id && c.model === state.model);
 const deckAll = () => store.get("deck", {});
 const deckOf = () => deckAll()[state.model]?.[state.slot] ?? {};
-function deckStore(d) {
+function deckStore(d, slot = state.slot, model = state.model) {
   const all = deckAll();
-  (all[state.model] ??= {})[state.slot] = d;
+  (all[model] ??= {})[slot] = d;
   store.set("deck", all);
 }
 const roleOf = (c) => DECK_ROLES[state.model].find((r) => r.kinds.includes(c.kind));
@@ -1473,7 +1553,7 @@ function deckApply(d, msg) {
   const slot = state.slot;
   applyParams(slot, deckParams(d));
   const where = state.client?.connected ? "" : " Conecte e salve para levar ao pedal.";
-  toast(`${msg}${where}`, { kind: "ok", action: { label: "Desfazer", run: () => { deckStore(prev); restoreSnapshot(before); } } });
+  toast(`${msg}${where}`, { kind: "ok", action: { label: "Desfazer", run: ((sl, md) => () => { deckStore(prev, sl, md); restoreSnapshot(before); })(state.slot, state.model) } });
 }
 function deckPlace(c, { stomp = true } = {}) {
   const r = roleOf(c);
@@ -1545,7 +1625,7 @@ $("#deckClear").addEventListener("click", () => {
   const before = snapshot(), prev = deckOf();
   deckStore({});
   renderDeck();
-  toast(`Pedaleira do Preset ${state.slot} esvaziada. O som do preset não mudou.`, { action: { label: "Desfazer", run: () => { deckStore(prev); restoreSnapshot(before); } } });
+  toast(`Pedaleira do Preset ${state.slot} esvaziada. O som do preset não mudou.`, { action: { label: "Desfazer", run: ((sl, md) => () => { deckStore(prev, sl, md); restoreSnapshot(before); })(state.slot, state.model) } });
 });
 $("#deckReapply").addEventListener("click", () => deckApply(deckOf(), `Pedaleira aplicada de novo no Preset ${state.slot}.`));
 
@@ -1582,13 +1662,23 @@ $("#deckBoard").addEventListener("drop", (e) => {
 });
 
 // ------------------------------------------------------------------ abas
+$(".tabs").addEventListener("keydown", (e) => {
+  const tabs = $$(".tabs [role=tab]"), i = tabs.indexOf(document.activeElement);
+  const k = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }[e.key];
+  if (i < 0 || k === undefined) return;
+  e.preventDefault();
+  const t = tabs[(i + k + tabs.length) % tabs.length];
+  t.click();
+  t.focus();
+});
 $$(".tabs button").forEach((b) => b.addEventListener("click", () => {
-  $$(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
+  $$(".tabs button").forEach((x) => { x.setAttribute("aria-selected", x === b); x.tabIndex = x === b ? 0 : -1; });
   $$(".tab").forEach((t) => (t.hidden = t.id !== "tab-" + b.dataset.tab));
   if (b.dataset.tab === "log") renderLog();
   if (b.dataset.tab === "backup") renderBackups();
   if (b.dataset.tab === "cabs") renderCabsTab();
-  if (b.dataset.tab !== "tuner" && tuner.stream) { tuner.stop(); $("#tunStart").textContent = "Começar a ouvir"; }
+  if (b.dataset.tab === "library") renderLibrary();
+  if (b.dataset.tab !== "tuner" && tuner.running) { tuner.stop(); $("#tunStart").textContent = "Começar a ouvir"; }
 }));
 
 // ------------------------------------------------------------------ teclado
@@ -1616,8 +1706,8 @@ function rovingTabindex() {
 }
 // Atalhos das ações mais frequentes: 1/2/3 trocam o preset, Ctrl+S salva.
 document.addEventListener("keydown", (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); saveToPedal(); return; }
-  if (e.ctrlKey || e.metaKey || e.altKey || $("#dlg").open) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); if (!e.repeat) saveToPedal(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || $("#dlg").open || pedalBusy()) return;
   if (/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
   const slot = { 1: "A", 2: "B", 3: "C" }[e.key];
   if (slot && (!$("#tab-editor").hidden || !$("#tab-board").hidden)) { state.slot = slot; renderUnit(); }
@@ -1636,6 +1726,7 @@ if (typeof window.janelaMinimizar === "function") {
 
 // ------------------------------------------------------------------ início
 fillTunings();
+$$(".tabs button").forEach((x) => (x.tabIndex = x.getAttribute("aria-selected") === "true" ? 0 : -1));
 renderAll();
 renderBackups();
 setConn("");

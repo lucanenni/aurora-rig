@@ -43,7 +43,11 @@ export function parseSector(sector) {
     if (Number.isFinite(s)) samples[i] = s; else bad++;
   }
   const blank = sector.every((b) => b === 0xff) || sector.every((b) => b === 0);
-  return { presence: Array.from(sector.subarray(0, 4)), volume: Number.isFinite(vol) ? vol : 0.5, samples, bad, blank };
+  // cabeçalho de um setor meio gravado pode vir com lixo: só aceita valores plausíveis
+  const pres = Array.from(sector.subarray(0, 4));
+  const presence = pres.every((b, i) => b === [1, 0, 0, 0][i]) || pres.every((b) => b === 0) ? pres : [1, 0, 0, 0];
+  const volume = Number.isFinite(vol) && vol > 0 && vol <= 1 ? vol : 0.5;
+  return { presence, volume, samples, bad, blank };
 }
 
 /**
@@ -52,10 +56,15 @@ export function parseSector(sector) {
  */
 export function buildSector(samples, { presence = [0, 0, 0, 0], volume = 0.5 } = {}) {
   const sector = new Uint8Array(IR_SECTOR); // resto em zero: setor apagado fica 0xFF, que é ruído/silêncio
+  if (!(volume > 0 && volume <= 1)) throw new Error("volume da IR fora da faixa");
   sector.set(presence.slice(0, 4), 0);
   const v = new DataView(sector.buffer);
   v.setFloat32(4, volume, true);
-  for (let i = 0; i < IR_SAMPLES; i++) v.setFloat32(IR_HEADER + i * 4, samples[i] ?? 0, true);
+  for (let i = 0; i < IR_SAMPLES; i++) {
+    const s = samples[i] ?? 0;
+    if (!Number.isFinite(s) || Math.abs(s) > 4) throw new Error("a IR tem amostras inválidas");
+    v.setFloat32(IR_HEADER + i * 4, s, true);
+  }
   return sector;
 }
 
@@ -80,7 +89,7 @@ export function decodeWav(bytes) {
   while (o + 8 <= v.byteLength) {
     const id = tag(v, o), size = v.getUint32(o + 4, true);
     if (id === "fmt ") fmt = { o: o + 8, size };
-    if (id === "data") { data = { o: o + 8, size: Math.min(size, v.byteLength - o - 8) }; break; }
+    if (id === "data") { data = { o: o + 8, size: Math.min(size, v.byteLength - o - 8) }; if (fmt) break; }
     o += 8 + size + (size % 2);
   }
   if (!fmt || !data) throw new Error("WAV sem os blocos fmt/data");
@@ -89,8 +98,11 @@ export function decodeWav(bytes) {
   const sampleRate = v.getUint32(fmt.o + 4, true);
   const bits = v.getUint16(fmt.o + 14, true);
   if (format === 0xfffe && fmt.size >= 26) format = v.getUint16(fmt.o + 24, true); // WAVE_FORMAT_EXTENSIBLE
+  if (fmt.size < 16) throw new Error("WAV com bloco fmt incompleto");
   if (!channels || !sampleRate) throw new Error("WAV sem canais ou taxa de amostragem");
-  const bps = bits / 8, frame = bps * channels;
+  const blockAlign = v.getUint16(fmt.o + 12, true);
+  const bps = bits / 8, frame = blockAlign >= bps * channels ? blockAlign : bps * channels;
+  const stride = frame / channels; // alguns programas guardam 24 bits em caixas de 4 bytes
   const frames = Math.floor(data.size / frame);
   const read = format === 3 && bits === 32 ? (p) => v.getFloat32(p, true)
     : format === 3 && bits === 64 ? (p) => v.getFloat64(p, true)
@@ -103,8 +115,8 @@ export function decodeWav(bytes) {
   const mono = new Float32Array(frames);
   for (let i = 0, p = data.o; i < frames; i++) {
     let sum = 0;
-    for (let c = 0; c < channels; c++, p += bps) sum += read(p);
-    mono[i] = sum / channels;
+    for (let c = 0; c < channels; c++, p += stride) sum += read(p);
+    mono[i] = Number.isFinite(sum) ? sum / channels : 0; // NaN/Inf de exportação quebrada viram silêncio
   }
   return { sampleRate, channels, bits, samples: mono };
 }
@@ -149,7 +161,7 @@ export function prepareIr(decoded, { normalize = true } = {}) {
     out[i] = a + (b - a) * f;
   }
   const lengthMs = (decoded.samples.length / decoded.sampleRate) * 1000;
-  const cut = lengthMs > (IR_SAMPLES / IR_SR) * 1000 + 0.5;
+  const cut = Math.round(x.length / ratio) > IR_SAMPLES;
   // energia que ficou de fora do corte (para avisar quando a IR é longa demais)
   let eAll = 0, eKept = 0;
   const keptSrc = Math.min(x.length, Math.round(IR_SAMPLES * ratio));
@@ -160,7 +172,7 @@ export function prepareIr(decoded, { normalize = true } = {}) {
   }
   let peak = 0;
   for (const s of out) peak = Math.max(peak, Math.abs(s));
-  if (peak < 1e-6) throw new Error("a IR está em silêncio nos primeiros 10 ms");
+  if (!(peak >= 1e-6)) throw new Error("a IR está em silêncio nos primeiros 10 ms");
   if (normalize) for (let i = 0; i < out.length; i++) out[i] /= peak;
   return { samples: out, lengthMs, cut, keptPct: eAll ? Math.round((eKept / eAll) * 100) : 100, sampleRate: decoded.sampleRate, channels: decoded.channels };
 }

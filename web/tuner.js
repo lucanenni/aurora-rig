@@ -62,18 +62,27 @@ function detect(buf, rate, [minHz, maxHz]) {
 }
 
 export class Tuner {
-  constructor(onPitch) { this.onPitch = onPitch; this.range = [60, 1000]; }
+  constructor(onPitch) { this.onPitch = onPitch; this.range = [60, 1000]; this.gen = 0; }
 
   async devices() {
     const all = await navigator.mediaDevices.enumerateDevices();
     return all.filter((d) => d.kind === "audioinput");
   }
 
+  get running() { return !!this.stream || this.starting; }
+
   async start(deviceId) {
     this.stop();
-    this.stream = await navigator.mediaDevices.getUserMedia({
-      audio: { deviceId: deviceId ? { exact: deviceId } : undefined, echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-    });
+    const gen = this.gen; // stop() troca a geração: um start antigo que termina depois desiste sozinho
+    this.starting = true;
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { deviceId: deviceId ? { exact: deviceId } : undefined, echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      });
+    } finally { if (gen === this.gen) this.starting = false; }
+    if (gen !== this.gen) { stream.getTracks().forEach((t) => t.stop()); return; }
+    this.stream = stream;
     this.ctx = new AudioContext();
     const src = this.ctx.createMediaStreamSource(this.stream);
     this.an = this.ctx.createAnalyser();
@@ -96,6 +105,8 @@ export class Tuner {
   }
 
   stop() {
+    this.gen = (this.gen || 0) + 1;
+    this.starting = false;
     cancelAnimationFrame(this.raf);
     this.stream?.getTracks().forEach((t) => t.stop());
     this.ctx?.close();

@@ -1,0 +1,7 @@
+{
+  "name": "aurora-rig",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": { "test": "node tests/protocol.test.mjs && node tests/ir.test.mjs && node tests/tuner.test.mjs" }
+}

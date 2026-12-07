@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora RIG — CUVAVE CUBE Baby</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="icon.svg" alt="" width="28" height="28">
+    <div><strong>Aurora RIG</strong><span id="brandSub">CUVAVE · CUBE Baby</span></div>
+  </div>
+  <div class="seg" id="model" role="radiogroup" aria-label="Modelo do pedal">
+    <button role="radio" data-model="guitar" title="CUBE Baby (guitarra)"><i class="sw" aria-hidden="true"></i>Guitarra</button>
+    <button role="radio" data-model="bass" title="CUBE Baby Bass"><i class="sw" aria-hidden="true"></i>Baixo</button>
+    <button role="radio" data-model="acoustic" title="CUBE Baby AC (violão)"><i class="sw" aria-hidden="true"></i>Violão</button>
+  </div>
+  <div class="conn">
+    <div class="status" id="status" data-state="off" role="status">
+      <span class="dot" id="dot" aria-hidden="true"></span>
+      <span class="st-text"><b id="connText">Pedal desconectado</b><small id="connSub">Ligue no USB e clique em Conectar</small></span>
+      <span class="sync" id="sync" aria-live="polite"></span>
+    </div>
+    <button class="btn primary" id="btnConnect">Conectar</button>
+    <button class="btn ghost" id="btnSim" title="Testar a interface sem o pedal">Simular</button>
+  </div>
+  <!-- só no app do Windows (janela sem barra de título): minimizar e fechar -->
+  <div class="winctl" id="winctl" hidden>
+    <button class="wbtn" id="winMin" aria-label="Minimizar" title="Minimizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+    <button class="wbtn close" id="winClose" aria-label="Fechar o Aurora RIG" title="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="editor" aria-selected="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Editor</button>
+  <button role="tab" data-tab="board"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/><circle cx="6.5" cy="15" r="1.5"/><circle cx="17.5" cy="15" r="1.5"/></svg>Pedaleira</button>
+  <button role="tab" data-tab="library"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM11 4h4v16h-4z"/><path d="M17 5l3 .8-3.8 14.4-3-.8"/></svg>Biblioteca</button>
+  <button role="tab" data-tab="cabs"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="12" r="3.5"/><circle cx="17" cy="9" r="1.5"/><circle cx="17" cy="15" r="1.5"/></svg>Gabinetes</button>
+  <button role="tab" data-tab="tuner"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-6"/><circle cx="12" cy="16" r="1.2"/></svg>Afinador</button>
+  <button role="tab" data-tab="backup"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/><path d="M12 8v4l3 2"/></svg>Backup</button>
+  <button role="tab" data-tab="log"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l4 4-4 4M11 17h8"/></svg>Log MIDI</button>
+</nav>
+
+<main>
+  <!-- EDITOR -->
+  <section class="tab" id="tab-editor">
+    <div class="bar">
+      <span class="offline" id="offline"><b>Pedal desconectado.</b> Os timbres ficam no app e vão para o pedal quando conectar.</span>
+      <span class="dirty" id="dirty" hidden>alterações não salvas</span>
+      <div class="actions">
+        <button class="btn" id="btnRead">Ler do pedal</button>
+        <button class="btn" id="btnRevert">Descartar</button>
+        <button class="btn" id="btnReset">Padrão</button>
+        <button class="btn" id="btnToLib">Guardar na biblioteca</button>
+        <button class="btn primary" id="btnSave" aria-keyshortcuts="Control+S">Salvar no pedal</button>
+      </div>
+    </div>
+
+
+    <!-- A pedaleira: os controles ficam no mesmo lugar do aparelho -->
+    <div class="pedal" id="pedal">
+      <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+      <div class="pedal-head">
+        <span class="maker" id="pedalMaker">CUVAVE</span>
+        <span class="wordmark">CUBE<span>BABY</span><em id="pedalModel"></em></span>
+        <span class="warnchip" id="unverified" hidden title="Knobs e faixas desta versão vêm do programa oficial da M-VAVE (CubeSuite). Ainda não foram testados num pedal desta versão: se algum knob mexer no efeito errado, avise.">ainda não testado no pedal</span>
+        <span class="leds" aria-hidden="true"><i class="led" id="ledLink"></i></span>
+      </div>
+      <div class="pedal-knobs" id="pedalKnobs"></div>
+      <div class="pedal-feet">
+        <div class="foot" data-sec="irSection">
+          <label class="fx"><input type="checkbox" data-toggle="irSection"><i class="led"></i><span data-foot="irSection">IR CAB · REVERB</span><i class="state sr-only">ligado</i></label>
+        </div>
+        <div class="foot" data-sec="delaySection">
+          <label class="fx"><input type="checkbox" data-toggle="delaySection"><i class="led"></i><span data-foot="delaySection">DELAY · MOD</span><i class="state sr-only">ligado</i></label>
+        </div>
+        <div class="foot" data-sec="toneSection">
+          <label class="fx"><input type="checkbox" data-toggle="toneSection"><i class="led"></i><span data-foot="toneSection">TONE · AMP</span><i class="state sr-only">ligado</i></label>
+        </div>
+        <div class="slots" id="slots" role="radiogroup" aria-label="Preset">
+          <button role="radio" data-slot="A" aria-keyshortcuts="1" aria-label="Preset A"><i class="metal" aria-hidden="true"></i><b>A</b><small></small></button>
+          <button role="radio" data-slot="B" aria-keyshortcuts="2" aria-label="Preset B"><i class="metal" aria-hidden="true"></i><b>B</b><small></small></button>
+          <button role="radio" data-slot="C" aria-keyshortcuts="3" aria-label="Preset C"><i class="metal" aria-hidden="true"></i><b>C</b><small></small></button>
+        </div>
+      </div>
+    </div>
+    <p class="hint center">Clique no footswitch para escolher o preset (ou teclas <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>) e na luz acima dele para ligar/desligar o bloco.
+      Knobs: arraste, use a roda do mouse ou clique no valor para digitar.</p>
+
+    <div class="details">
+      <article class="panel" id="ampPanel" style="--c: var(--amp)">
+        <header><h2>Modelo do amp</h2><span class="hint">mesmo que o knob TYPE</span></header>
+        <div class="amps" id="amps" role="radiogroup" aria-label="Modelo de pré-amplificador"></div>
+      </article>
+      <article class="panel" style="--c: var(--cab)">
+        <header><h2>Gabinete (IR)</h2><span class="hint">mesmo que o knob IR CAB</span></header>
+        <div class="cabs" id="cabs" role="radiogroup" aria-label="Gabinete (IR)"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PEDALEIRA: cada bloco da CUBE Baby como um pedal, na ordem fixa do aparelho -->
+  <section class="tab" id="tab-board" hidden>
+    <div class="bar">
+      <div class="seg picks" id="picks" role="radiogroup" aria-label="Preset">
+        <button role="radio" data-pick="A">Preset A</button>
+        <button role="radio" data-pick="B">Preset B</button>
+        <button role="radio" data-pick="C">Preset C</button>
+      </div>
+      <span class="hint" id="boardAmp"></span>
+      <div class="actions">
+        <span class="dirty" id="dirty2" hidden>alterações não salvas</span>
+        <button class="btn" id="btnSave2">Salvar no pedal</button>
+      </div>
+    </div>
+
+    <div class="board" id="board"></div>
+    <p class="hint center">Pise no footswitch (clique) para ligar ou desligar o bloco. A ordem é a do próprio pedal: o hardware da CUBE Baby não deixa trocar.</p>
+
+    <!-- Pedaleira virtual: um pedal por função, na ordem do sinal; o conjunto vira o preset -->
+    <section class="deck" aria-labelledby="deckTitle">
+      <header class="shelf-head">
+        <div>
+          <h2 id="deckTitle">Monte sua pedaleira</h2>
+          <p class="hint">Arraste um pedal da prateleira para a tábua, ou toque num espaço vazio para escolher. A pedaleira inteira vira o <b id="deckSlot">Preset A</b>, ao vivo no pedal.</p>
+        </div>
+        <div class="deck-tools">
+          <span class="deck-state" id="deckState" role="status"></span>
+          <button class="btn small ghost" id="deckReapply" hidden>Aplicar de novo</button>
+          <button class="btn small ghost" id="deckClear">Esvaziar</button>
+        </div>
+      </header>
+      <div class="deckboard" id="deckBoard"></div>
+    </section>
+
+    <!-- Clássicos: ajustes prontos que aproximam a CUBE de pedais famosos -->
+    <section class="shelf" aria-labelledby="shelfTitle">
+      <header class="shelf-head">
+        <div>
+          <h2 id="shelfTitle">Clássicos do rock</h2>
+          <p class="hint">Pise num pedal para levar o <b id="shelfSlot">Preset A</b> perto do som dele, ou arraste para a pedaleira acima para combinar. É uma aproximação feita com os blocos da CUBE, não o circuito original.</p>
+        </div>
+        <div class="shelf-tools">
+          <button class="cmp" id="btnCompare" aria-pressed="true" hidden aria-label="Comparar antes e depois, ao vivo no pedal">
+            <span class="cmp-l">Comparar</span><span class="cmp-a">Antes</span><span class="cmp-b on">Depois</span>
+          </button>
+          <div class="seg kinds" id="shelfKinds" role="radiogroup" aria-label="Tipo de pedal"></div>
+        </div>
+      </header>
+      <div class="shelf-grid" id="shelf"></div>
+    </section>
+  </section>
+
+  <!-- BIBLIOTECA -->
+  <section class="tab" id="tab-library" hidden>
+    <div class="bar">
+      <input class="search" id="libSearch" type="search" placeholder="Buscar timbre (ex.: blues, metal, slap)" aria-label="Buscar timbre">
+      <div class="actions">
+        <button class="btn" id="libExport">Exportar</button>
+        <label class="btn">Importar<input type="file" id="libImport" accept=".json" hidden></label>
+      </div>
+    </div>
+    <div class="chips" id="libTags" role="group" aria-label="Filtrar por estilo"></div>
+    <div id="lib"></div>
+  </section>
+
+  <!-- GABINETES: IR própria nos IR CAB 1–8 -->
+  <section class="tab" id="tab-cabs" hidden>
+    <div class="bar">
+      <p class="hint" id="irIntro">Cada knob <b>IR CAB</b> de 1 a 8 toca uma resposta de caixa (IR) guardada no pedal. Aqui você troca qualquer uma por um arquivo <b>.wav</b> seu.
+        Antes de gravar, o app guarda a IR original e dá para voltar a ela.</p>
+      <div class="actions">
+        <button class="btn" id="irExport" title="Arquivo com os originais guardados (para guardar fora do app)">Baixar backup</button>
+        <label class="btn">Importar backup<input type="file" id="irImport" accept=".json" hidden></label>
+        <button class="btn" id="irReadAll">Ler os 8 do pedal</button>
+      </div>
+    </div>
+    <p class="warnbox" id="irBlocked" hidden></p>
+    <div class="irgrid" id="irGrid"></div>
+    <section class="cablib" aria-labelledby="cablibTitle">
+      <header class="shelf-head">
+        <div>
+          <h2 id="cablibTitle">Base de gabinetes</h2>
+          <p class="hint">Caixas famosas recriadas a partir da curva de resposta típica de cada uma. É aproximação, não a gravação do gabinete original. Ouça no pedal antes de gravar.</p>
+        </div>
+        <div class="seg kinds" id="cablibSize" role="radiogroup" aria-label="Tamanho da caixa"></div>
+      </header>
+      <div class="cablib-grid" id="cablib"></div>
+    </section>
+    <p class="hint center">O pedal usa os primeiros 10,7 ms da IR (512 amostras a 48 kHz). IRs mais longas são cortadas com um final suave; o volume é ajustado pelo pico, como no CubeSuite.</p>
+    <input type="file" id="irFile" accept=".wav,audio/wav,audio/x-wav" hidden>
+  </section>
+
+  <!-- AFINADOR -->
+  <section class="tab" id="tab-tuner" hidden>
+    <div class="tuner">
+      <div class="tuner-controls">
+        <label>Entrada <select id="tunInput"><option value="">Padrão do sistema</option></select></label>
+        <label>Afinação <select id="tunPreset"></select></label>
+        <label>Lá (A4)<span class="suffix"><input id="tunA4" type="number" min="430" max="450" value="440"><span>Hz</span></span></label>
+        <button class="btn primary" id="tunStart">Começar a ouvir</button>
+      </div>
+      <div class="dial">
+        <div class="note idle" id="tunNote">–</div>
+        <div class="meter"><div class="scale"></div><div class="needle" id="tunNeedle"></div></div>
+        <div class="cents" id="tunCents">toque uma corda</div>
+      </div>
+      <div class="strings" id="tunStrings"></div>
+      <p class="hint">Com o pedal no USB, o afinador usa a entrada de áudio dele (“USB-Audio”) automaticamente: é só plugar o instrumento no pedal. Sem o pedal, funciona com microfone em ambiente silencioso.</p>
+    </div>
+  </section>
+
+  <!-- BACKUP -->
+  <section class="tab" id="tab-backup" hidden>
+    <div class="bar">
+      <p class="hint">Um backup do banco (A, B, C) é feito ao conectar e antes de cada gravação. Ficam os 30 mais recentes.</p>
+      <div class="actions">
+        <label class="btn">Importar arquivo<input type="file" id="bkImport" accept=".json" hidden></label>
+      </div>
+    </div>
+    <div class="backups" id="backups"></div>
+  </section>
+
+  <!-- LOG -->
+  <section class="tab" id="tab-log" hidden>
+    <div class="bar">
+      <div class="ports">
+        <label>Entrada <select id="portIn"></select></label>
+        <label>Saída <select id="portOut"></select></label>
+      </div>
+      <div class="actions"><button class="btn" id="logClear">Limpar</button></div>
+    </div>
+    <pre class="log" id="log"></pre>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h3 id="dlgTitle"></h3>
+    <div id="dlgBody"></div>
+    <menu><button value="cancel" class="btn">Cancelar</button><button value="ok" class="btn primary" id="dlgOk">Confirmar</button></menu>
+  </form>
+</dialog>
+<div class="irbusy" id="irBusy" hidden role="alertdialog" aria-modal="true" aria-labelledby="irBusyTitle">
+  <div class="irbusy-box">
+    <h3 id="irBusyTitle">Gravando</h3>
+    <p id="irBusyStep" aria-live="polite"></p>
+    <div class="progress"><i id="irBusyBar"></i></div>
+    <p class="hint">Não desligue o cabo USB nem o pedal até terminar.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="msg"></span><button class="btn small" id="toastAct" hidden></button><button class="x" id="toastX" aria-label="Fechar aviso">×</button></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

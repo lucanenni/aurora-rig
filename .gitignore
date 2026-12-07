@@ -1,0 +1,14 @@
+# executáveis gerados (publicar como Release, não no código)
+*.exe
+
+# dados pessoais: backups do seu pedal
+backups/
+
+# material de consulta local (não vai para o repositório)
+ref/
+
+# outros
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

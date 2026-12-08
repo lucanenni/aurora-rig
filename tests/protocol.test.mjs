@@ -40,5 +40,8 @@ assert.deepEqual(P.clampParams(ac, "acoustic"), ac);
 assert.equal(P.clampParams(ac).tone, 15); // sem versão: faixa da escolhida (Guitarra)
 assert.equal(P.clampParams({ ...ac, mix: 99 }, "acoustic").mix, 31);
 assert.equal(P.PARAM_MAX.tone, 15); // não mexe na versão escolhida
+const acBank = P.decodeBank(P.encodeBank({ A: ac, B: ac, C: ac }, null, "acoustic"));
+assert.deepEqual(acBank.B, ac); // banco do Violão montado com a Guitarra no topo
+assert.equal(P.decodeBank(P.encodeBank({ A: ac, B: ac, C: ac })).A.tone, 15);
 
 console.log("ok — protocolo: envelope, 7 bits, escrita ao vivo e banco do pedal | A:", JSON.stringify(bank.A));

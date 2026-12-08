@@ -1018,11 +1018,26 @@ $("#backups").addEventListener("click", async (e) => {
   if (b.dataset.bkDl !== undefined) {
     const bank = P.decodeBank(bytesOf(bk.hex));
     return download(`cube-baby-backup-${new Date(bk.at).toISOString().slice(0, 19).replace(/:/g, "")}.json`,
-      { app: "aurora-rig", kind: "bank", at: bk.at, hex: bk.hex, A: bank.A, B: bank.B, C: bank.C });
+      { app: "aurora-rig", kind: "bank", ...(P.MODELS[bk.model] ? { model: bk.model } : {}), at: bk.at, hex: bk.hex, A: bank.A, B: bank.B, C: bank.C });
   }
-  loadBankIntoEditor(bytesOf(bk.hex), "backup");
+  loadBankIntoEditor(bytesOf(bk.hex), "backup", bk.model);
 });
-function loadBankIntoEditor(raw, from) {
+// Banco de outra versão (ex.: do Violão com a Guitarra no topo): pergunta antes de trocar a versão,
+// em vez de cortar os valores nas faixas da versão escolhida. Devolve false se o músico desistir.
+async function matchBankModel(model) {
+  if (!P.MODELS[model] || model === state.model) return true;
+  const bank = P.MODELS[model].name, cur = P.MODELS[state.model].name;
+  const real = state.client?.connected && !(state.client instanceof SimClient);
+  const choice = await ask(t("Banco de outra versão"),
+    `<p>${t("Este banco é da {bank}, mas no topo está escolhida a {cur}. Carregado assim, os valores seriam cortados nas faixas da {cur}.", { bank, cur })}</p>
+     ${real ? `<p class="hint">${t("O pedal conectado está configurado como {cur}: só salve nele se ele for mesmo uma {bank}.", { bank, cur })}</p>` : ""}`,
+    null, [{ value: "cancel", label: t("Cancelar") }, { value: "switch", label: t("Trocar para {bank} e carregar", { bank }), primary: true }]);
+  if (choice !== "switch") { toast(t("Nada foi carregado.")); return false; }
+  $(`#model [data-model="${model}"]`).click();
+  return true;
+}
+async function loadBankIntoEditor(raw, from, model) {
+  if (!(await matchBankModel(model))) return;
   const bank = P.decodeBank(raw);
   const before = snapshot();
   P.SLOTS.forEach((s) => applyParams(s, bank[s]));
@@ -1034,9 +1049,10 @@ $("#bkImport").addEventListener("change", async (e) => {
     const d = JSON.parse(await e.target.files[0].text());
     const hasSlots = P.SLOTS.every((s) => d?.[s] && typeof d[s] === "object");
     if (!(typeof d?.hex === "string" || (d?.kind === "bank" && hasSlots) || hasSlots)) throw new Error(t("não é um backup de presets (use o arquivo baixado na aba Backup)"));
-    const raw = typeof d.hex === "string" ? bytesOf(d.hex) : P.encodeBank(d);
+    const model = P.MODELS[d.model] ? d.model : undefined; // arquivos antigos não dizem a versão
+    const raw = typeof d.hex === "string" ? bytesOf(d.hex) : P.encodeBank(d, null, model);
     if (raw.length !== P.BANK_BYTES || raw.some((b) => Number.isNaN(b))) throw new Error(t("o banco do arquivo está incompleto"));
-    loadBankIntoEditor(raw, "arquivo");
+    await loadBankIntoEditor(raw, "arquivo", model);
   } catch (err) { toast(t("Arquivo inválido: {err}", { err: tr(err.message) }), true); }
   e.target.value = "";
 });

@@ -469,6 +469,11 @@ export const DICT = {
   "não é um backup de presets (use o arquivo baixado na aba Backup)": ["not a preset backup (use the file downloaded from the Backup tab)", "non è un backup di preset (usa il file scaricato dalla scheda Backup)"],
   "o banco do arquivo está incompleto": ["the bank in the file is incomplete", "il banco nel file è incompleto"],
   "Limpar": ["Clear", "Pulisci"],
+  "Banco de outra versão": ["Bank from another version", "Banco di un'altra versione"],
+  "Este banco é da {bank}, mas no topo está escolhida a {cur}. Carregado assim, os valores seriam cortados nas faixas da {cur}.": ["This bank is for the {bank}, but the {cur} is selected at the top. Loaded as is, the values would be cut to the {cur}'s ranges.", "Questo banco è per il {bank}, ma in alto è selezionato il {cur}. Caricandolo così, i valori verrebbero tagliati ai limiti del {cur}."],
+  "O pedal conectado está configurado como {cur}: só salve nele se ele for mesmo uma {bank}.": ["The connected pedal is set up as a {cur}: only save to it if it really is a {bank}.", "Il pedale collegato è impostato come {cur}: salva sul pedale solo se è davvero un {bank}."],
+  "Trocar para {bank} e carregar": ["Switch to {bank} and load", "Passa a {bank} e carica"],
+  "Nada foi carregado.": ["Nothing was loaded.", "Non è stato caricato nulla."],
   "Fechar o Aurora RIG?": ["Close Aurora RIG?", "Chiudere Aurora RIG?"],
   "Há alterações que ainda não foram salvas no pedal. Elas continuam guardadas no app.": ["There are changes not yet saved to the pedal. They remain stored in the app.", "Ci sono modifiche non ancora salvate sul pedale. Restano conservate nell'app."],
 

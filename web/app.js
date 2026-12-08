@@ -852,14 +852,18 @@ const flushDone = async () => { while (flushing || pending.size) await new Promi
 
 // ------------------------------------------------------------------ biblioteca
 // Normaliza um timbre guardado ou importado: só os campos conhecidos, com os tipos certos.
-const cleanLibItem = (x) => ({
-  ...(x.id ? { id: String(x.id) } : {}),
-  name: String(x.name).slice(0, 80),
-  tags: Array.isArray(x.tags) ? x.tags.map(String).filter(Boolean).slice(0, 12) : [],
-  model: P.MODELS[x.model] ? x.model : "guitar",
-  params: P.clampParams(x.params),
-  ...(x.at ? { at: +x.at || Date.now() } : {}),
-});
+// A faixa é a da versão do próprio timbre, não a escolhida no topo.
+const cleanLibItem = (x) => {
+  const model = P.MODELS[x.model] ? x.model : "guitar";
+  return {
+    ...(x.id ? { id: String(x.id) } : {}),
+    name: String(x.name).slice(0, 80),
+    tags: Array.isArray(x.tags) ? x.tags.map(String).filter(Boolean).slice(0, 12) : [],
+    model,
+    params: P.clampParams(x.params, model),
+    ...(x.at ? { at: +x.at || Date.now() } : {}),
+  };
+};
 const userLib = () => { const l = store.get("lib", []); return Array.isArray(l) ? l.filter((x) => x?.params && x.name).map(cleanLibItem) : []; };
 // Cada versão mostra os knobs que definem o timbre dela (a serigrafia do próprio pedal).
 const LIB_SPECS = {

@@ -33,4 +33,12 @@ const bank = P.decodeBank(resp.data);
 assert.deepEqual(bank.A, { type: 7, gain: 7, tone: 9, reverb: 5, feedback: 52, volume: 65, time: 20, mix: 30, modulation: 7, cabinet: 4, irSection: 1, delaySection: 1, toneSection: 1 });
 assert.equal(bank.C.cabinet, 2);
 assert.deepEqual(P.encodeBank(bank, bank.raw), bank.raw);
+// faixas por versão: um timbre do Violão não é cortado com a Guitarra escolhida no topo
+P.useModel("guitar");
+const ac = { type: 66, gain: 62, tone: 66, reverb: 40, feedback: 0, volume: 92, time: 2, mix: 8, modulation: 3, cabinet: 1, irSection: 1, delaySection: 1, toneSection: 1 };
+assert.deepEqual(P.clampParams(ac, "acoustic"), ac);
+assert.equal(P.clampParams(ac).tone, 15); // sem versão: faixa da escolhida (Guitarra)
+assert.equal(P.clampParams({ ...ac, mix: 99 }, "acoustic").mix, 31);
+assert.equal(P.PARAM_MAX.tone, 15); // não mexe na versão escolhida
+
 console.log("ok — protocolo: envelope, 7 bits, escrita ao vivo e banco do pedal | A:", JSON.stringify(bank.A));

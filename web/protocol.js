@@ -215,8 +215,15 @@ export function decodeMessage(sysex) {
 }
 
 // ---------------------------------------------------------------- presets
-export const clamp = (name, v) => Math.max(0, Math.min(PARAM_MAX[name], Math.round(Number(v) || 0)));
-export const clampParams = (p) => Object.fromEntries(PARAMS.map((n) => [n, clamp(n, p?.[n] ?? 0)]));
+// Faixas de uma versão específica, sem depender da que está escolhida no topo.
+export const maxFor = (model) => ({ ...GUITAR_MAX, ...(MODELS[model]?.max || {}) });
+export const clamp = (name, v, max = PARAM_MAX) => Math.max(0, Math.min(max[name], Math.round(Number(v) || 0)));
+// Sem model: faixa da versão escolhida. Com model: a da versão dona dos valores (ex.: timbre do Violão
+// importado com a Guitarra no topo não pode ser cortado nas faixas da Guitarra).
+export const clampParams = (p, model) => {
+  const max = model ? maxFor(model) : PARAM_MAX;
+  return Object.fromEntries(PARAMS.map((n) => [n, clamp(n, p?.[n] ?? 0, max)]));
+};
 export function liveAddress(slot, name) {
   const s = SLOTS.indexOf(slot), k = PARAMS.indexOf(name);
   if (s < 0 || k < 0) throw new Error(`endereço ao vivo inválido (${slot}, ${name})`);

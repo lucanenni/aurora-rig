@@ -1,18 +1,22 @@
 {
  ". Edita os 3 presets; luz do knob piscando = o valor guardado é outro, até você girar.": {
   "en": ". Edits the 3 presets; a blinking knob light = the stored value is different, until you turn it.",
-  "es": ". Edita los 3 presets; luz de la perilla parpadeando = el valor guardado es otro, hasta que la gires."
+  "es": ". Edita los 3 presets; luz de la perilla parpadeando = el valor guardado es otro, hasta que la gires.",
+  "it": ". Modifica i 3 preset; la luce della manopola che lampeggia = il valore salvato è diverso, finché non la giri."
  },
  ". Os knobs valem na hora; A, B e C ligam e desligam os blocos. O volume final fica em 80% e o VOLUME ajusta o nível do timbre.": {
   "en": ". The knobs act right away; A, B and C turn the blocks on and off. Master volume stays at 80% and VOLUME sets the tone's level.",
-  "es": ". Las perillas actúan al instante; A, B y C encienden y apagan los bloques. El volumen final queda en 80% y VOLUME ajusta el nivel del tono."
+  "es": ". Las perillas actúan al instante; A, B y C encienden y apagan los bloques. El volumen final queda en 80% y VOLUME ajusta el nivel del tono.",
+  "it": ". Le manopole agiscono subito; A, B e C accendono e spengono i blocchi. Il volume finale resta all’80% e VOLUME regola il livello del suono."
  },
  ". Page Up/Page Down passam de cena, e controladoras de pé USB que imitam teclado também funcionam.": {
   "en": ". Page Up/Page Down change scenes, and USB foot controllers that act as a keyboard also work.",
-  "es": ". Page Up/Page Down cambian de escena, y los controladores de pie USB que imitan un teclado también funcionan."
+  "es": ". Page Up/Page Down cambian de escena, y los controladores de pie USB que imitan un teclado también funcionan.",
+  "it": ". Page Up/Page Down cambiano scena, e funzionano anche i controller USB a pedale che imitano una tastiera."
  },
  ". Pise e ele conta até o próximo compasso, grava o tamanho escolhido e repete; pise de novo para gravar outra camada por cima (até 8). Grava a mesma entrada do afinador e do gravador. A pedaleira MIDI de pé também aciona (Palco → Pedal MIDI → LOOP).": {
   "en": ". Press it and it counts to the next bar, records the chosen length and repeats; press again to record another layer on top (up to 8). It records the same input as the tuner and the recorder. The MIDI foot controller can trigger it too (Stage → MIDI pedal → LOOP).",
-  "es": ". Písalo y cuenta hasta el próximo compás, graba la duración elegida y la repite; pisa de nuevo para grabar otra capa encima (hasta 8). Graba la misma entrada que el afinador y la grabadora. La pedalera MIDI de pie también lo activa (Escenario → Pedal MIDI → LOOP)."
+  "es": ". Písalo y cuenta hasta el próximo compás, graba la duración elegida y la repite; pisa de nuevo para grabar otra capa encima (hasta 8). Graba la misma entrada que el afinador y la grabadora. La pedalera MIDI de pie también lo activa (Escenario → Pedal MIDI → LOOP).",
+  "it": ". Premi e conta fino alla battuta successiva, registra la lunghezza scelta e ripete; premi di nuovo per registrare un altro strato sopra (fino a 8). Registra lo stesso ingresso dell’accordatore e del registratore. Lo attiva anche il controller MIDI a pedale (Palco → Pedale MIDI → LOOP)."
  }
 }

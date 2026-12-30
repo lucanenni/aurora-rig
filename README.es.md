@@ -38,7 +38,7 @@ desde la pantalla:
 | **Respaldo** | El banco del pedal se guarda al conectar y antes de cada grabación. Deshacer y rehacer en las ediciones de los presets. |
 | **Versión nueva** | La app revisa una vez al día si salió una versión nueva en GitHub y avisa (solo lee la página de versiones; no envía nada). |
 | **Android** | La misma pantalla abre en el Chrome de Android en [lucasrmonteiro07.github.io/aurora-rig](https://lucasrmonteiro07.github.io/aurora-rig/) y se puede instalar como app (menú → Instalar app). Conecta el pedal con un cable USB-C OTG. iPhone y iPad no sirven: Safari no tiene Web MIDI. |
-| **Idiomas** | Português, English y Español: elige en la esquina de arriba (PT, EN, ES). La primera vez, la app usa el idioma del sistema. |
+| **Idiomas** | Português, English, Español e Italiano: elige en la esquina de arriba (PT, EN, ES, IT). La primera vez, la app usa el idioma del sistema. |
 | **Diagnóstico** | En la pestaña Log MIDI, **Copiar diagnóstico** reúne la versión de la app, el sistema, el pedal y los últimos mensajes para pegarlos en un reporte de problema (no incluye tus tonos). |
 
 Sirve en las tres versiones de la CUBE Baby: **Guitarra**, **Bajo** y **Acústica (AC)**. Con el pedal conectado, la app elige la versión sola y bloquea el selector en ella; sin el pedal, el selector de arriba cambia todo el panel
@@ -341,7 +341,7 @@ aurora-rig/
 └── docs/img/             # imágenes de este README
 ```
 
-**Idiomas.** La app está escrita en portugués; `web/i18n.js` cambia en pantalla cada texto por la traducción de `web/i18n/en.js` y `es.js`. Después de cambiar textos, ejecuta `node tools/i18n-extrair.mjs`, traduce los nuevos en `tools/i18n/trad-*.json` y ejecuta `node tools/i18n-juntar.mjs` (`npm test` avisa si falta alguno).
+**Idiomas.** La app está escrita en portugués; `web/i18n.js` cambia en pantalla cada texto por la traducción de `web/i18n/en.js`, `es.js` y `it.js`. Después de cambiar textos, ejecuta `node tools/i18n-extrair.mjs`, traduce los nuevos en `tools/i18n/trad-*.json` y ejecuta `node tools/i18n-juntar.mjs` (`npm test` avisa si falta alguno).
 
 ## Aviso
 

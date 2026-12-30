@@ -1,18 +1,22 @@
 {
  "O loop foi gravado em {0} BPM, {1}. Volte o CLICK a esse andamento ou apague o loop.": {
   "en": "The loop was recorded at {0} BPM, {1}. Set the CLICK back to that tempo or clear the loop.",
-  "es": "El loop se grabó a {0} BPM, {1}. Vuelve el CLICK a ese tempo o borra el loop."
+  "es": "El loop se grabó a {0} BPM, {1}. Vuelve el CLICK a ese tempo o borra el loop.",
+  "it": "Il loop è stato registrato a {0} BPM, {1}. Riporta il CLICK a quel tempo o cancella il loop."
  },
  "Voltar a {0} BPM": {
   "en": "Back to {0} BPM",
-  "es": "Volver a {0} BPM"
+  "es": "Volver a {0} BPM",
+  "it": "Torna a {0} BPM"
  },
  "o áudio parou durante a captura": {
   "en": "the audio stopped during the capture",
-  "es": "el audio se detuvo durante la captura"
+  "es": "el audio se detuvo durante la captura",
+  "it": "l’audio si è fermato durante la cattura"
  },
  "slot inválido": {
   "en": "invalid slot",
-  "es": "slot no válido"
+  "es": "slot no válido",
+  "it": "slot non valido"
  }
 }

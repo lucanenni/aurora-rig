@@ -1,46 +1,57 @@
 {
  "1 · prepara o sinal": {
   "en": "1 · signal prep",
-  "es": "1 · prepara señal"
+  "es": "1 · prepara señal",
+  "it": "1 · prepara il segnale"
  },
  "2 · cria o som": {
   "en": "2 · core sound",
-  "es": "2 · crea el sonido"
+  "es": "2 · crea el sonido",
+  "it": "2 · crea il suono"
  },
  "3 · coloca espaço": {
   "en": "3 · add space",
-  "es": "3 · da espacio"
+  "es": "3 · da espacio",
+  "it": "3 · aggiunge spazio"
  },
  "anos 80": {
   "en": "80s",
-  "es": "años 80"
+  "es": "años 80",
+  "it": "anni ’80"
  },
  "anos 90": {
   "en": "90s",
-  "es": "años 90"
+  "es": "años 90",
+  "it": "anni ’90"
  },
  "alto ganho": {
   "en": "high gain",
-  "es": "alta ganancia"
+  "es": "alta ganancia",
+  "it": "alto gain"
  },
  "batida forte": {
   "en": "hard strumming",
-  "es": "rasgueo fuerte"
+  "es": "rasgueo fuerte",
+  "it": "ritmica decisa"
  },
  "12 cordas": {
   "en": "12-string",
-  "es": "12 cuerdas"
+  "es": "12 cuerdas",
+  "it": "12 corde"
  },
  "sertanejo raiz": {
   "en": "sertanejo raiz",
-  "es": "sertanejo raíz"
+  "es": "sertanejo raíz",
+  "it": "sertanejo raiz"
  },
  "modulação": {
   "en": "modulation",
-  "es": "modulación"
+  "es": "modulación",
+  "it": "modulazione"
  },
  "eco e reverb": {
   "en": "echo and reverb",
-  "es": "eco y reverb"
+  "es": "eco y reverb",
+  "it": "eco e riverbero"
  }
 }

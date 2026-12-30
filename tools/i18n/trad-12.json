@@ -1,10 +1,12 @@
 {
  ") e na luz acima dele para ligar/desligar o bloco (segure para trocar só enquanto segura). Knobs: arraste (com": {
   "en": ") and on the light above it to turn the block on/off (hold it to keep it switched only while held). Knobs: drag (with",
-  "es": ") y en la luz de arriba para encender/apagar el bloque (mantenlo pulsado para que cambie solo mientras lo pulsas). Knobs: arrastra (con"
+  "es": ") y en la luz de arriba para encender/apagar el bloque (mantenlo pulsado para que cambie solo mientras lo pulsas). Knobs: arrastra (con",
+  "it": ") e sulla luce sopra per accendere/spegnere il blocco (tienilo premuto per cambiarlo solo finché premi). Manopole: trascina (con"
  },
  "Pise no footswitch (clique) para ligar ou desligar o bloco; segure para o efeito valer só enquanto segura. A ordem é a do próprio pedal: o hardware da CUBE Baby não deixa trocar.": {
   "en": "Step on the footswitch (click) to turn the block on or off; hold it to apply the effect only while held. The order is the pedal's own: the CUBE Baby hardware doesn't let you change it.",
-  "es": "Pisa el footswitch (clic) para encender o apagar el bloque; mantenlo pulsado para que el efecto valga solo mientras lo pulsas. El orden es el del propio pedal: el hardware de la CUBE Baby no permite cambiarlo."
+  "es": "Pisa el footswitch (clic) para encender o apagar el bloque; mantenlo pulsado para que el efecto valga solo mientras lo pulsas. El orden es el del propio pedal: el hardware de la CUBE Baby no permite cambiarlo.",
+  "it": "Premi il footswitch (clic) per accendere o spegnere il blocco; tienilo premuto perché l’effetto valga solo finché premi. L’ordine è quello del pedale: l’hardware della CUBE Baby non permette di cambiarlo."
  }
 }

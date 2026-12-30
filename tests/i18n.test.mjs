@@ -24,6 +24,7 @@ console.log("ok  tradutor");
 
 assert.equal(pickLang(null, ["pt-BR", "en"]), "pt");
 assert.equal(pickLang(null, ["es-AR"]), "es");
+assert.equal(pickLang(null, ["it-IT", "en"]), "it");
 assert.equal(pickLang(null, ["de-DE", "fr"]), "en");
 assert.equal(pickLang("es", ["pt-BR"]), "es", "a escolha guardada vale mais que o sistema");
 console.log("ok  idioma inicial");
@@ -32,12 +33,12 @@ const lits = literals("const a = `Preset ${x} <b>${y}</b> Salvo`; // comentário
 assert.deepEqual(lits.flatMap(chunks).filter(isText), ["Preset {0}", "Salvo", 'Olá, "mundo"']);
 console.log("ok  extrator");
 
-// todo texto da tela tem tradução nas duas línguas (rode tools/i18n-extrair.mjs e traduza os novos)
+// todo texto da tela tem tradução nas três línguas (rode tools/i18n-extrair.mjs e traduza os novos)
 const web = new URL("../web/", import.meta.url);
 const found = new Set();
 for (const f of readdirSync(web).filter((x) => x.endsWith(".js") && !["sw.js", "i18n.js"].includes(x)))
   for (const l of literals(readFileSync(new URL(f, web), "utf8"))) for (const c of chunks(l)) if (isText(c)) found.add(c);
-for (const lang of ["en", "es"]) {
+for (const lang of ["en", "es", "it"]) {
   const d = (await import(`../web/i18n/${lang}.js`)).default;
   const tr = JSON.parse(JSON.stringify(d));
   const ph = (s) => (s.match(/\{\d+\}/g) || []).sort().join();

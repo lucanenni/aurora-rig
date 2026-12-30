@@ -249,10 +249,11 @@ export function decodeBank(data) {
 }
 
 /** Monta os 48 bytes preservando os bytes 13–15 de cada slot (não documentados). */
-export function encodeBank(slots, baseRaw) {
+// model: de qual versão são os valores (um arquivo pode ser de outra); sem ele, vale a versão escolhida.
+export function encodeBank(slots, baseRaw, model) {
   const out = baseRaw?.length === BANK_BYTES ? Uint8Array.from(baseRaw) : new Uint8Array(BANK_BYTES);
   SLOTS.forEach((s, i) => {
-    const p = clampParams(slots[s]);
+    const p = model ? clampParamsFor(slots[s], model) : clampParams(slots[s]);
     PARAMS.forEach((n, k) => { out[i * SLOT_BYTES + k] = p[n]; });
   });
   return out;

@@ -1502,4 +1502,14 @@ export default {", EQ no meio e sem efeitos.":", EQ in the middle and no effects
 "Mais abas":"More tabs",
 "Versão do pedal, simulação e idioma":"Pedal version, simulation and language",
 "no app estão diferentes dos que estão no pedal (edições que ainda não foram salvas nele).":"in the app differ from the ones on the pedal (edits not saved to it yet).",
-"no app está diferente do que está no pedal (edições que ainda não foram salvas nele).":"in the app differs from the one on the pedal (edits not saved to it yet)."};
+"no app está diferente do que está no pedal (edições que ainda não foram salvas nele).":"in the app differs from the one on the pedal (edits not saved to it yet).",
+", e a escolhida no topo é":", but the version selected at the top is",
+". Cada versão tem os seus knobs e a sua faixa de valores.":". Each version has its own knobs and range of values.",
+"Ajustar os valores":"Adjust the values",
+"Isto foi salvo na versão":"This was saved for",
+"Isto foi salvo na versão {0}, e o pedal ligado é da versão {1}. Os valores abaixo foram ajustados para a faixa dela, e o som vai ser outro.":"This was saved in the {0} version, and the connected pedal is the {1} version. The values below were adjusted to its range, so it will sound different.",
+"Trocar de versão":"Switch version",
+"Trocar de versão?":"Switch version?",
+"Troque de versão para carregar os valores originais. Sem trocar, eles são ajustados para a faixa da versão escolhida, e o som vai ser outro.":"Switch version to load the original values. Without switching, they are adjusted to the range of the selected version, so it will sound different.",
+"Valores da versão {0} ajustados para a faixa da versão {1}.":"Values from the {0} version adjusted to the range of the {1} version.",
+"O app não reconheceu a versão do pedal ligado, e os valores tocam nele assim que forem carregados. Só troque se ele for mesmo da versão {0}.":"The app didn't recognize the version of the connected pedal, and the values play on it as soon as they are loaded. Only switch if it really is the {0} version."};

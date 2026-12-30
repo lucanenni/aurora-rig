@@ -1440,10 +1440,10 @@ $("#backups").addEventListener("click", async (e) => {
   if (b.dataset.bkDl !== undefined) {
     const bank = P.decodeBank(bytesOf(bk.hex));
     return download(`cube-baby-backup-${new Date(bk.at).toISOString().slice(0, 19).replace(/:/g, "")}.json`,
-      { app: "aurora-rig", kind: "bank", at: bk.at, hex: bk.hex, A: bank.A, B: bank.B, C: bank.C });
+      { app: "aurora-rig", kind: "bank", model: bk.model, at: bk.at, hex: bk.hex, A: bank.A, B: bank.B, C: bank.C });
   }
   loadBankIntoEditor(bytesOf(bk.hex), `o backup de ${new Date(bk.at).toLocaleString("pt-BR")}`,
-    { note: bk.model && bk.model !== state.model ? `Este backup foi feito com a versão ${P.MODELS[bk.model]?.label ?? bk.model} escolhida no topo.` : "" });
+    { model: bk.model });
 });
 // Lista o que muda em cada preset: "GAIN 5/7 → 7/7". Os footswitches aparecem como ligado/desligado.
 function bankDiffHtml(next) {
@@ -1457,15 +1457,35 @@ function bankDiffHtml(next) {
   }).join("")}</div>`;
 }
 // what: "o backup", "o arquivo", "os presets de fábrica"
-async function loadBankIntoEditor(raw, what, { note = "" } = {}) {
+// model: a versão de onde o banco veio. Se for outra, oferece trocar antes: cada versão tem a sua faixa de valores.
+async function loadBankIntoEditor(raw, what, { model } = {}) {
   const bank = P.decodeBank(raw);
+  let note = "", undoSwitch = null;
+  if (P.MODELS[model] && model !== state.model) {
+    const from = state.model, theirs = P.MODELS[model].label, ours = P.MODELS[from].label;
+    const pick = $(`#model [data-model="${model}"]`);
+    if (pick.disabled) note = `Isto foi salvo na versão ${theirs}, e o pedal ligado é da versão ${ours}. Os valores abaixo foram ajustados para a faixa dela, e o som vai ser outro.`;
+    else {
+      // pedal real que o app não reconheceu: o seletor fica livre, mas carregar já toca nele
+      const real = state.client?.connected && !(state.client instanceof SimClient);
+      const warn = real ? `<p class="warnbox">O app não reconheceu a versão do pedal ligado, e os valores tocam nele assim que forem carregados. Só troque se ele for mesmo da versão ${theirs}.</p>` : "";
+      const r = await ask("Trocar de versão?", `${warn}<p>Isto foi salvo na versão <b>${theirs}</b>, e a escolhida no topo é <b>${ours}</b>. Cada versão tem os seus knobs e a sua faixa de valores.</p><p>Troque de versão para carregar os valores originais. Sem trocar, eles são ajustados para a faixa da versão escolhida, e o som vai ser outro.</p>`, "", [
+        { value: "cancel", label: "Cancelar" }, { value: "keep", label: "Ajustar os valores" }, { value: "switch", label: "Trocar de versão", primary: true }]);
+      if (r === "switch") {
+        const before = snapshot(), read = state.bank;
+        pick.click();
+        undoSwitch = () => { $(`#model [data-model="${from}"]`).click(); state.bank = read; restoreSnapshot(before); undoReset(); };
+      } else if (r === "keep") note = `Valores da versão ${theirs} ajustados para a faixa da versão ${ours}.`;
+      else return false;
+    }
+  }
   const next = Object.fromEntries(P.SLOTS.map((s) => [s, P.clampParams(bank[s])]));
   if (P.SLOTS.every((s) => P.PARAMS.every((n) => state.edit[s][n] === next[s][n]))) {
     toast(`Nada muda: ${what} e o editor já são iguais.`);
     return "same";
   }
   const go = await ask(`Carregar ${what}?`, `${note ? `<p class="warnbox">${note}</p>` : ""}<p>Isto é o que muda no editor (e ao vivo no pedal). Nada é gravado até você clicar em “Salvar no pedal”.</p>${bankDiffHtml(next)}`, "Carregar");
-  if (!go) return false;
+  if (!go) { undoSwitch?.(); return false; } // desistiu: volta também a versão que estava escolhida
   const before = snapshot();
   undoBreak();
   P.SLOTS.forEach((s) => applyParams(s, next[s]));
@@ -1585,10 +1605,10 @@ $("#bkImport").addEventListener("change", async (e) => {
     const hasSlots = P.SLOTS.every((s) => d?.[s] && typeof d[s] === "object");
     if (!(typeof d?.hex === "string" || (d?.kind === "bank" && hasSlots) || hasSlots)) throw new Error("não é um backup de presets (use o arquivo baixado na aba Backup)");
     if (typeof d.hex === "string" && !hexOk(d.hex)) throw new Error("o banco do arquivo está incompleto ou com valores inválidos");
-    const raw = typeof d.hex === "string" ? bytesOf(d.hex) : P.encodeBank(d);
+    const raw = typeof d.hex === "string" ? bytesOf(d.hex) : P.encodeBank(d, null, P.MODELS[d.model] ? d.model : undefined);
     if (raw.length !== P.BANK_BYTES) throw new Error("o banco do arquivo está incompleto");
-    const other = d.model && P.MODELS[d.model] && d.model !== state.model;
-    const loaded = await loadBankIntoEditor(raw, "o arquivo", { note: other ? `O arquivo é de um ${P.MODELS[d.model].name}; a versão escolhida no topo é ${P.MODELS[state.model].name}.` : "" });
+    const loaded = await loadBankIntoEditor(raw, "o arquivo", { model: d.model });
+    const other = P.MODELS[d.model] && d.model !== state.model; // depois da pergunta: a versão pode ter sido trocada
     if (loaded && d.kind === "full-backup" && d.cabs && d.sim) toast("Esse backup foi feito no Simular: os gabinetes dele não entram como originais do pedal.");
     else if (loaded && d.kind === "full-backup" && d.cabs && !other) { // os originais dos gabinetes vão para o app (nunca para o pedal)
       const r = importIrOriginals(d.cabs);

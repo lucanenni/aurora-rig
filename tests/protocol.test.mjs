@@ -33,4 +33,12 @@ const bank = P.decodeBank(resp.data);
 assert.deepEqual(bank.A, { type: 7, gain: 7, tone: 9, reverb: 5, feedback: 52, volume: 65, time: 20, mix: 30, modulation: 7, cabinet: 4, irSection: 1, delaySection: 1, toneSection: 1 });
 assert.equal(bank.C.cabinet, 2);
 assert.deepEqual(P.encodeBank(bank, bank.raw), bank.raw);
+// arquivo do Violão aberto com a Guitarra escolhida: com o modelo do arquivo, os valores não são cortados (issue 1)
+{
+  P.useModel("guitar");
+  const v = { ...bank.A, tone: 66, gain: 62, reverb: 55 }, slots = { A: v, B: v, C: v };
+  const got = (b) => [b.A.tone, b.A.gain, b.A.reverb];
+  assert.deepEqual(got(P.decodeBank(P.encodeBank(slots, null, "acoustic"))), [66, 62, 55]);
+  assert.deepEqual(got(P.decodeBank(P.encodeBank(slots))), [15, 7, 15]); // sem modelo, vale a versão escolhida
+}
 console.log("ok — protocolo: envelope, 7 bits, escrita ao vivo e banco do pedal | A:", JSON.stringify(bank.A));

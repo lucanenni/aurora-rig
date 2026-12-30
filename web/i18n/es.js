@@ -1303,4 +1303,9 @@ export default {", EQ no meio e sem efeitos.":", EQ en el medio y sin efectos.",
 "o áudio parou durante a captura":"el audio se detuvo durante la captura",
 "slot inválido":"slot no válido",
 ") e na luz acima dele para ligar/desligar o bloco (segure para trocar só enquanto segura). Knobs: arraste (com":") y en la luz de arriba para encender/apagar el bloque (mantenlo pulsado para que cambie solo mientras lo pulsas). Knobs: arrastra (con",
-"Pise no footswitch (clique) para ligar ou desligar o bloco; segure para o efeito valer só enquanto segura. A ordem é a do próprio pedal: o hardware da CUBE Baby não deixa trocar.":"Pisa el footswitch (clic) para encender o apagar el bloque; mantenlo pulsado para que el efecto valga solo mientras lo pulsas. El orden es el del propio pedal: el hardware de la CUBE Baby no permite cambiarlo."};
+"Pise no footswitch (clique) para ligar ou desligar o bloco; segure para o efeito valer só enquanto segura. A ordem é a do próprio pedal: o hardware da CUBE Baby não deixa trocar.":"Pisa el footswitch (clic) para encender o apagar el bloque; mantenlo pulsado para que el efecto valga solo mientras lo pulsas. El orden es el del propio pedal: el hardware de la CUBE Baby no permite cambiarlo.",
+"Mais":"Más",
+"Mais abas":"Más pestañas",
+"Versão do pedal, simulação e idioma":"Versión del pedal, simulación e idioma",
+"no app estão diferentes dos que estão no pedal (edições que ainda não foram salvas nele).":"en la app son diferentes de los que están en el pedal (cambios aún no guardados en él).",
+"no app está diferente do que está no pedal (edições que ainda não foram salvas nele).":"en la app es diferente del que está en el pedal (cambios aún no guardados en él)."};

@@ -60,6 +60,7 @@
       <span class="sync" id="sync" aria-live="polite"></span>
     </div>
     <button class="btn primary" id="btnConnect">Conectar</button>
+    <button class="icon-btn" id="btnOpt" aria-expanded="false" aria-label="Versão do pedal, simulação e idioma"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     <button class="btn ghost" id="btnSim" title="Testar a interface sem o pedal">Simular</button>
     <label class="lang" title="Idioma · Language · Idioma"><span class="sr-only">Idioma</span>
       <select id="lang" aria-label="Idioma · Language · Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select>
@@ -82,6 +83,8 @@
   <button role="tab" id="tb-backup" aria-controls="tab-backup" data-tab="backup"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/><path d="M12 8v4l3 2"/></svg>Backup</button>
   <button role="tab" id="tb-log" aria-controls="tab-log" data-tab="log"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l4 4-4 4M11 17h8"/></svg>Log MIDI</button>
 </nav>
+<!-- só no celular: as abas menos usadas abrem acima da barra -->
+<button class="tab-more" id="tabMore" aria-expanded="false" aria-label="Mais abas"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg><span>Mais</span></button>
 
 <main>
   <!-- EDITOR -->
@@ -565,6 +568,17 @@
     <pre class="log" id="log"></pre>
   </section>
 </main>
+
+<!-- só no celular: preset, desfazer e salvar sempre ao alcance do polegar -->
+<div class="mbar" id="mbar" role="group" aria-label="Preset">
+  <div class="mb-slots" id="mbSlots" role="radiogroup" aria-label="Preset">
+    <button role="radio" data-pick="A" aria-label="Preset A"><b>A</b><small></small></button>
+    <button role="radio" data-pick="B" aria-label="Preset B"><b>B</b><small></small></button>
+    <button role="radio" data-pick="C" aria-label="Preset C"><b>C</b><small></small></button>
+  </div>
+  <button class="icon-btn" id="mbUndo" aria-label="Desfazer" disabled><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -3)"/></svg></button>
+  <button class="btn" id="mbSave" aria-label="Salvar no pedal">Salvar</button>
+</div>
 
 <dialog id="dlg">
   <form method="dialog">

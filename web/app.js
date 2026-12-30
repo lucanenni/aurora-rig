@@ -188,6 +188,8 @@ function refreshButtons() {
   const save2 = $("#btnSave2");
   if (save2.getAttribute("aria-busy") !== "true") save2.disabled = !on || lock;
   save2.classList.toggle("primary", on && dirty);
+  $("#mbSave").disabled = !on || lock;
+  $("#mbSave").classList.toggle("primary", on && dirty);
 }
 
 // Indicador de envio ao vivo: o músico precisa saber que o pedal recebeu (Doherty).
@@ -294,7 +296,7 @@ async function readFromPedal(isConnect = false) {
     state.bank = bank;
     if (isConnect && store.get("offlineEdits", false) && differs.length) {
       const choice = await ask("Qual versão usar?",
-        `<p>${differs.length > 1 ? `Os presets <b>${differs.join(", ")}</b> no app estão diferentes dos que estão` : `O preset <b>${differs[0]}</b> no app está diferente do que está`} no pedal (edições que ainda não foram salvas nele).</p>`,
+        `<p>${differs.length > 1 ? `Os presets <b>${differs.join(", ")}</b> no app estão diferentes dos que estão no pedal (edições que ainda não foram salvas nele).` : `O preset <b>${differs[0]}</b> no app está diferente do que está no pedal (edições que ainda não foram salvas nele).`}</p>`,
         null, [{ value: "pedal", label: "Usar os do pedal" }, { value: "app", label: "Mandar os do app", primary: true }]);
       if (choice !== "app" && choice !== "pedal") { // Esc ou fechar: não perde nada e não envia nada
         renderAll();
@@ -400,6 +402,7 @@ function refreshUndo() {
   const u = $("#btnUndo"), r = $("#btnRedo");
   if (u) u.disabled = !undo.past.length;
   if (r) r.disabled = !undo.future.length;
+  $("#mbUndo").disabled = !undo.past.length;
 }
 function undoStep(dir) {
   const from = dir < 0 ? undo.past : undo.future, to = dir < 0 ? undo.future : undo.past;
@@ -690,6 +693,12 @@ function makeKnob(name) {
 
 // O mesmo parâmetro aparece no Editor e na Pedaleira: todos os knobs dele são atualizados juntos.
 let knobEls = [];
+let openStomp = ""; // celular: qual pedal está aberto (um por vez)
+const markOpenStomp = () => $$("#board .stomp").forEach((s) => {
+  const on = s.dataset.sec === openStomp;
+  s.classList.toggle("open", on);
+  $(".stomp-head", s).setAttribute("aria-expanded", on);
+});
 // Editor e Pedaleira montados pelo layout do modelo: mesma ordem e serigrafia do painel real.
 const STOMP_COLOR = { toneSection: "red", delaySection: "blue", irSection: "green" };
 const RESET_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -703,11 +712,18 @@ function renderLayout() {
   $("#pedalKnobs").innerHTML = M.knobs.map(([n, , , , sec]) => slot(n, sec)).join("");
   $$("[data-foot]").forEach((el) => (el.textContent = M.sections[el.dataset.foot][0]));
   const cable = (i) => `<svg class="cable" viewBox="0 0 64 40" aria-hidden="true"><path d="M0 20 C16 ${i % 2 ? 38 : 2}, 30 ${i % 2 ? 2 : 38}, 64 20"/></svg>`;
+  // no celular o pedal vira uma linha (nome + valores) que abre ao toque; ver "celular" no app.css
+  const head = (sec, title) => `<button class="stomp-head" data-open="${sec}" aria-expanded="${openStomp === sec}"><b>${esc(title)}</b><span class="stomp-sum"></span></button>`;
+  // no dedo, escolher o amp ou o gabinete numa lista é mais fácil do que acertar no knob
+  const pick = (n, label, opts) => `<label class="stomp-pick">${label}<select data-set="${n}">${opts.map((o, i) => `<option value="${i}">${esc(o)}</option>`).join("")}</select></label>`;
+  const picks = (ks) => (ks.some((k) => k[0] === "type" && k[3] === "amp") ? pick("type", "Modelo do amp", M.amps.map((a) => a[0])) : "")
+    + (ks.some((k) => k[0] === "cabinet" && k[3] === "cab") ? pick("cabinet", "Gabinete (IR)", Array.from({ length: 9 }, (_, i) => P.cabLabel(i))) : "");
   const stomp = (sec, i) => {
     const [silk, name, desc] = M.sections[sec];
     const ks = M.knobs.filter((k) => k[4] === sec);
     return `${cable(i)}
       <article class="stomp ${STOMP_COLOR[sec]}" data-sec="${sec}" aria-label="Pedal ${esc(name)}">
+        ${head(sec, silk)}${picks(ks)}
         <button class="stomp-reset" data-reset="${sec}" aria-label="Reset do pedal ${esc(name)}: knobs voltam ao padrão">${RESET_ICON}Reset</button>
         <div class="stomp-knobs k${ks.length}">${ks.map(([n]) => slot(n, sec)).join("")}</div>
         <h3 class="stomp-name">${esc(silk)}<small>${esc(desc)}</small></h3>
@@ -718,6 +734,7 @@ function renderLayout() {
     ${M.chain.map(stomp).join("")}
     ${cable(M.chain.length)}
     <article class="stomp silver" data-sec="master" aria-label="Pedal Volume">
+      ${head("master", "VOLUME")}
       <button class="stomp-reset" data-reset="master" aria-label="Reset do Volume: volta ao padrão">${RESET_ICON}Reset</button>
       <div class="stomp-knobs k1">${slot("volume", "master")}</div>
       <h3 class="stomp-name">VOLUME<small>saída geral</small></h3>
@@ -730,6 +747,7 @@ function renderLayout() {
     k.append(el);
     return [k.dataset.knob, el];
   });
+  markOpenStomp();
   $("#ampPanel").hidden = !M.amps.length;
   $(".details").classList.toggle("no-amps", !M.amps.length);
   $("#unverified").hidden = M.verified;
@@ -747,7 +765,13 @@ function resetKnobs(names, what) {
   renderUnit();
   toast(`${what} voltou ao padrão no Preset ${state.slot}.`, { kind: "ok", action: { label: "Desfazer", run: () => restoreSnapshot(before) } });
 }
+$("#board").addEventListener("change", (e) => {
+  const s = e.target.closest("[data-set]");
+  if (s) setParam(s.dataset.set, +s.value);
+});
 $("#board").addEventListener("click", (e) => {
+  const h = e.target.closest("[data-open]");
+  if (h) { openStomp = openStomp === h.dataset.open ? "" : h.dataset.open; markOpenStomp(); return; }
   const b = e.target.closest("[data-reset]");
   if (!b) return;
   const sec = b.dataset.reset, M = P.MODELS[state.model];
@@ -794,7 +818,13 @@ function renderUnit() {
     b.setAttribute("aria-checked", s === state.slot);
     $("small", b).textContent = amps[state.edit[s].type]?.[0] ?? "";
   });
-  $$("#picks button").forEach((b) => b.setAttribute("aria-checked", b.dataset.pick === state.slot));
+  $$("#picks button, #mbSlots button").forEach((b) => b.setAttribute("aria-checked", b.dataset.pick === state.slot));
+  $$("#mbSlots button").forEach((b) => ($("small", b).textContent = amps[state.edit[b.dataset.pick].type]?.[0] ?? ""));
+  $$("#board [data-set]").forEach((s) => (s.value = cur[s.dataset.set]));
+  // resumo da linha: o que cada pedal está fazendo, sem precisar abrir
+  const isAmp = (k) => k.parentNode.dataset.knob === "type" && amps.length > 0; // o nome do amp vem primeiro e dispensa rótulo
+  $$("#board .stomp").forEach((s) => ($(".stomp-sum", s).innerHTML = $$(".knob", s).sort((a, b) => isAmp(b) - isAmp(a))
+    .map((k) => `<span>${isAmp(k) ? "" : `${esc($(".lbl", k).textContent)} `}<i>${esc($(".val", k).textContent)}</i></span>`).join("")));
   $("#boardAmp").textContent = amps[cur.type]?.[0] ?? "";
   renderUnitNote(cur);
   markShelf();
@@ -1093,12 +1123,14 @@ $("#btnRevert").addEventListener("click", () => {
 
 $("#btnSave").addEventListener("click", () => saveToPedal());
 $("#btnSave2").addEventListener("click", () => saveToPedal());
-$("#picks").addEventListener("click", (e) => {
+["#picks", "#mbSlots"].forEach((g) => $(g).addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   state.slot = b.dataset.pick;
   renderUnit();
-});
+}));
+$("#mbSave").addEventListener("click", () => saveToPedal());
+$("#mbUndo").addEventListener("click", () => undoStep(-1));
 async function saveToPedal() {
   if (!state.client?.connected) return toast("Conecte o pedal para salvar.");
   if (pedalBusy() || $("#dlg").open) return;
@@ -1437,7 +1469,7 @@ async function loadBankIntoEditor(raw, what, { note = "" } = {}) {
   undoBreak();
   P.SLOTS.forEach((s) => applyParams(s, next[s]));
   undoBreak();
-  document.querySelector('[data-tab="editor"]').click();
+  homeTab().click();
   toast(`${what[0].toUpperCase() + what.slice(1)} no editor (e ao vivo). Clique em “Salvar no pedal” para gravar.`, { action: { label: "Desfazer", run: () => restoreSnapshot(before) } });
   return true;
 }
@@ -3268,8 +3300,27 @@ $("#deckBoard").addEventListener("drop", (e) => {
 });
 
 // ------------------------------------------------------------------ abas
+// Celular: a Pedaleira é a tela inicial, 4 abas ficam na barra de baixo e as outras abrem em "Mais".
+const homeTab = () => $(matchMedia("(max-width: 720px)").matches ? "#tb-board" : "#tb-editor");
+const EXTRA_TABS = ["editor", "cabs", "backup", "log"]; // as mesmas do bloco "celular" no app.css
+function openMore(on) {
+  $(".tabs").classList.toggle("more", on);
+  $("#tabMore").setAttribute("aria-expanded", on);
+}
+function openOpt(on) {
+  $(".top").classList.toggle("open", on);
+  $("#btnOpt").setAttribute("aria-expanded", on);
+}
+$("#tabMore").addEventListener("click", () => openMore(!$(".tabs").classList.contains("more")));
+$("#btnOpt").addEventListener("click", () => openOpt(!$(".top").classList.contains("open")));
+document.addEventListener("click", (e) => { if (!e.target.closest(".tabs, #tabMore")) openMore(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !$(".tabs").classList.contains("more")) return;
+  openMore(false);
+  $("#tabMore").focus();
+});
 $(".tabs").addEventListener("keydown", (e) => {
-  const tabs = $$(".tabs [role=tab]"), i = tabs.indexOf(document.activeElement);
+  const tabs = $$(".tabs [role=tab]").filter((t) => t.offsetParent), i = tabs.indexOf(document.activeElement);
   const k = { ArrowRight: 1, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }[e.key];
   if (i < 0 || k === undefined) return;
   e.preventDefault();
@@ -3280,6 +3331,9 @@ $(".tabs").addEventListener("keydown", (e) => {
 $$(".tabs button").forEach((b) => b.addEventListener("click", () => {
   $$(".tabs button").forEach((x) => { x.setAttribute("aria-selected", x === b); x.tabIndex = x === b ? 0 : -1; });
   $$(".tab").forEach((t) => (t.hidden = t.id !== "tab-" + b.dataset.tab));
+  document.body.dataset.tab = b.dataset.tab;
+  $("#tabMore").classList.toggle("on", EXTRA_TABS.includes(b.dataset.tab));
+  openMore(false);
   if (b.dataset.tab === "log") renderLog();
   if (b.dataset.tab === "backup") renderBackups();
   if (b.dataset.tab === "cabs") renderCabsTab();
@@ -3319,6 +3373,7 @@ $(".tabs").addEventListener("wheel", (e) => {
 }, { passive: false });
 addEventListener("resize", () => { moveTabInk(); tabFade(); });
 requestAnimationFrame(tabFade);
+document.body.dataset.tab = "editor";
 
 // ------------------------------------------------------------------ teclado
 // Setas dentro de grupos de opção (padrão ARIA de radiogroup): uma parada de Tab por grupo.
@@ -3335,9 +3390,9 @@ function radioKeys(group) {
     next.focus();
   });
 }
-["#slots", "#amps", "#cabs", "#model", "#picks", "#shelfKinds", "#recSlot"].forEach((s) => radioKeys($(s)));
+["#slots", "#amps", "#cabs", "#model", "#picks", "#mbSlots", "#shelfKinds", "#recSlot"].forEach((s) => radioKeys($(s)));
 function rovingTabindex() {
-  ["#slots", "#amps", "#cabs", "#model", "#picks", "#shelfKinds", "#recSlot"].forEach((s) => {
+  ["#slots", "#amps", "#cabs", "#model", "#picks", "#mbSlots", "#shelfKinds", "#recSlot"].forEach((s) => {
     const items = $$("[role=radio]", $(s));
     const sel = items.find((b) => b.getAttribute("aria-checked") === "true") || items[0];
     items.forEach((b) => (b.tabIndex = b === sel ? 0 : -1));
@@ -4025,3 +4080,6 @@ if (location.protocol !== "https:" && navigator.onLine !== false) setTimeout(() 
     setTimeout(() => { sp.classList.add("out"); setTimeout(() => sp.remove(), 400); }, Math.max(0, (fast ? 200 : 900) - performance.now()));
   }
 }
+
+// no celular o app abre na Pedaleira (só aqui no fim: a troca de aba usa quase tudo que vem acima)
+if (homeTab().id !== "tb-editor") homeTab().click();

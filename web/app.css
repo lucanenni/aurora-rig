@@ -1412,3 +1412,94 @@ fieldset.radios label { display: flex; align-items: center; gap: var(--s2); }
 .lang select { height: 40px; min-width: 64px; padding: 0 var(--s2); background: transparent; border: 1px solid var(--line-strong); border-radius: var(--r-md); color: var(--text); font: 600 var(--fs-sm)/1 inherit; cursor: pointer; }
 .lang select:hover { border-color: var(--muted); }
 .lang select option { background: var(--panel); color: var(--text); }
+
+/* ------------------------------------------------------------------ celular (até 720 px)
+   Cabeçalho numa linha, navegação e preset embaixo (alcance do polegar) e a cadeia do sinal
+   em linhas que abrem ao toque. Acima disso nada muda. */
+.mbar, .tab-more, #btnOpt, .stomp-head, .stomp-pick { display: none; }
+@media (max-width: 720px) {
+  :root { --nav-h: 60px; --mbar-h: 64px; }
+  body { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom)); }
+  body[data-tab="board"], body[data-tab="editor"] { padding-bottom: calc(var(--nav-h) + var(--mbar-h) + env(safe-area-inset-bottom)); }
+
+  /* cabeçalho */
+  .top { gap: var(--s2); padding-top: var(--s2); padding-bottom: var(--s2); }
+  .top:has(.winctl:not([hidden])) { padding-right: 104px; }
+  .brand > div { display: none; }
+  .conn { display: contents; }
+  .status { flex: 1 1 0; }
+  .st-text b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st-text small { max-width: 100%; }
+  .status .sync { font-size: 0; }
+  #btnConnect { flex: 0 0 auto; min-height: var(--hit); padding: 0 var(--s3); }
+  #btnOpt { display: inline-flex; align-items: center; justify-content: center; width: var(--hit); height: var(--hit); margin: 0; }
+  #btnOpt[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+  .model-wrap, #btnSim, .lang { order: 1; }
+  .top:not(.open) :is(.model-wrap, #btnSim, .lang) { display: none; }
+  .model-wrap { flex: 1 1 100%; }
+  #btnSim { flex: 1; min-height: var(--hit); }
+
+  /* navegação embaixo */
+  .tabs, .tab-more { position: fixed; bottom: 0; z-index: 41; padding: 0 0 env(safe-area-inset-bottom); background: var(--panel); border: 0; border-top: 1px solid var(--line); }
+  .tabs { left: 0; width: 80%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; overflow: visible; -webkit-mask-image: none !important; mask-image: none !important; }
+  .tab-more { right: 0; width: 20%; color: var(--muted); cursor: pointer; }
+  .tabs::after { display: none; }
+  .tabs button, .tab-more { min-width: 0; min-height: var(--nav-h); font-size: var(--fs-xs); }
+  .tabs button, .tab-more { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s1); }
+  .tabs button { padding: 0 2px; border: 0; }
+  .tabs .ti, .tab-more .ti { display: block; width: 22px; height: 22px; }
+  .tabs button[aria-selected="true"], .tab-more.on { color: var(--text); font-weight: 600; box-shadow: inset 0 2px 0 var(--accent); }
+  .tab-more.on .ti { color: var(--accent); opacity: 1; }
+  .tabs button:is([data-tab="editor"], [data-tab="cabs"], [data-tab="backup"], [data-tab="log"]) { display: none; }
+  .tabs.more { width: 100%; padding-right: 20%; }
+  .tabs.more + .tab-more { z-index: 42; }
+  .tabs.more { box-shadow: 0 -12px 32px rgb(0 0 0 / .5); }
+  .tabs.more button:is([data-tab="editor"], [data-tab="cabs"], [data-tab="backup"], [data-tab="log"]) { display: flex; order: -1; border-bottom: 1px solid var(--line); animation: fade-in var(--t-base) var(--ease-out); }
+
+  /* preset sempre à mão */
+  body:is([data-tab="board"], [data-tab="editor"]) .mbar { display: flex; }
+  .mbar { position: fixed; left: 0; right: 0; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom)); z-index: 40; align-items: center; gap: var(--s2); min-height: var(--mbar-h); padding: var(--s2) var(--s3); background: var(--panel-2); border-top: 1px solid var(--line); }
+  .mb-slots { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s1); }
+  .mb-slots button { min-width: 0; height: 48px; padding: 0 var(--s1); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg); color: var(--muted); cursor: pointer; }
+  .mb-slots b { display: block; font-size: var(--fs-md); line-height: 1.2; }
+  .mb-slots small { display: block; font-size: 11px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mb-slots button[aria-checked="true"] { color: var(--text); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 20%, var(--panel-2)); }
+  .mb-slots button[aria-checked="true"] b { color: var(--accent); }
+  .mbar .icon-btn { flex: none; width: var(--hit); height: var(--hit); margin: 0; }
+  #mbSave { flex: none; min-height: var(--hit); padding: 0 var(--s3); }
+  .toast { flex-wrap: wrap; width: calc(100vw - 2 * var(--s3)); max-width: none; bottom: calc(var(--nav-h) + var(--s3) + env(safe-area-inset-bottom)); }
+  .toast .msg { flex: 1 1 220px; }
+  .toast .x { order: 1; }
+  .toast .btn { order: 2; }
+  .details.no-amps .cabs { grid-template-columns: repeat(auto-fill, minmax(var(--hit), 1fr)); }
+  body:is([data-tab="board"], [data-tab="editor"]) .toast { bottom: calc(var(--nav-h) + var(--mbar-h) + var(--s2) + env(safe-area-inset-bottom)); }
+  /* já estão na barra de baixo */
+  #tab-board > .bar, #btnUndo, #btnSave { display: none; }
+
+  /* cadeia do sinal em linhas */
+  .board { align-items: stretch; gap: var(--s4); padding: var(--s3); overflow: visible; }
+  .cable, .jack i { display: none; }
+  .jack { align-items: center; }
+  .stomp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; padding: 0; border-radius: var(--r-lg); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), inset 0 -3px 0 rgb(0 0 0 / .25); }
+  .stomp::before, .stomp:last-of-type::after { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--s4)); width: 3px; height: var(--s4); margin-left: -1.5px; background: #8a9099; }
+  .stomp:last-of-type::after { top: 100%; }
+  .stomp-head { display: grid; gap: 2px; min-width: 0; min-height: 72px; align-content: center; padding: var(--s2) var(--s2) var(--s2) var(--s4); border: 0; border-radius: var(--r-lg); background: none; color: var(--ink); text-align: left; cursor: pointer; }
+  .stomp-head b { font-size: var(--fs-lg); font-style: italic; font-weight: 800; letter-spacing: .03em; }
+  .stomp-head b::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: var(--s2); border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); transition: transform var(--t-base) var(--ease-out); }
+  .stomp-head[aria-expanded="true"] b::after { transform: rotate(225deg); }
+  .stomp-head:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+  .stomp-sum { display: block; font-size: var(--fs-xs); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stomp-sum span + span::before { content: " · "; }
+  .stomp-sum i { font-style: normal; font-weight: 700; }
+  .stomp-foot { flex-direction: row; gap: var(--s3); padding: var(--s2) var(--s4) var(--s2) var(--s2); grid-area: 1 / 2; }
+  .stomp-foot .metal { width: 44px; height: 44px; }
+  .stomp-name, .stomp-foot.fixed { display: none; }
+  .stomp > :is(.stomp-knobs, .stomp-reset, .stomp-pick) { display: none; }
+  .stomp.open > .stomp-pick { display: grid; gap: var(--s1); grid-column: 1 / -1; padding: 0 var(--s4) var(--s3); font-size: var(--fs-xs); font-weight: 700; color: var(--ink); }
+  .stomp-pick select { width: 100%; height: var(--hit); padding: 0 var(--s3); border: 1px solid rgb(255 255 255 / .3); border-radius: var(--r-sm); background: rgb(0 0 0 / .45); color: #fff; font-size: 16px; font-weight: 600; }
+  .stomp-pick option { background: var(--panel); }
+  .stomp.open > .stomp-knobs { display: grid; grid-column: 1 / -1; width: auto; padding: 0 var(--s3); animation: fade-in var(--t-base) var(--ease-out); }
+  .stomp-knobs.k4 { grid-template-columns: repeat(4, 1fr); }
+  .stomp.open > .stomp-reset { order: 9; display: inline-flex; grid-column: 1 / -1; justify-self: center; position: static; min-height: var(--hit); margin: var(--s2) 0 var(--s3); }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) { .stomp-head b::after { transition: none; } .stomp.open > .stomp-knobs, .tabs.more button { animation: none !important; } }

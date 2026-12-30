@@ -515,6 +515,37 @@
           <span class="box-strip" id="padState">PARADO</span>
         </div>
       </div>
+      <!-- pedal de pitch (protótipo): a nota nova é feita no computador e volta pelo USB do pedal -->
+      <div class="cbox box-pitch" id="pitBox">
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="box-brand">AURORA <b>PITCH</b> <small class="proto">Função em teste</small></div>
+        <p class="pit-warn">Função em teste: ainda não foi testada com a CUBE ligada. Comece com o volume baixo ou de fone.</p>
+        <div class="box-lcd pit-lcd">
+          <div class="pit-top"><b id="pitSemis">−12</b><span id="pitName">Oitava abaixo</span></div>
+          <div class="pit-info"><span id="pitLat">atraso: –</span><span id="pitNote">nota: –</span></div>
+          <div class="rec-meter" aria-hidden="true"><i id="pitLevel"></i></div>
+        </div>
+        <div class="pad-opts">
+          <label>Intervalo <select id="pitInterval"></select></label>
+          <label>Resposta <select id="pitResp" title="Rápida: menos atraso. Suave: nota nova mais lisa, com um pouco mais de atraso">
+            <option value="rapida">Rápida (menos atraso)</option><option value="suave">Suave</option></select></label>
+          <label>Saída <select id="pitOut" title="Pelo pedal, a nota nova sai junto com a guitarra e pega o delay e o reverb do pedal"><option value="">Computador (padrão)</option></select></label>
+        </div>
+        <div class="seg pit-mode" id="pitMode" role="radiogroup" aria-label="Modo do pitch">
+          <button role="radio" data-pit-mode="fixo" aria-checked="true">Fixo (harmonia)</button>
+          <button role="radio" data-pit-mode="whammy" aria-checked="false">Whammy (segure)</button>
+        </div>
+        <div class="pad-knobs pit-knobs">
+          <label>Nota nova <input type="range" id="pitMix" min="0" max="100" title="Volume da nota nova (o som original continua saindo pelo pedal)"></label>
+          <label id="pitGlideRow">Subida <input type="range" id="pitGlide" min="20" max="1000" step="10" title="Quanto tempo a nota leva para chegar ao intervalo quando você segura"></label>
+        </div>
+        <button class="btn pit-wham" id="pitWham" hidden disabled>Segure para subir</button>
+        <div class="box-foot">
+          <i class="fsw-led" id="pitLed"></i>
+          <button class="box-switch" id="pitStart" aria-pressed="false" aria-label="Pitch: ligar"><span class="metal"></span></button>
+          <span class="box-strip" id="pitState">DESLIGADO</span>
+        </div>
+      </div>
     </div>
     <ul class="hint ensaio-hints">
       <li><b>Afinador</b> ouve a entrada do pedal (“USB-Audio”) sozinho; sem ela, usa o microfone. A barra <b>ENTRADA</b> mostra o nível do sinal: se acender <b>CLIP</b>, baixe o volume.</li>
@@ -523,6 +554,7 @@
       <li><b>Looper</b>: segue o <b>CLICK</b>. Pise e ele conta até o próximo compasso, grava o tamanho escolhido e repete; pise de novo para gravar outra camada por cima (até 8). Grava a mesma entrada do afinador e do gravador. A pedaleira MIDI de pé também aciona (Palco → Pedal MIDI → LOOP).</li>
       <li><b>Treino</b>: música do computador mais lenta sem mudar o tom; marque A e B para repetir um trecho. Nada é enviado. <b>Quero este som</b> ouve o trecho e sugere um ponto de partida (gabinete, EQ e drive); funciona melhor num trecho em que o instrumento aparece sozinho ou bem na frente.</li>
       <li><b>Pad</b>: fundo de teclado para tocar junto. Em <b>Saída</b>, escolha o pedal para o pad sair no fone ou na mesa junto com a guitarra, num cabo só; aí o delay e o reverb do pedal também pegam o pad (deixe o Espaço do pad baixo e use o Shimmer, que o pedal não tem). Clique no tom da música; trocar de tom cruza os sons sem corte. Segue tocando nas outras abas (chave <b>PAD</b> no Palco).</li>
+      <li><b>Pitch</b> (função em teste): o CUBE não tem pitch, então a nota nova é feita no computador. A guitarra chega pela entrada do pedal (“USB-Audio”), sobe ou desce e volta pela saída do pedal, junto com o som original. Em <b>Fixo</b> a nota nova soma o tempo todo (harmonia, oitava); em <b>Whammy</b> ela só entra enquanto você segura o botão e sobe até o intervalo. Funciona melhor com uma nota de cada vez. Ao ligar, um bipe curto confere se o som volta pela entrada (o que daria microfonia).</li>
     </ul>
   </section>
 

@@ -12,6 +12,7 @@ import { NOTES as DELAY_NOTES, noteMs, fitPoints, stepFor, rangeMs } from "./del
 import { captureSweep, deconvolve, SWEEP } from "./capture.js";
 import { analyze as matchAnalyze, suggest as matchSuggest, balanceOf } from "./match.js";
 import * as PAD from "./pad.js";
+import * as PIT from "./pitch.js";
 import { shareMessage, decodePreset } from "./share.js";
 import { FootCtl, sigOk, sigName, resolveAction, ACTIONS as FOOT_ACTIONS } from "./footctl.js";
 import { VERSION } from "./version.js";
@@ -2252,6 +2253,128 @@ $("#tb-tuner").addEventListener("click", fillPadOutputs); // depois que o afinad
 navigator.mediaDevices?.addEventListener?.("devicechange", fillPadOutputs);
 fillPadOutputs();
 renderPad();
+
+// ------------------------------------------------------------------ pitch (protótipo)
+// O CUBE não tem pitch: a guitarra entra crua pelo USB, a nota nova é feita aqui e volta pela saída do pedal.
+const pitch = new PIT.PitchFx((() => {
+  const o = store.get("pitch", {}) || {}, d = PIT.DEFAULTS;
+  return {
+    st: PIT.INTERVALS.some((i) => i.st === o.st) ? o.st : d.st,
+    mode: o.mode === "whammy" ? "whammy" : "fixo",
+    glide: Number.isFinite(o.glide) ? Math.max(20, Math.min(1000, o.glide)) : d.glide,
+    mix: Number.isFinite(o.mix) ? Math.max(0, Math.min(100, o.mix)) : d.mix,
+    resp: PIT.RESPONSE[o.resp] ? o.resp : d.resp,
+  };
+})());
+const pitchSave = () => store.set("pitch", pitch.o);
+const pitchChecked = new Set(); // pares entrada→saída já conferidos contra microfonia nesta sessão
+let pitchMuted = false;
+const semisTxt = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
+$("#pitInterval").innerHTML = PIT.INTERVALS.map((i) => `<option value="${i.st}">${semisTxt(i.st)} · ${i.label}</option>`).join("");
+function renderPitch() {
+  const o = pitch.o, on = pitch.running, whammy = o.mode === "whammy";
+  const iv = PIT.INTERVALS.find((i) => i.st === o.st);
+  $("#pitBox").classList.toggle("on", on);
+  $("#pitBox").classList.toggle("muted", on && pitchMuted);
+  $("#pitSemis").textContent = semisTxt(o.st);
+  $("#pitName").textContent = iv ? iv.label : "";
+  $("#pitInterval").value = String(o.st);
+  $("#pitResp").value = o.resp;
+  $$("#pitMode [data-pit-mode]").forEach((b) => b.setAttribute("aria-checked", b.dataset.pitMode === o.mode));
+  if (document.activeElement !== $("#pitMix")) $("#pitMix").value = o.mix;
+  if (document.activeElement !== $("#pitGlide")) $("#pitGlide").value = o.glide;
+  $("#pitGlideRow").hidden = !whammy;
+  $("#pitWham").hidden = !whammy;
+  $("#pitWham").disabled = !on;
+  $("#pitWham").textContent = o.st < 0 ? "Segure para descer" : "Segure para subir";
+  $("#pitStart").setAttribute("aria-pressed", on);
+  $("#pitStart").setAttribute("aria-label", on ? "Pitch: desligar" : "Pitch: ligar");
+  $("#pitState").textContent = !on ? "DESLIGADO" : pitchMuted ? "MUDO: MICROFONIA" : whammy ? "WHAMMY" : "LIGADO";
+  if (!on) { $("#pitLat").textContent = "atraso: –"; $("#pitNote").textContent = "nota: –"; $("#pitLevel").style.transform = "scaleX(0)"; }
+}
+// Saída do pitch: de fábrica, o próprio pedal ("Alto-falantes (USB-Audio)"), para a nota nova sair junto com a guitarra.
+async function fillPitchOutputs() {
+  const sel = $("#pitOut"), want = store.get("pitchOut", null);
+  let devs = [];
+  try { devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "audiooutput" && d.deviceId && d.deviceId !== "default"); } catch { /* sem lista */ }
+  const named = devs.filter((d) => d.label);
+  const isPedal = (d) => /usb-?audio|cube/i.test(d.label);
+  named.sort((a, b) => isPedal(b) - isPedal(a));
+  sel.innerHTML = `<option value="">Computador (padrão)</option>`
+    + named.map((d) => `<option value="${esc(d.deviceId)}">${esc(isPedal(d) ? `Pedal (${d.label})` : d.label)}</option>`).join("");
+  const hit = want ? named.find((d) => d.deviceId === want.id) || named.find((d) => want.label && d.label === want.label) : named.find(isPedal);
+  sel.value = hit ? hit.deviceId : "";
+  return sel.value;
+}
+pitch.onLevel = (d) => {
+  $("#pitLevel").style.transform = `scaleX(${Math.min(1, d.inPk)})`;
+  $("#pitLat").textContent = `atraso: ~${pitch.latencyMs(d.lat)} ms`;
+  $("#pitNote").textContent = d.hz ? `nota: ${noteFromFreq(d.hz, 440).name}` : "nota: –";
+  if (d.runaway && !pitchMuted) {
+    pitchMuted = true; renderPitch();
+    toast("O pitch se calou: o som estava voltando pela entrada e virando microfonia. Baixe o volume, use fone ou desligue o USB loopback do pedal, e ligue o pitch de novo.", true);
+  }
+};
+pitch.onProbe = (d) => {
+  const key = `${$("#tunInput").value}→${pitch.sink || ""}`;
+  if (d.tone > 0.008) {
+    pitch.stop(); renderPitch();
+    toast("O bipe de checagem voltou pela entrada: o som que sai está entrando de novo (USB loopback do pedal ligado, ou microfone perto da caixa). Assim o pitch microfonaria. Use fone, desligue o loopback ou escolha outra saída.", true);
+  } else pitchChecked.add(key);
+};
+let pitchBusy = false;
+async function pitchStart() {
+  if (pitchBusy) return;
+  pitchBusy = true; pitchMuted = false;
+  try {
+    let input = $("#tunInput").value, out = await fillPitchOutputs();
+    await pitch.start(input, out);
+    if (!pitch.running) return;
+    // com o áudio liberado, os nomes aparecem: na primeira vez, passa sozinho para a entrada e a saída do pedal
+    const in2 = input || (await fillInputs()), out2 = await fillPitchOutputs();
+    if (in2 !== input || out2 !== out) {
+      input = in2; out = out2;
+      await pitch.start(input, out);
+      if (!pitch.running) return;
+    }
+    renderPitch();
+    const key = `${input}→${out}`;
+    if (!pitchChecked.has(key)) setTimeout(() => pitch.probe(), 300);
+    if (!/usb-?audio|cube/i.test($("#tunInput").selectedOptions[0]?.textContent || "")) toast("Entrada não é o pedal: o pitch vai ouvir o microfone. Use fone para não microfonar.", { kind: "ok" });
+  } catch (e) { pitch.stop(); toast(`Sem áudio para o pitch: ${e.message}`, true); } finally { pitchBusy = false; }
+  renderPitch();
+}
+$("#pitStart").addEventListener("click", () => { if (pitchBusy) return; if (pitch.running) { pitch.stop(); renderPitch(); } else pitchStart(); });
+$("#pitInterval").addEventListener("change", (e) => { pitch.set("st", +e.target.value); pitchSave(); renderPitch(); });
+$("#pitResp").addEventListener("change", (e) => { pitch.set("resp", e.target.value); pitchSave(); renderPitch(); });
+$("#pitMix").addEventListener("input", (e) => { pitch.set("mix", +e.target.value); pitchSave(); });
+$("#pitGlide").addEventListener("input", (e) => { pitch.set("glide", +e.target.value); pitchSave(); });
+$("#pitMode").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-pit-mode]");
+  if (!b) return;
+  pitch.hold(false); pitch.set("mode", b.dataset.pitMode); pitchSave(); renderPitch();
+});
+$("#pitOut").addEventListener("change", async (e) => {
+  const opt = e.target.selectedOptions[0];
+  store.set("pitchOut", { id: e.target.value, label: e.target.value ? opt.textContent.replace(/^Pedal \((.*)\)$/, "$1") : "" });
+  if (pitch.running && !pitchBusy) { pitch.stop(); await pitchStart(); }
+});
+$("#tunInput").addEventListener("change", () => { if (pitch.running && !pitchBusy) { pitch.stop(); pitchStart(); } });
+// Whammy: segurar o botão (mouse, dedo, Espaço ou Enter) leva a nota até o intervalo; soltar volta.
+{
+  const b = $("#pitWham");
+  const down = () => { if (!pitch.running || b.classList.contains("holding")) return; b.classList.add("holding"); pitch.hold(true); };
+  const up = () => { if (!b.classList.contains("holding")) return; b.classList.remove("holding"); pitch.hold(false); };
+  b.addEventListener("pointerdown", (e) => { if (e.button !== 0) return; e.preventDefault(); b.focus(); b.setPointerCapture?.(e.pointerId); down(); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach((t) => b.addEventListener(t, up));
+  b.addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); down(); } });
+  b.addEventListener("keyup", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); up(); } });
+  b.addEventListener("blur", up);
+  b.addEventListener("contextmenu", (e) => e.preventDefault());
+  window.addEventListener("blur", up);
+}
+$("#tb-tuner").addEventListener("click", () => { if (!pitch.running) fillPitchOutputs(); });
+renderPitch();
 
 function renderJam() {
   const el = jam.el, ok = !!jam.url, dur = Number.isFinite(el.duration) ? el.duration : 0;

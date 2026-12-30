@@ -3,5 +3,5 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "scripts": { "test": "node tests/protocol.test.mjs && node tests/ir.test.mjs && node tests/midi.test.mjs && node tests/tuner.test.mjs && node tests/recorder.test.mjs && node tests/pad.test.mjs && node tests/share.test.mjs && node tests/extras.test.mjs && node tests/i18n.test.mjs" }
+  "scripts": { "test": "node tests/protocol.test.mjs && node tests/ir.test.mjs && node tests/midi.test.mjs && node tests/tuner.test.mjs && node tests/recorder.test.mjs && node tests/pad.test.mjs && node tests/pitch.test.mjs && node tests/share.test.mjs && node tests/extras.test.mjs && node tests/i18n.test.mjs" }
 }

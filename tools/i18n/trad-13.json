@@ -1,0 +1,190 @@
+{
+ "(função em teste): o CUBE não tem pitch, então a nota nova é feita no computador. A guitarra chega pela entrada do pedal (“USB-Audio”), sobe ou desce e volta pela saída do pedal, junto com o som original. Em": {
+  "en": "(in testing): the CUBE has no pitch effect, so the new note is made on the computer. The guitar comes in through the pedal's input (“USB-Audio”), goes up or down and returns through the pedal's output, together with the original sound. In",
+  "es": "(función en prueba): el CUBE no tiene pitch, así que la nota nueva se hace en el ordenador. La guitarra entra por la entrada del pedal (“USB-Audio”), sube o baja y vuelve por la salida del pedal, junto con el sonido original. En"
+ },
+ "a nota nova soma o tempo todo (harmonia, oitava); em": {
+  "en": "the new note is added all the time (harmony, octave); in",
+  "es": "la nota nueva se suma todo el tiempo (armonía, octava); en"
+ },
+ "atraso: –": {
+  "en": "latency: –",
+  "es": "retardo: –"
+ },
+ "atraso: ~{0} ms": {
+  "en": "latency: ~{0} ms",
+  "es": "retardo: ~{0} ms"
+ },
+ "Duas oitavas abaixo": {
+  "en": "Two octaves down",
+  "es": "Dos octavas abajo"
+ },
+ "Duas oitavas acima": {
+  "en": "Two octaves up",
+  "es": "Dos octavas arriba"
+ },
+ "ela só entra enquanto você segura o botão e sobe até o intervalo. Funciona melhor com uma nota de cada vez. Ao ligar, um bipe curto confere se o som volta pela entrada (o que daria microfonia).": {
+  "en": "it only comes in while you hold the button and glides to the interval. Works best with one note at a time. When turned on, a short beep checks whether the sound comes back through the input (which would cause feedback).",
+  "es": "solo entra mientras mantienes pulsado el botón y sube hasta el intervalo. Funciona mejor con una nota a la vez. Al encenderlo, un pitido corto comprueba si el sonido vuelve por la entrada (lo que causaría acople)."
+ },
+ "Entrada não é o pedal: o pitch vai ouvir o microfone. Use fone para não microfonar.": {
+  "en": "The input is not the pedal: the pitch will listen to the microphone. Use headphones to avoid feedback.",
+  "es": "La entrada no es el pedal: el pitch escuchará el micrófono. Usa auriculares para evitar acoples."
+ },
+ "Fixo": {
+  "en": "Fixed",
+  "es": "Fijo"
+ },
+ "Fixo (harmonia)": {
+  "en": "Fixed (harmony)",
+  "es": "Fijo (armonía)"
+ },
+ "Intervalo": {
+  "en": "Interval",
+  "es": "Intervalo"
+ },
+ "LIGADO": {
+  "en": "ON",
+  "es": "ENCENDIDO"
+ },
+ "Modo do pitch": {
+  "en": "Pitch mode",
+  "es": "Modo del pitch"
+ },
+ "MUDO: MICROFONIA": {
+  "en": "MUTED: FEEDBACK",
+  "es": "MUDO: ACOPLE"
+ },
+ "Nota nova": {
+  "en": "New note",
+  "es": "Nota nueva"
+ },
+ "nota: –": {
+  "en": "note: –",
+  "es": "nota: –"
+ },
+ "nota: {0}": {
+  "en": "note: {0}",
+  "es": "nota: {0}"
+ },
+ "O bipe de checagem voltou pela entrada: o som que sai está entrando de novo (USB loopback do pedal ligado, ou microfone perto da caixa). Assim o pitch microfonaria. Use fone, desligue o loopback ou escolha outra saída.": {
+  "en": "The check beep came back through the input: the sound going out is coming back in (the pedal's USB loopback is on, or a microphone is near the speaker). The pitch would feed back. Use headphones, turn off the loopback or choose another output.",
+  "es": "El pitido de comprobación volvió por la entrada: el sonido que sale está entrando de nuevo (USB loopback del pedal encendido, o micrófono cerca del altavoz). Así el pitch se acoplaría. Usa auriculares, apaga el loopback o elige otra salida."
+ },
+ "O pitch se calou: o som estava voltando pela entrada e virando microfonia. Baixe o volume, use fone ou desligue o USB loopback do pedal, e ligue o pitch de novo.": {
+  "en": "The pitch muted itself: the sound was coming back through the input and turning into feedback. Lower the volume, use headphones or turn off the pedal's USB loopback, then turn the pitch on again.",
+  "es": "El pitch se silenció: el sonido volvía por la entrada y se convertía en acople. Baja el volumen, usa auriculares o apaga el USB loopback del pedal, y vuelve a encender el pitch."
+ },
+ "Oitava abaixo": {
+  "en": "Octave down",
+  "es": "Octava abajo"
+ },
+ "Oitava acima": {
+  "en": "Octave up",
+  "es": "Octava arriba"
+ },
+ "Pelo pedal, a nota nova sai junto com a guitarra e pega o delay e o reverb do pedal": {
+  "en": "Through the pedal, the new note comes out with the guitar and gets the pedal's delay and reverb",
+  "es": "Por el pedal, la nota nueva sale junto con la guitarra y recibe el delay y la reverb del pedal"
+ },
+ "Pitch": {
+  "en": "Pitch",
+  "es": "Pitch"
+ },
+ "PITCH": {
+  "en": "PITCH",
+  "es": "PITCH"
+ },
+ "Pitch: desligar": {
+  "en": "Pitch: turn off",
+  "es": "Pitch: apagar"
+ },
+ "Pitch: ligar": {
+  "en": "Pitch: turn on",
+  "es": "Pitch: encender"
+ },
+ "Função em teste": {
+  "en": "In testing",
+  "es": "Función en prueba"
+ },
+ "Quanto tempo a nota leva para chegar ao intervalo quando você segura": {
+  "en": "How long the note takes to reach the interval when you hold",
+  "es": "Cuánto tarda la nota en llegar al intervalo cuando mantienes pulsado"
+ },
+ "Quarta abaixo": {
+  "en": "Fourth down",
+  "es": "Cuarta abajo"
+ },
+ "Quarta acima": {
+  "en": "Fourth up",
+  "es": "Cuarta arriba"
+ },
+ "Quinta acima": {
+  "en": "Fifth up",
+  "es": "Quinta arriba"
+ },
+ "Rápida (menos atraso)": {
+  "en": "Fast (less latency)",
+  "es": "Rápida (menos retardo)"
+ },
+ "Rápida: menos atraso. Suave: nota nova mais lisa, com um pouco mais de atraso": {
+  "en": "Fast: less latency. Smooth: smoother new note, with a little more latency",
+  "es": "Rápida: menos retardo. Suave: nota nueva más lisa, con un poco más de retardo"
+ },
+ "Resposta": {
+  "en": "Response",
+  "es": "Respuesta"
+ },
+ "Segure para descer": {
+  "en": "Hold to drop",
+  "es": "Mantén para bajar"
+ },
+ "Segure para subir": {
+  "en": "Hold to rise",
+  "es": "Mantén para subir"
+ },
+ "Sem áudio para o pitch: {0}": {
+  "en": "No audio for the pitch: {0}",
+  "es": "Sin audio para el pitch: {0}"
+ },
+ "Suave": {
+  "en": "Smooth",
+  "es": "Suave"
+ },
+ "Subida": {
+  "en": "Glide",
+  "es": "Subida"
+ },
+ "Terça maior acima": {
+  "en": "Major third up",
+  "es": "Tercera mayor arriba"
+ },
+ "Terça menor acima": {
+  "en": "Minor third up",
+  "es": "Tercera menor arriba"
+ },
+ "Um tom abaixo": {
+  "en": "Whole step down",
+  "es": "Un tono abajo"
+ },
+ "Volume da nota nova (o som original continua saindo pelo pedal)": {
+  "en": "Volume of the new note (the original sound still comes out of the pedal)",
+  "es": "Volumen de la nota nueva (el sonido original sigue saliendo por el pedal)"
+ },
+ "Whammy": {
+  "en": "Whammy",
+  "es": "Whammy"
+ },
+ "WHAMMY": {
+  "en": "WHAMMY",
+  "es": "WHAMMY"
+ },
+ "Whammy (segure)": {
+  "en": "Whammy (hold)",
+  "es": "Whammy (mantén)"
+ },
+ "Função em teste: ainda não foi testada com a CUBE ligada. Comece com o volume baixo ou de fone.": {
+  "en": "In testing: not yet tried with the CUBE connected. Start at low volume or with headphones.",
+  "es": "Función en prueba: aún no se ha probado con la CUBE conectada. Empieza con el volumen bajo o con audífonos."
+ }
+}

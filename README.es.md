@@ -4,7 +4,7 @@
 
 # Aurora RIG
 
-[🇧🇷 Português](README.md) · [🇺🇸 English](README.en.md) · 🇪🇸 **Español**
+[🇧🇷 Português](README.md) · [🇺🇸 English](README.en.md) · 🇪🇸 **Español** · [🇮🇹 Italiano](README.it.md)
 
 **Editor gratuito para las pedaleras CUVAVE / M-VAVE CUBE Baby.**<br>
 Ajusta las perillas en vivo, arma la pedalera en la pantalla, cambia de tono con el teclado en el escenario
@@ -47,7 +47,7 @@ Sirve en las tres versiones de la CUBE Baby: **Guitarra**, **Bajo** y **Acústic
 <table>
 <tr>
 <td width="50%"><img src="docs/img/es/pedaleira.png" alt="Pestaña Pedalera"><br><b>Pedalera:</b> los clásicos en la tabla se convierten en el preset, en vivo.</td>
-<td width="50%"><img src="docs/img/es/gabinetes.png" alt="Pestaña Gabinetes"><br><b>Gabinetes:</b> 15 cajas para escuchar y grabar en el pedal.</td>
+<td width="50%"><img src="docs/img/es/gabinetes.png" alt="Pestaña Gabinetes"><br><b>Gabinetes:</b> 22 cajas para escuchar y grabar en el pedal.</td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/img/es/biblioteca.png" alt="Pestaña Biblioteca con las guías de tono"><br><b>Guías de tono:</b> la receta completa y la cadena armada en la Pedalera con un clic.</td>
@@ -290,7 +290,7 @@ pedal informa, lee lo que hay (y avisa si cambió fuera de la app), borra el sec
 lee todo de vuelta y comprueba byte a byte. **De fábrica (CubeSuite)…** vuelve a grabar los originales a partir de los archivos de la
 carpeta `bin` del CubeSuite.
 
-Las 15 cajas de la base se generan en la app a partir de la curva de respuesta típica de cada una. Son aproximaciones, no
+Las 22 cajas de la base se generan en la app a partir de la curva de respuesta típica de cada una. Son aproximaciones, no
 grabaciones de los gabinetes originales.
 
 </details>

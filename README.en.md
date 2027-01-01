@@ -4,7 +4,7 @@
 
 # Aurora RIG
 
-[🇧🇷 Português](README.md) · 🇺🇸 **English** · [🇪🇸 Español](README.es.md)
+[🇧🇷 Português](README.md) · 🇺🇸 **English** · [🇪🇸 Español](README.es.md) · [🇮🇹 Italiano](README.it.md)
 
 **Free editor for the CUVAVE / M-VAVE CUBE Baby pedals.**<br>
 Tweak the knobs live, build your pedalboard on screen, switch tones from the keyboard on stage
@@ -47,7 +47,7 @@ It works on all three versions of the CUBE Baby: **Guitar**, **Bass** and **Acou
 <table>
 <tr>
 <td width="50%"><img src="docs/img/en/pedaleira.png" alt="Pedalboard tab"><br><b>Pedalboard:</b> the classics on the board become the preset, live.</td>
-<td width="50%"><img src="docs/img/en/gabinetes.png" alt="Cabinets tab"><br><b>Cabinets:</b> 15 cabinets to listen to and save to the pedal.</td>
+<td width="50%"><img src="docs/img/en/gabinetes.png" alt="Cabinets tab"><br><b>Cabinets:</b> 22 cabinets to listen to and save to the pedal.</td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/img/en/biblioteca.png" alt="Library tab with the tone guides"><br><b>Tone guides:</b> the full recipe and the chain built on the Pedalboard in one click.</td>
@@ -290,7 +290,7 @@ the pedal itself, reads what is there (and warns if it changed outside the app),
 reads everything back and checks it byte by byte. **Factory (CubeSuite)…** rewrites the originals from the files in the
 CubeSuite `bin` folder.
 
-The 15 cabinets in the library are generated in the app from each one's typical response curve. They are approximations, not
+The 22 cabinets in the library are generated in the app from each one's typical response curve. They are approximations, not
 recordings of the original cabinets.
 
 </details>

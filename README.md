@@ -4,7 +4,7 @@
 
 # Aurora RIG
 
-🇧🇷 **Português** · [🇺🇸 English](README.en.md) · [🇪🇸 Español](README.es.md)
+🇧🇷 **Português** · [🇺🇸 English](README.en.md) · [🇪🇸 Español](README.es.md) · [🇮🇹 Italiano](README.it.md)
 
 **Editor gratuito para as pedaleiras CUVAVE / M-VAVE CUBE Baby.**<br>
 Ajuste os knobs ao vivo, monte a pedaleira na tela, troque de timbre pelo teclado no palco
@@ -47,7 +47,7 @@ inteiro (knobs, cores, pedais, timbres e afinações). Sem o pedal, o botão **S
 <table>
 <tr>
 <td width="50%"><img src="docs/img/pedaleira.png" alt="Aba Pedaleira"><br><b>Pedaleira:</b> os clássicos na tábua viram o preset, ao vivo.</td>
-<td width="50%"><img src="docs/img/gabinetes.png" alt="Aba Gabinetes"><br><b>Gabinetes:</b> 15 caixas para ouvir e gravar no pedal.</td>
+<td width="50%"><img src="docs/img/gabinetes.png" alt="Aba Gabinetes"><br><b>Gabinetes:</b> 22 caixas para ouvir e gravar no pedal.</td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/img/biblioteca.png" alt="Aba Biblioteca com os guias de timbre"><br><b>Guias de timbre:</b> a receita completa e a cadeia montada na Pedaleira num clique.</td>
@@ -290,7 +290,7 @@ pedal informa, lê o que está lá (e avisa se mudou fora do app), apaga o setor
 lê tudo de volta e confere byte a byte. **De fábrica (CubeSuite)…** regrava os originais a partir dos arquivos da
 pasta `bin` do CubeSuite.
 
-As 15 caixas da base são geradas no app a partir da curva de resposta típica de cada uma. São aproximações, não
+As 22 caixas da base são geradas no app a partir da curva de resposta típica de cada uma. São aproximações, não
 gravações dos gabinetes originais.
 
 </details>

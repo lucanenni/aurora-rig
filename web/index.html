@@ -309,6 +309,7 @@
           </div>
         </div>
         <button class="btn" id="irCapture" title="Grava a IR do seu amplificador ou caixa com um microfone">Capturar meu gabinete</button>
+        <button class="btn" id="namOpen" title="Lê uma captura NAM (.nam) e transforma o timbre dela num gabinete para o pedal">Usar captura NAM</button>
         <button class="btn primary-soft" id="irReadAll" title="Lê os 8 gabinetes e guarda os originais no app (não grava nada)">Ler os 8 do pedal</button>
         <button class="help" data-help="cabs" aria-label="Ajuda: gabinetes">?</button>
       </div>
@@ -327,6 +328,7 @@
     </section>
     <p class="hint center">O pedal usa os primeiros 10,7 ms da IR (512 amostras a 48 kHz). IRs mais longas são cortadas com um final suave; o volume é ajustado pelo pico, como no CubeSuite.</p>
     <input type="file" id="irFile" accept=".wav,audio/wav,audio/x-wav" hidden>
+    <input type="file" id="namFile" hidden>
   </section>
 
   <!-- AFINADOR -->

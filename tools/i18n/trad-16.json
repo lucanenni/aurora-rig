@@ -1,0 +1,190 @@
+{
+ "“{0}” é grande demais para uma captura NAM (mais de 30 MB).": {
+  "en": "“{0}” is too big for a NAM capture (over 30 MB).",
+  "es": "“{0}” es demasiado grande para una captura NAM (más de 30 MB)."
+ },
+ "{0}, GAIN {1}": {
+  "en": "{0}, GAIN {1}",
+  "es": "{0}, GAIN {1}"
+ },
+ "a análise parou no meio": {
+  "en": "the analysis stopped halfway",
+  "es": "el análisis se detuvo a la mitad"
+ },
+ "a captura deu um resultado inválido": {
+  "en": "the capture gave an invalid result",
+  "es": "la captura dio un resultado inválido"
+ },
+ "a captura está incompleta (faltam pesos)": {
+  "en": "the capture is incomplete (missing weights)",
+  "es": "la captura está incompleta (faltan pesos)"
+ },
+ "a captura não bate com a rede descrita": {
+  "en": "the capture doesn't match the network it describes",
+  "es": "la captura no coincide con la red descrita"
+ },
+ "a captura não bate com a rede descrita (sobraram pesos)": {
+  "en": "the capture doesn't match the network it describes (extra weights)",
+  "es": "la captura no coincide con la red descrita (sobran pesos)"
+ },
+ "a captura não descreve a rede": {
+  "en": "the capture doesn't describe its network",
+  "es": "la captura no describe la red"
+ },
+ "a captura não produz som": {
+  "en": "the capture makes no sound",
+  "es": "la captura no produce sonido"
+ },
+ "A captura parece ser só do amp ou do pedal. Sem uma caixa junto, o som fica áspero.": {
+  "en": "This capture looks like just an amp or pedal. Without a cabinet, it will sound harsh.",
+  "es": "La captura parece ser solo del ampli o del pedal. Sin una caja, el sonido queda áspero."
+ },
+ "a captura tem mais de uma saída": {
+  "en": "the capture has more than one output",
+  "es": "la captura tiene más de una salida"
+ },
+ "a captura tem pesos inválidos": {
+  "en": "the capture has invalid weights",
+  "es": "la captura tiene pesos inválidos"
+ },
+ "a captura usa uma função que o app não conhece ({0})": {
+  "en": "the capture uses a function the app doesn't know ({0})",
+  "es": "la captura usa una función que la app no conoce ({0})"
+ },
+ "a captura veio sem os pesos da rede": {
+  "en": "the capture has no network weights",
+  "es": "la captura no trae los pesos de la red"
+ },
+ "A versão do pedal mudou durante a análise. Abra a captura de novo.": {
+  "en": "The pedal version changed during the analysis. Open the capture again.",
+  "es": "La versión del pedal cambió durante el análisis. Abre la captura de nuevo."
+ },
+ "Ajustar também o amp do Preset {0}": {
+  "en": "Also set the amp in Preset {0}",
+  "es": "Ajustar también el ampli del Preset {0}"
+ },
+ "Analisando a captura…": {
+  "en": "Analyzing the capture…",
+  "es": "Analizando la captura…"
+ },
+ "Analisando a captura… {0}%": {
+  "en": "Analyzing the capture… {0}%",
+  "es": "Analizando la captura… {0}%"
+ },
+ "Caixa": {
+  "en": "Cabinet",
+  "es": "Caja"
+ },
+ "Captura NAM no pedal": {
+  "en": "NAM capture on the pedal",
+  "es": "Captura NAM en el pedal"
+ },
+ "Continuar": {
+  "en": "Continue",
+  "es": "Continuar"
+ },
+ "É uma aproximação: o timbre da captura vira o gabinete, mas a distorção continua sendo a da CUBE. {0}": {
+  "en": "This is an approximation: the capture's tone becomes the cabinet, but the distortion is still the CUBE's own. {0}",
+  "es": "Es una aproximación: el timbre de la captura pasa al gabinete, pero la distorsión sigue siendo la de la CUBE. {0}"
+ },
+ "este tipo de captura NAM ({0}) ainda não é aceito": {
+  "en": "this type of NAM capture ({0}) isn't supported yet",
+  "es": "este tipo de captura NAM ({0}) aún no se acepta"
+ },
+ "este tipo de captura NAM (com FiLM) ainda não é aceito": {
+  "en": "this type of NAM capture (with FiLM) isn't supported yet",
+  "es": "este tipo de captura NAM (con FiLM) aún no se acepta"
+ },
+ "este tipo de captura NAM (com mais de uma entrada) ainda não é aceito": {
+  "en": "this type of NAM capture (more than one input) isn't supported yet",
+  "es": "este tipo de captura NAM (con más de una entrada) aún no se acepta"
+ },
+ "este tipo de captura NAM (com rede auxiliar) ainda não é aceito": {
+  "en": "this type of NAM capture (with an auxiliary network) isn't supported yet",
+  "es": "este tipo de captura NAM (con red auxiliar) aún no se acepta"
+ },
+ "este tipo de captura NAM (em grupos) ainda não é aceito": {
+  "en": "this type of NAM capture (grouped) isn't supported yet",
+  "es": "este tipo de captura NAM (en grupos) aún no se acepta"
+ },
+ "este tipo de captura NAM ainda não é aceito": {
+  "en": "this type of NAM capture isn't supported yet",
+  "es": "este tipo de captura NAM aún no se acepta"
+ },
+ "Lê uma captura NAM (.nam) e transforma o timbre dela num gabinete para o pedal": {
+  "en": "Reads a NAM capture (.nam) and turns its tone into a cabinet for the pedal",
+  "es": "Lee una captura NAM (.nam) y convierte su timbre en un gabinete para el pedal"
+ },
+ "Na próxima tela você ouve antes de gravar.": {
+  "en": "On the next screen you can listen before saving.",
+  "es": "En la próxima pantalla puedes escuchar antes de grabar."
+ },
+ "Nenhuma, só a captura": {
+  "en": "None, just the capture",
+  "es": "Ninguna, solo la captura"
+ },
+ "o arquivo não é uma captura NAM": {
+  "en": "the file isn't a NAM capture",
+  "es": "el archivo no es una captura NAM"
+ },
+ "Os agudos caem como numa caixa de guitarra: a captura parece já ter uma.": {
+  "en": "The highs drop like in a guitar cabinet: this capture seems to include one already.",
+  "es": "Los agudos caen como en una caja de guitarra: la captura ya parece incluir una."
+ },
+ "Sem o pedal conectado, o resultado vira um arquivo WAV para gravar depois.": {
+  "en": "With no pedal connected, the result becomes a WAV file to save to the pedal later.",
+  "es": "Sin el pedal conectado, el resultado se convierte en un archivo WAV para grabar después."
+ },
+ "Usar captura NAM": {
+  "en": "Use NAM capture",
+  "es": "Usar captura NAM"
+ },
+ "Baixar WAV": {
+  "en": "Download WAV",
+  "es": "Descargar WAV"
+ },
+ "WAV baixado e amp do Preset {0} ajustado. Use “Trocar” num gabinete para gravar o WAV.": {
+  "en": "WAV downloaded and Preset {0} amp set. Use “Replace” on a cabinet to save the WAV.",
+  "es": "WAV descargado y ampli del Preset {0} ajustado. Usa “Reemplazar” en un gabinete para grabar el WAV."
+ },
+ "WAV baixado. Use “Trocar” num gabinete para gravar.": {
+  "en": "WAV downloaded. Use “Replace” on a cabinet to save it.",
+  "es": "WAV descargado. Usa “Reemplazar” en un gabinete para grabarlo."
+ },
+ "Fasttanh": {
+  "en": "Fasttanh",
+  "es": "Fasttanh"
+ },
+ "Hardswish": {
+  "en": "Hardswish",
+  "es": "Hardswish"
+ },
+ "Hardtanh": {
+  "en": "Hardtanh",
+  "es": "Hardtanh"
+ },
+ "Sigmoid": {
+  "en": "Sigmoid",
+  "es": "Sigmoid"
+ },
+ "Softsign": {
+  "en": "Softsign",
+  "es": "Softsign"
+ },
+ "Tanh": {
+  "en": "Tanh",
+  "es": "Tanh"
+ },
+ "(em teste): abra um arquivo .nam e o timbre dele vira um gabinete. A distorção continua sendo a da CUBE.": {
+  "en": "(in testing): open a .nam file and its tone becomes a cabinet. The distortion is still the CUBE's own.",
+  "es": "(en prueba): abre un archivo .nam y su timbre se convierte en un gabinete. La distorsión sigue siendo la de la CUBE."
+ },
+ "ainda não foi ouvida numa CUBE ligada.": {
+  "en": "not yet heard on a connected CUBE.",
+  "es": "aún no se ha escuchado en una CUBE conectada."
+ },
+ "Função em teste:": {
+  "en": "In testing:",
+  "es": "Función en prueba:"
+ }
+}

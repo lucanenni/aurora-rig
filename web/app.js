@@ -9,6 +9,7 @@ import { Metronome, Tap, METERS, SOUNDS, BPM_MIN, BPM_MAX } from "./metronome.js
 import { TakeRecorder, MAX_SECONDS, wavFromChannels } from "./recorder.js";
 import { Looper, LOOP_BARS, loopSeconds } from "./looper.js";
 import { NOTES as DELAY_NOTES, noteMs, fitPoints, stepFor, rangeMs } from "./delaysync.js";
+import { ampFor, cabCurve } from "./nam.js";
 import { captureSweep, deconvolve, SWEEP } from "./capture.js";
 import { analyze as matchAnalyze, suggest as matchSuggest, balanceOf } from "./match.js";
 import * as PAD from "./pad.js";
@@ -3101,7 +3102,78 @@ async function irCaptureDialog() {
 }
 $("#irCapture").addEventListener("click", (e) => busy(e.currentTarget, irCaptureDialog)); // um clique por vez: duas varreduras juntas se atrapalham
 
+// ---- captura NAM → gabinete: a rede roda no computador, o timbre vira uma IR e a distorção vira a sugestão de amp
+function namAnalyze(text, onProgress) {
+  return new Promise((resolve, reject) => {
+    const w = new Worker(new URL("./nam-worker.js", import.meta.url), { type: "module" });
+    const end = (fn, v) => { w.terminate(); fn(v); };
+    w.onmessage = ({ data }) => (data.error ? end(reject, new Error(data.error)) : data.tone ? end(resolve, data) : onProgress?.(data.progress));
+    w.onerror = () => end(reject, new Error("a análise parou no meio"));
+    w.postMessage(text);
+  });
+}
+async function namImport(file) {
+  if (file.size > 30 * 1024 * 1024) return toast(`“${file.name}” é grande demais para uma captura NAM (mais de 30 MB).`, true);
+  const model = state.model, slot = state.slot, M = P.MODELS[model];
+  let res, shown = -1;
+  toast("Analisando a captura…");
+  try {
+    res = await namAnalyze(await file.text(), (p) => { const n = Math.floor(p * 10) * 10; if (n > shown && n < 100) { shown = n; toast(`Analisando a captura… ${n}%`); } });
+  } catch (err) { return toast(`Não deu para usar “${file.name}”: ${err.message}.`, true); }
+  hideToast();
+  if (state.model !== model) return toast("A versão do pedal mudou durante a análise. Abra a captura de novo.", true);
+  const { tone, meta } = res;
+  const list = CABS.filter((c) => c.model === model);
+  const o = { box: tone.hasCab ? "" : list[0]?.id ?? "" };
+  const samples = () => {
+    const c = list.find((x) => x.id === o.box);
+    return makeIr(cabCurve(tone.curve, c ? IR.response(cabIr(c), 96) : null));
+  };
+  const amp = model === "guitar" ? ampFor(tone, M.amps, { gainMax: P.PARAM_MAX.gain, current: state.edit[slot].type }) : null;
+  const base = file.name.replace(/\.(nam|json)$/i, "");
+  const gear = [meta?.gear_make, meta?.gear_model].filter((v) => typeof v === "string" && v).join(" ");
+  const connected = state.client?.connected && irReady();
+  const cur = state.edit[slot].cabinet || 8, all = irStore();
+  const p = ask("Captura NAM no pedal", `
+    <p><b>${esc(base)}</b>${gear ? ` · ${esc(gear)}` : ""}</p>
+    <div class="irplot dlgplot" id="namPlot">${irCurve(samples())}</div>
+    <p class="hint" id="namVoice">${esc(irVoice(samples()))}</p>
+    <label>Caixa<select id="namBox"><option value="">Nenhuma, só a captura</option>${list.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>
+    <p class="hint">${tone.hasCab ? "Os agudos caem como numa caixa de guitarra: a captura parece já ter uma." : "A captura parece ser só do amp ou do pedal. Sem uma caixa junto, o som fica áspero."}</p>
+    ${amp ? `<label class="chk"><input type="checkbox" id="namAmp" checked> Ajustar também o amp do Preset ${slot} <span class="hint">${esc(M.amps[amp.type][0])}, GAIN ${amp.gain}</span></label>` : ""}
+    ${connected ? `<fieldset class="irops"><legend>Gravar no gabinete</legend><div class="cabpick" role="radiogroup" aria-label="Gabinete de destino">
+      ${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<label><input type="radio" name="namdest" value="${n}" ${n === cur ? "checked" : ""}><span><b>${n}</b><small>${esc(all[n]?.name && all[n].original !== all[n].current ? all[n].name : all[n] ? "de fábrica" : "não lido")}</small></span></label>`).join("")}
+    </div></fieldset>` : ""}
+    <p class="hint"><b>Função em teste:</b> ainda não foi ouvida numa CUBE ligada.</p>
+    <p class="hint">É uma aproximação: o timbre da captura vira o gabinete, mas a distorção continua sendo a da CUBE. ${connected ? "Na próxima tela você ouve antes de gravar." : "Sem o pedal conectado, o resultado vira um arquivo WAV para gravar depois."}</p>`,
+  null, [{ value: "cancel", label: "Cancelar" }, { value: "wav", label: "Baixar WAV", primary: !connected }, ...(connected ? [{ value: "ok", label: "Continuar", primary: true }] : [])]);
+  $("#namBox").value = o.box;
+  $("#namBox").addEventListener("change", (e) => { o.box = e.target.value; const s = samples(); $("#namPlot").innerHTML = irCurve(s); $("#namVoice").textContent = irVoice(s); });
+  const choice = await p;
+  if (choice !== "ok" && choice !== "wav") return;
+  const useAmp = !!amp && $("#namAmp").checked, dest = +($("#dlg input[name=namdest]:checked")?.value || 0);
+  const bytes = IR.encodeWav(samples());
+  const setAmp = () => { undoBreak(); applyParams(slot, { ...state.edit[slot], type: amp.type, gain: amp.gain, toneSection: 1 }); };
+  if (choice === "wav" || !dest || !state.client?.connected) { // o pedal pode ter caído com a janela aberta: o resultado não se perde
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([bytes], { type: "audio/wav" }));
+    a.download = `${base.replace(/[^\p{L}\p{N} ._+-]/gu, "-")}.wav`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    if (useAmp) setAmp();
+    return toast(useAmp ? `WAV baixado e amp do Preset ${slot} ajustado. Use “Trocar” num gabinete para gravar o WAV.` : "WAV baixado. Use “Trocar” num gabinete para gravar.", { kind: "ok" });
+  }
+  if (!irConnected()) return;
+  // o amp muda antes, para “Ouvir” já soar como vai ficar; quem desiste volta ao que estava
+  const before = { ...state.edit[slot] };
+  if (useAmp) setAmp();
+  if (!(await irImport(dest, bytes, base)) && useAmp) applyParams(slot, { ...state.edit[slot], type: before.type, gain: before.gain, toneSection: before.toneSection });
+}
+$("#namOpen").addEventListener("click", () => { $("#namFile").value = ""; $("#namFile").click(); });
+$("#namFile").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) busy($("#namOpen"), () => namImport(f)); });
+
 // Trocar um gabinete por uma IR em WAV (arquivo do usuário ou captura): curva, preparo, ouvir e gravar.
+// Devolve true só quando gravou.
 async function irImport(cab, bytes, fileName) {
   const old = irSector(cab);
   const o = { channel: "mix", trimSilence: true, minPhase: false, dist: distOf(old), pos: 50, room: 0 };
@@ -3163,6 +3235,7 @@ async function irImport(cab, bytes, fileName) {
         if (!(await irWrite(cab, (old) => IR.buildSector(micOf(o, prep.samples), headerFor(old, o.dist)), name, "Gravando"))) return;
         { const s2 = irStore(); delete s2[cab].lib; irSave(s2); renderCabsTab(); }
         toast(`“${name}” gravado no Gabinete ${cab} e conferido.${state.edit[state.slot].cabinet === cab ? "" : " Toque em Usar para ouvir."}`, { kind: "ok", action: state.edit[state.slot].cabinet === cab ? undefined : { label: "Usar agora", run: () => { setParam("cabinet", cab); renderCabsTab(); } } });
+        return true;
       } catch (err) {
         toast(`A gravação falhou: ${err.message}. O original está guardado: use “Restaurar original”.`, true);
       }
@@ -4107,7 +4180,7 @@ if (typeof window.janelaMinimizar === "function") {
 const HELP = {
   model: ["Qual versão escolher?", "<p>Escolha a versão do <b>seu</b> pedal: Guitarra, Baixo ou Violão (AC). Cada uma tem outros knobs na mesma memória.</p><p>Com a versão errada, os valores aparecem trocados e salvar grava números sem sentido para o seu pedal. Ao conectar, o app avisa se o pedal se identificar como outra versão.</p>"],
   save: ["Ler, descartar e salvar", `<p><b>Mexer num knob</b> já toca no pedal, mas só fica até ele ser desligado.</p><p><b>Salvar no pedal</b> grava A, B e C na memória (antes guarda um backup). <b>Ler do pedal</b> traz o que está gravado. <b>Descartar</b> volta ao último que foi lido, sem mexer no pedal.</p><p>Errou? <kbd>${MOD}</kbd>+<kbd>Z</kbd> desfaz.</p>`],
-  cabs: ["Gabinetes com segurança", "<p>1. <b>Ler os 8 do pedal</b>: guarda as IRs originais no app (não grava nada).</p><p>2. <b>Backup completo</b> (aba Backup): um arquivo seu com presets e gabinetes.</p><p>3. Ao trocar, use <b>Ouvir</b> antes de <b>Gravar</b>: ouvir não grava. Cada gravação é conferida byte a byte e o original sempre pode voltar.</p>"],
+  cabs: ["Gabinetes com segurança", "<p>1. <b>Ler os 8 do pedal</b>: guarda as IRs originais no app (não grava nada).</p><p>2. <b>Backup completo</b> (aba Backup): um arquivo seu com presets e gabinetes.</p><p>3. Ao trocar, use <b>Ouvir</b> antes de <b>Gravar</b>: ouvir não grava. Cada gravação é conferida byte a byte e o original sempre pode voltar.</p><p>4. <b>Usar captura NAM</b> (em teste): abra um arquivo .nam e o timbre dele vira um gabinete. A distorção continua sendo a da CUBE.</p>"],
   order: ["A ordem dos pedais", "<p>Uma regra resolve quase tudo: <b>1. prepara o sinal</b> (afinador, wah, compressor), <b>2. cria o som</b> (drive, fuzz, distorção) e <b>3. coloca espaço</b> (modulação, delay e reverb). Um delay antes do drive é distorcido junto e as repetições embolam.</p><p>Na CUBE Baby a ordem dos efeitos é fixa: na tábua você escolhe o som de cada etapa, e ela já mostra cada pedal no lugar certo.</p><p><b>Amp com loop de efeitos:</b> o afinador, o wah e o ganho ficam na frente do amp; equalizador, modulação, delay e reverb vão no loop (send/return), depois do pré, e soam limpos.</p><p><b>Exceções que funcionam:</b> fuzz vintage antes do wah, porque reage melhor direto da guitarra. Boost antes do drive dá mais ganho; depois dele, só sobe o volume do solo. Pedal de volume antes do drive age como o volume da guitarra; depois, baixa o volume sem mudar o timbre.</p>"],
   stage: ["Palco: trocar de som sem pisar no pedal", "<p>O pedal não deixa o computador trocar de preset (A, B, C). Então o app manda o <b>timbre inteiro</b> da cena para o preset em que o pedal está: diga qual é ali ao lado.</p><p>Cada cena tem uma tecla (1, 2, 3…) que você escolhe em <b>Editar cenas → Tecla</b>. Page Up/Page Down passam de cena, e controladoras de pé USB que imitam teclado também funcionam.</p><p><b>Pedal MIDI</b>: uma pedaleira MIDI de pé ligada ao computador chama as cenas por Program Change, CC ou nota, em qualquer aba.</p><p>Nada é gravado. Ao desligar o pedal ou trocar de preset no pé, volta o que está salvo. As teclas só valem com esta aba aberta e a janela do app em primeiro plano.</p>"],
   backup: ["Que backup usar?", "<p><b>Histórico</b>: só presets, automático. “Abrir no editor” mostra o que muda e não grava.</p><p><b>Backup completo</b>: presets + 8 gabinetes, direto do pedal.</p><p><b>Dados do app</b>: biblioteca, pedaleiras, cenas do Palco e originais, para outro computador. Importar junta sem apagar nada.</p>"],

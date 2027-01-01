@@ -340,8 +340,8 @@
   "es": "calibra una vez para activar"
  },
  "Captura salva em WAV ({0} dB acima do ruído). Conecte o pedal e use “Trocar” num gabinete para gravar.": {
-  "en": "Capture saved as WAV ({0} dB above the noise). Connect the pedal and use “Swap” on a cabinet to write it.",
-  "es": "Captura guardada en WAV ({0} dB sobre el ruido). Conecta el pedal y usa “Cambiar” en un gabinete para grabarla."
+  "en": "Capture saved as WAV ({0} dB above the noise). Connect the pedal and use “Replace…” on a cabinet to write it.",
+  "es": "Captura guardada en WAV ({0} dB sobre el ruido). Conecta el pedal y usa “Reemplazar…” en un gabinete para grabarla."
  },
  "cena “{0}”": {
   "en": "scene “{0}”",

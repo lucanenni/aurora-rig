@@ -35,7 +35,8 @@ func main() {
 		}
 		aviso(traduz("A porta 47821 está ocupada por outro programa.\n\nFeche-o e abra o Aurora RIG de novo.",
 			"Port 47821 is being used by another program.\n\nClose it and open Aurora RIG again.",
-			"El puerto 47821 está ocupado por otro programa.\n\nCiérralo y abre Aurora RIG de nuevo."))
+			"El puerto 47821 está ocupado por otro programa.\n\nCiérralo y abre Aurora RIG de nuevo.",
+			"La porta 47821 è occupata da un altro programma.\n\nChiudilo e riapri Aurora RIG."))
 		os.Exit(1)
 	}
 	go func() { _ = http.Serve(ln, servidor()) }()
@@ -53,7 +54,10 @@ func main() {
 				"Install one of them and open the app again.",
 			"No encontré Google Chrome, Microsoft Edge, Brave ni Chromium.\n\n"+
 				"Aurora RIG se abrirá en el navegador predeterminado, pero el pedal solo se conecta en uno de ellos (Safari no tiene Web MIDI). "+
-				"Instala uno y abre la app de nuevo."))
+				"Instala uno y abre la app de nuevo.",
+			"Google Chrome, Microsoft Edge, Brave o Chromium non trovati.\n\n"+
+				"Aurora RIG si aprirà nel browser predefinito, ma il pedale si collega solo in uno di questi (Safari non ha Web MIDI). "+
+				"Installane uno e riapri l’app."))
 		abrirPadrao()
 		esperarPagina(sair, 3*time.Minute)
 		return
@@ -61,7 +65,7 @@ func main() {
 	cmd := exec.Command(nav, argsNavegador(dados)...)
 	inicio := time.Now()
 	if err := cmd.Start(); err != nil {
-		aviso(traduz("Não consegui abrir o navegador", "Could not open the browser", "No pude abrir el navegador") + " (" + nav + "):\n" + err.Error())
+		aviso(traduz("Não consegui abrir o navegador", "Could not open the browser", "No pude abrir el navegador", "Impossibile aprire il browser") + " (" + nav + "):\n" + err.Error())
 		os.Exit(1)
 	}
 	fim := make(chan struct{})

@@ -1,190 +1,237 @@
 {
  "“{0}” é grande demais para uma captura NAM (mais de 30 MB).": {
   "en": "“{0}” is too big for a NAM capture (over 30 MB).",
-  "es": "“{0}” es demasiado grande para una captura NAM (más de 30 MB)."
+  "es": "“{0}” es demasiado grande para una captura NAM (más de 30 MB).",
+  "it": "“{0}” è troppo grande per una cattura NAM (più di 30 MB)."
  },
  "{0}, GAIN {1}": {
   "en": "{0}, GAIN {1}",
-  "es": "{0}, GAIN {1}"
+  "es": "{0}, GAIN {1}",
+  "it": "{0}, GAIN {1}"
  },
  "a análise parou no meio": {
   "en": "the analysis stopped halfway",
-  "es": "el análisis se detuvo a la mitad"
+  "es": "el análisis se detuvo a la mitad",
+  "it": "l’analisi si è interrotta a metà"
  },
  "a captura deu um resultado inválido": {
   "en": "the capture gave an invalid result",
-  "es": "la captura dio un resultado inválido"
+  "es": "la captura dio un resultado inválido",
+  "it": "la cattura ha dato un risultato non valido"
  },
  "a captura está incompleta (faltam pesos)": {
   "en": "the capture is incomplete (missing weights)",
-  "es": "la captura está incompleta (faltan pesos)"
+  "es": "la captura está incompleta (faltan pesos)",
+  "it": "la cattura è incompleta (mancano dei pesi)"
  },
  "a captura não bate com a rede descrita": {
   "en": "the capture doesn't match the network it describes",
-  "es": "la captura no coincide con la red descrita"
+  "es": "la captura no coincide con la red descrita",
+  "it": "la cattura non corrisponde alla rete descritta"
  },
  "a captura não bate com a rede descrita (sobraram pesos)": {
   "en": "the capture doesn't match the network it describes (extra weights)",
-  "es": "la captura no coincide con la red descrita (sobran pesos)"
+  "es": "la captura no coincide con la red descrita (sobran pesos)",
+  "it": "la cattura non corrisponde alla rete descritta (pesi in eccesso)"
  },
  "a captura não descreve a rede": {
   "en": "the capture doesn't describe its network",
-  "es": "la captura no describe la red"
+  "es": "la captura no describe la red",
+  "it": "la cattura non descrive la rete"
  },
  "a captura não produz som": {
   "en": "the capture makes no sound",
-  "es": "la captura no produce sonido"
+  "es": "la captura no produce sonido",
+  "it": "la cattura non produce suono"
  },
  "A captura parece ser só do amp ou do pedal. Sem uma caixa junto, o som fica áspero.": {
   "en": "This capture looks like just an amp or pedal. Without a cabinet, it will sound harsh.",
-  "es": "La captura parece ser solo del ampli o del pedal. Sin una caja, el sonido queda áspero."
+  "es": "La captura parece ser solo del ampli o del pedal. Sin una caja, el sonido queda áspero.",
+  "it": "La cattura sembra essere solo dell’ampli o del pedale. Senza un cabinet il suono risulta aspro."
  },
  "a captura tem mais de uma saída": {
   "en": "the capture has more than one output",
-  "es": "la captura tiene más de una salida"
+  "es": "la captura tiene más de una salida",
+  "it": "la cattura ha più di un’uscita"
  },
  "a captura tem pesos inválidos": {
   "en": "the capture has invalid weights",
-  "es": "la captura tiene pesos inválidos"
+  "es": "la captura tiene pesos inválidos",
+  "it": "la cattura ha pesi non validi"
  },
  "a captura usa uma função que o app não conhece ({0})": {
   "en": "the capture uses a function the app doesn't know ({0})",
-  "es": "la captura usa una función que la app no conoce ({0})"
+  "es": "la captura usa una función que la app no conoce ({0})",
+  "it": "la cattura usa una funzione che l’app non conosce ({0})"
  },
  "a captura veio sem os pesos da rede": {
   "en": "the capture has no network weights",
-  "es": "la captura no trae los pesos de la red"
+  "es": "la captura no trae los pesos de la red",
+  "it": "la cattura non contiene i pesi della rete"
  },
  "A versão do pedal mudou durante a análise. Abra a captura de novo.": {
   "en": "The pedal version changed during the analysis. Open the capture again.",
-  "es": "La versión del pedal cambió durante el análisis. Abre la captura de nuevo."
+  "es": "La versión del pedal cambió durante el análisis. Abre la captura de nuevo.",
+  "it": "La versione del pedale è cambiata durante l’analisi. Apri di nuovo la cattura."
  },
  "Ajustar também o amp do Preset {0}": {
   "en": "Also set the amp in Preset {0}",
-  "es": "Ajustar también el ampli del Preset {0}"
+  "es": "Ajustar también el ampli del Preset {0}",
+  "it": "Regola anche l’ampli del Preset {0}"
  },
  "Analisando a captura…": {
   "en": "Analyzing the capture…",
-  "es": "Analizando la captura…"
+  "es": "Analizando la captura…",
+  "it": "Analisi della cattura…"
  },
  "Analisando a captura… {0}%": {
   "en": "Analyzing the capture… {0}%",
-  "es": "Analizando la captura… {0}%"
+  "es": "Analizando la captura… {0}%",
+  "it": "Analisi della cattura… {0}%"
  },
  "Caixa": {
   "en": "Cabinet",
-  "es": "Caja"
+  "es": "Caja",
+  "it": "Cabinet"
  },
  "Captura NAM no pedal": {
   "en": "NAM capture on the pedal",
-  "es": "Captura NAM en el pedal"
+  "es": "Captura NAM en el pedal",
+  "it": "Cattura NAM sul pedale"
  },
  "Continuar": {
   "en": "Continue",
-  "es": "Continuar"
+  "es": "Continuar",
+  "it": "Continua"
  },
  "É uma aproximação: o timbre da captura vira o gabinete, mas a distorção continua sendo a da CUBE. {0}": {
   "en": "This is an approximation: the capture's tone becomes the cabinet, but the distortion is still the CUBE's own. {0}",
-  "es": "Es una aproximación: el timbre de la captura pasa al gabinete, pero la distorsión sigue siendo la de la CUBE. {0}"
+  "es": "Es una aproximación: el timbre de la captura pasa al gabinete, pero la distorsión sigue siendo la de la CUBE. {0}",
+  "it": "È un’approssimazione: il suono della cattura diventa il cabinet, ma la distorsione resta quella della CUBE. {0}"
  },
  "este tipo de captura NAM ({0}) ainda não é aceito": {
   "en": "this type of NAM capture ({0}) isn't supported yet",
-  "es": "este tipo de captura NAM ({0}) aún no se acepta"
+  "es": "este tipo de captura NAM ({0}) aún no se acepta",
+  "it": "questo tipo di cattura NAM ({0}) non è ancora supportato"
  },
  "este tipo de captura NAM (com FiLM) ainda não é aceito": {
   "en": "this type of NAM capture (with FiLM) isn't supported yet",
-  "es": "este tipo de captura NAM (con FiLM) aún no se acepta"
+  "es": "este tipo de captura NAM (con FiLM) aún no se acepta",
+  "it": "questo tipo di cattura NAM (con FiLM) non è ancora supportato"
  },
  "este tipo de captura NAM (com mais de uma entrada) ainda não é aceito": {
   "en": "this type of NAM capture (more than one input) isn't supported yet",
-  "es": "este tipo de captura NAM (con más de una entrada) aún no se acepta"
+  "es": "este tipo de captura NAM (con más de una entrada) aún no se acepta",
+  "it": "questo tipo di cattura NAM (con più di un ingresso) non è ancora supportato"
  },
  "este tipo de captura NAM (com rede auxiliar) ainda não é aceito": {
   "en": "this type of NAM capture (with an auxiliary network) isn't supported yet",
-  "es": "este tipo de captura NAM (con red auxiliar) aún no se acepta"
+  "es": "este tipo de captura NAM (con red auxiliar) aún no se acepta",
+  "it": "questo tipo di cattura NAM (con rete ausiliaria) non è ancora supportato"
  },
  "este tipo de captura NAM (em grupos) ainda não é aceito": {
   "en": "this type of NAM capture (grouped) isn't supported yet",
-  "es": "este tipo de captura NAM (en grupos) aún no se acepta"
+  "es": "este tipo de captura NAM (en grupos) aún no se acepta",
+  "it": "questo tipo di cattura NAM (a gruppi) non è ancora supportato"
  },
  "este tipo de captura NAM ainda não é aceito": {
   "en": "this type of NAM capture isn't supported yet",
-  "es": "este tipo de captura NAM aún no se acepta"
+  "es": "este tipo de captura NAM aún no se acepta",
+  "it": "questo tipo di cattura NAM non è ancora supportato"
  },
  "Lê uma captura NAM (.nam) e transforma o timbre dela num gabinete para o pedal": {
   "en": "Reads a NAM capture (.nam) and turns its tone into a cabinet for the pedal",
-  "es": "Lee una captura NAM (.nam) y convierte su timbre en un gabinete para el pedal"
+  "es": "Lee una captura NAM (.nam) y convierte su timbre en un gabinete para el pedal",
+  "it": "Legge una cattura NAM (.nam) e ne trasforma il suono in un cabinet per il pedale"
  },
  "Na próxima tela você ouve antes de gravar.": {
   "en": "On the next screen you can listen before saving.",
-  "es": "En la próxima pantalla puedes escuchar antes de grabar."
+  "es": "En la próxima pantalla puedes escuchar antes de grabar.",
+  "it": "Nella prossima schermata puoi ascoltare prima di scrivere."
  },
  "Nenhuma, só a captura": {
   "en": "None, just the capture",
-  "es": "Ninguna, solo la captura"
+  "es": "Ninguna, solo la captura",
+  "it": "Nessuno, solo la cattura"
  },
  "o arquivo não é uma captura NAM": {
   "en": "the file isn't a NAM capture",
-  "es": "el archivo no es una captura NAM"
+  "es": "el archivo no es una captura NAM",
+  "it": "il file non è una cattura NAM"
  },
  "Os agudos caem como numa caixa de guitarra: a captura parece já ter uma.": {
   "en": "The highs drop like in a guitar cabinet: this capture seems to include one already.",
-  "es": "Los agudos caen como en una caja de guitarra: la captura ya parece incluir una."
+  "es": "Los agudos caen como en una caja de guitarra: la captura ya parece incluir una.",
+  "it": "Gli alti calano come in un cabinet per chitarra: la cattura sembra includerne già uno."
  },
  "Sem o pedal conectado, o resultado vira um arquivo WAV para gravar depois.": {
   "en": "With no pedal connected, the result becomes a WAV file to save to the pedal later.",
-  "es": "Sin el pedal conectado, el resultado se convierte en un archivo WAV para grabar después."
+  "es": "Sin el pedal conectado, el resultado se convierte en un archivo WAV para grabar después.",
+  "it": "Senza il pedale collegato, il risultato diventa un file WAV da scrivere dopo."
  },
  "Usar captura NAM": {
   "en": "Use NAM capture",
-  "es": "Usar captura NAM"
+  "es": "Usar captura NAM",
+  "it": "Usa cattura NAM"
  },
  "Baixar WAV": {
   "en": "Download WAV",
-  "es": "Descargar WAV"
+  "es": "Descargar WAV",
+  "it": "Scarica WAV"
  },
  "WAV baixado e amp do Preset {0} ajustado. Use “Trocar” num gabinete para gravar o WAV.": {
   "en": "WAV downloaded and Preset {0} amp set. Use “Replace” on a cabinet to save the WAV.",
-  "es": "WAV descargado y ampli del Preset {0} ajustado. Usa “Reemplazar” en un gabinete para grabar el WAV."
+  "es": "WAV descargado y ampli del Preset {0} ajustado. Usa “Reemplazar” en un gabinete para grabar el WAV.",
+  "it": "WAV scaricato e ampli del Preset {0} regolato. Usa “Sostituisci…” su un cabinet per scrivere il WAV."
  },
  "WAV baixado. Use “Trocar” num gabinete para gravar.": {
   "en": "WAV downloaded. Use “Replace” on a cabinet to save it.",
-  "es": "WAV descargado. Usa “Reemplazar” en un gabinete para grabarlo."
+  "es": "WAV descargado. Usa “Reemplazar” en un gabinete para grabarlo.",
+  "it": "WAV scaricato. Usa “Sostituisci…” su un cabinet per scriverlo."
  },
  "Fasttanh": {
   "en": "Fasttanh",
-  "es": "Fasttanh"
+  "es": "Fasttanh",
+  "it": "Fasttanh"
  },
  "Hardswish": {
   "en": "Hardswish",
-  "es": "Hardswish"
+  "es": "Hardswish",
+  "it": "Hardswish"
  },
  "Hardtanh": {
   "en": "Hardtanh",
-  "es": "Hardtanh"
+  "es": "Hardtanh",
+  "it": "Hardtanh"
  },
  "Sigmoid": {
   "en": "Sigmoid",
-  "es": "Sigmoid"
+  "es": "Sigmoid",
+  "it": "Sigmoid"
  },
  "Softsign": {
   "en": "Softsign",
-  "es": "Softsign"
+  "es": "Softsign",
+  "it": "Softsign"
  },
  "Tanh": {
   "en": "Tanh",
-  "es": "Tanh"
+  "es": "Tanh",
+  "it": "Tanh"
  },
  "(em teste): abra um arquivo .nam e o timbre dele vira um gabinete. A distorção continua sendo a da CUBE.": {
   "en": "(in testing): open a .nam file and its tone becomes a cabinet. The distortion is still the CUBE's own.",
-  "es": "(en prueba): abre un archivo .nam y su timbre se convierte en un gabinete. La distorsión sigue siendo la de la CUBE."
+  "es": "(en prueba): abre un archivo .nam y su timbre se convierte en un gabinete. La distorsión sigue siendo la de la CUBE.",
+  "it": "(in prova): apri un file .nam e il suo suono diventa un cabinet. La distorsione resta quella della CUBE."
  },
  "ainda não foi ouvida numa CUBE ligada.": {
   "en": "not yet heard on a connected CUBE.",
-  "es": "aún no se ha escuchado en una CUBE conectada."
+  "es": "aún no se ha escuchado en una CUBE conectada.",
+  "it": "non ancora ascoltata con una CUBE collegata."
  },
  "Função em teste:": {
   "en": "In testing:",
-  "es": "Función en prueba:"
+  "es": "Función en prueba:",
+  "it": "Funzione in prova:"
  }
 }

@@ -1,11 +1,11 @@
-// Idioma da interface: português (o texto do código), inglês ou espanhol.
+// Idioma da interface: português (o texto do código), inglês, espanhol ou italiano.
 // O app é escrito em português; aqui cada texto que aparece na tela é trocado pela tradução
-// (web/i18n/en.js e es.js, gerados por tools/i18n-juntar.mjs). Textos montados com valores
+// (web/i18n/en.js, es.js e it.js, gerados por tools/i18n-juntar.mjs). Textos montados com valores
 // (`Preset ${x} salvo`) viram padrões "Preset {0} salvo" e são reconhecidos pelo formato.
-export const LANGS = { pt: "Português", en: "English", es: "Español" };
+export const LANGS = { pt: "Português", en: "English", es: "Español", it: "Italiano" };
 const KEY = "cc.lang";
 
-/** Idioma escolhido; na primeira vez, o do sistema (português, espanhol ou, para o resto, inglês). */
+/** Idioma escolhido; na primeira vez, o do sistema (português, espanhol, italiano ou, para o resto, inglês). */
 export function pickLang(saved = safeGet(), nav = globalThis.navigator?.languages || []) {
   if (LANGS[saved]) return saved;
   for (const l of nav) { const b = String(l).slice(0, 2).toLowerCase(); if (LANGS[b]) return b; }
@@ -128,7 +128,7 @@ export function translateDom(t, root = document.body) {
 export const lang = typeof document === "undefined" ? "pt" : pickLang();
 export let t = (s) => s;
 if (typeof document !== "undefined") {
-  document.documentElement.lang = { pt: "pt-BR", en: "en", es: "es" }[lang];
+  document.documentElement.lang = { pt: "pt-BR", en: "en", es: "es", it: "it" }[lang];
   if (lang !== "pt") {
     try {
       const dict = (await import(`./i18n/${lang}.js`)).default;

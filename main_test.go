@@ -8,7 +8,7 @@ import (
 )
 
 func TestIdiomaDeLocale(t *testing.T) {
-	for in, want := range map[string]string{"pt_BR.UTF-8": "pt", "es-AR": "es", "en_US.UTF-8": "en", "de_DE": "en", "C": "pt"} {
+	for in, want := range map[string]string{"pt_BR.UTF-8": "pt", "es-AR": "es", "it_IT.UTF-8": "it", "en_US.UTF-8": "en", "de_DE": "en", "C": "pt"} {
 		if got := idiomaDeLocale(in); got != want {
 			t.Errorf("idiomaDeLocale(%q) = %q, quero %q", in, got, want)
 		}

@@ -1,70 +1,87 @@
 {
  "Aparelho: {0}": {
   "en": "Device: {0}",
-  "es": "Dispositivo: {0}"
+  "es": "Dispositivo: {0}",
+  "it": "Dispositivo: {0}"
  },
  "Captador:": {
   "en": "Pickup:",
-  "es": "Pastilla:"
+  "es": "Pastilla:",
+  "it": "Pickup:"
  },
  "CC {0}": {
   "en": "CC {0}",
-  "es": "CC {0}"
+  "es": "CC {0}",
+  "it": "CC {0}"
  },
  "Conectando…": {
   "en": "Connecting…",
-  "es": "Conectando…"
+  "es": "Conectando…",
+  "it": "Connessione…"
  },
  "Gab. {0}": {
   "en": "Cab {0}",
-  "es": "Gab. {0}"
+  "es": "Gab. {0}",
+  "it": "Cab. {0}"
  },
  "no {0}": {
   "en": "on {0}",
-  "es": "en {0}"
+  "es": "en {0}",
+  "it": "su {0}"
  },
  "Pedal: {0}": {
   "en": "Pedal: {0}",
-  "es": "Pedal: {0}"
+  "es": "Pedal: {0}",
+  "it": "Pedale: {0}"
  },
  "Recebido: {0}{1}": {
   "en": "Received: {0}{1}",
-  "es": "Recibido: {0}{1}"
+  "es": "Recibido: {0}{1}",
+  "it": "Ricevuto: {0}{1}"
  },
  "Tecla: {0}": {
   "en": "Key: {0}",
-  "es": "Tecla: {0}"
+  "es": "Tecla: {0}",
+  "it": "Tasto: {0}"
  },
  "Trocar…": {
   "en": "Replace…",
-  "es": "Reemplazar…"
+  "es": "Reemplazar…",
+  "it": "Sostituisci…"
  },
  "de 1 a 8 toca uma resposta de caixa (IR) guardada no pedal. Aqui você troca qualquer uma por um arquivo": {
   "en": "1 to 8 plays a cabinet response (IR) stored on the pedal. Here you can swap any of them for your own",
-  "es": "1 a 8 reproduce una respuesta de gabinete (IR) guardada en el pedal. Aquí puedes cambiar cualquiera por un archivo"
+  "es": "1 a 8 reproduce una respuesta de gabinete (IR) guardada en el pedal. Aquí puedes cambiar cualquiera por un archivo",
+  "it": "da 1 a 8 suona una risposta di cassa (IR) salvata sul pedale. Qui puoi sostituirne una qualsiasi con un file"
  },
  "seu. Antes de gravar, o app guarda a IR original e dá para voltar a ela.": {
   "en": "file. Before writing, the app saves the original IR and you can go back to it.",
-  "es": "tuyo. Antes de grabar, la app guarda la IR original y puedes volver a ella."
+  "es": "tuyo. Antes de grabar, la app guarda la IR original y puedes volver a ella.",
+  "it": "tuo. Prima di scrivere, l’app salva la IR originale e puoi tornare a quella."
  },
  "{0} camadas": {
   "en": "{0} layers",
-  "es": "{0} capas"
+  "es": "{0} capas",
+  "it": "{0} strati"
  },
  "{0} camada": {
   "en": "{0} layer",
-  "es": "{0} capa"
+  "es": "{0} capa",
+  "it": "{0} strato"
  },
  "{0} compassos": {
   "en": "{0} bars",
-  "es": "{0} compases"
+  "es": "{0} compases",
+  "it": "{0} battute"
  },
  "{0} compasso": {
   "en": "{0} bar",
-  "es": "{0} compás"
+  "es": "{0} compás",
+  "it": "{0} battuta"
  },
  "Ambiente": {
   "en": "Ambient",
-  "es": "Ambient"
+  "es": "Ambient",
+  "it": "Ambient"
  }
 }

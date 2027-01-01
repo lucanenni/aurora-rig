@@ -1,90 +1,112 @@
 {
  "agudo mais escuro": {
   "en": "darker treble",
-  "es": "agudo más oscuro"
+  "es": "agudo más oscuro",
+  "it": "alti più scuri"
  },
  "ao conectar": {
   "en": "on connect",
-  "es": "al conectar"
+  "es": "al conectar",
+  "it": "alla connessione"
  },
  "ao vivo": {
   "en": "live",
-  "es": "en vivo"
+  "es": "en vivo",
+  "it": "live"
  },
  "equalizador ou compressor": {
   "en": "equalizer or compressor",
-  "es": "ecualizador o compresor"
+  "es": "ecualizador o compresor",
+  "it": "equalizzatore o compressore"
  },
  "estilo caixa 2x15 dos anos 70": {
   "en": "70s 2x15 cabinet style",
-  "es": "estilo gabinete 2x15 de los 70"
+  "es": "estilo gabinete 2x15 de los 70",
+  "it": "stile cassa 2x15 anni ’70"
  },
  "igual ao editor": {
   "en": "same as the editor",
-  "es": "igual que el editor"
+  "es": "igual que el editor",
+  "it": "uguale all’editor"
  },
  "limpo ao drive": {
   "en": "clean to drive",
-  "es": "limpio al drive"
+  "es": "limpio al drive",
+  "it": "dal pulito al drive"
  },
  "mais brilho": {
   "en": "more brightness",
-  "es": "más brillo"
+  "es": "más brillo",
+  "it": "più brillantezza"
  },
  "mais grave": {
   "en": "more bass",
-  "es": "más graves"
+  "es": "más graves",
+  "it": "più bassi"
  },
  "sim IR ao vivo": {
   "en": "sim live IR",
-  "es": "sim IR en vivo"
+  "es": "sim IR en vivo",
+  "it": "sim IR in diretta"
  },
  "PRESET {0} · SEM CENAS": {
   "en": "PRESET {0} · NO SCENES",
-  "es": "PRESET {0} · SIN ESCENAS"
+  "es": "PRESET {0} · SIN ESCENAS",
+  "it": "PRESET {0} · SENZA SCENE"
  },
  "estilo {0}": {
   "en": "{0} style",
-  "es": "estilo {0}"
+  "es": "estilo {0}",
+  "it": "stile {0}"
  },
  "Dó (C)": {
   "en": "C",
-  "es": "Do (C)"
+  "es": "Do (C)",
+  "it": "Do (C)"
  },
  "Dó# (C#)": {
   "en": "C#",
-  "es": "Do# (C#)"
+  "es": "Do# (C#)",
+  "it": "Do♯ (C#)"
  },
  "Ré (D)": {
   "en": "D",
-  "es": "Re (D)"
+  "es": "Re (D)",
+  "it": "Re (D)"
  },
  "Fá (F)": {
   "en": "F",
-  "es": "Fa (F)"
+  "es": "Fa (F)",
+  "it": "Fa (F)"
  },
  "Fá# (F#)": {
   "en": "F#",
-  "es": "Fa# (F#)"
+  "es": "Fa# (F#)",
+  "it": "Fa♯ (F#)"
  },
  "Lá♭ (Ab)": {
   "en": "Ab",
-  "es": "La♭ (Ab)"
+  "es": "La♭ (Ab)",
+  "it": "La♭ (Ab)"
  },
  "Lá (A)": {
   "en": "A",
-  "es": "La (A)"
+  "es": "La (A)",
+  "it": "La (A)"
  },
  "ou": {
   "en": "or",
-  "es": "o"
+  "es": "o",
+  "it": "o"
  },
  "{0} mudanças": {
   "en": "{0} changes",
-  "es": "{0} cambios"
+  "es": "{0} cambios",
+  "it": "{0} modifiche"
  },
  "1 mudança": {
   "en": "1 change",
-  "es": "1 cambio"
+  "es": "1 cambio",
+  "it": "1 modifica"
  }
 }

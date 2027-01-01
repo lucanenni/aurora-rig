@@ -1,222 +1,277 @@
 {
  "aberta": {
   "en": "open",
-  "es": "abierta"
+  "es": "abierta",
+  "it": "aperta"
  },
  "aberto": {
   "en": "open",
-  "es": "abierto"
+  "es": "abierto",
+  "it": "aperto"
  },
  "agudo": {
   "en": "treble",
-  "es": "agudo"
+  "es": "agudo",
+  "it": "alti"
  },
  "agudos": {
   "en": "treble",
-  "es": "agudos"
+  "es": "agudos",
+  "it": "alti"
  },
  "ambiente": {
   "en": "ambience",
-  "es": "ambiente"
+  "es": "ambiente",
+  "it": "ambient"
  },
  "apagando": {
   "en": "erasing",
-  "es": "borrando"
+  "es": "borrando",
+  "it": "cancellazione"
  },
  "baixo": {
   "en": "bass",
-  "es": "bajo"
+  "es": "bajo",
+  "it": "basso"
  },
  "batida": {
   "en": "strumming",
-  "es": "rasgueo"
+  "es": "rasgueo",
+  "it": "strumming"
  },
  "borda": {
   "en": "edge",
-  "es": "borde"
+  "es": "borde",
+  "it": "bordo"
  },
  "bossa": {
   "en": "bossa",
-  "es": "bossa"
+  "es": "bossa",
+  "it": "bossa"
  },
  "brilhante": {
   "en": "bright",
-  "es": "brillante"
+  "es": "brillante",
+  "it": "brillante"
  },
  "brilho": {
   "en": "brightness",
-  "es": "brillo"
+  "es": "brillo",
+  "it": "brillantezza"
  },
  "centro": {
   "en": "center",
-  "es": "centro"
+  "es": "centro",
+  "it": "centro"
  },
  "choro": {
   "en": "choro",
-  "es": "choro"
+  "es": "choro",
+  "it": "choro"
  },
  "comprimido": {
   "en": "compressed",
-  "es": "comprimido"
+  "es": "comprimido",
+  "it": "compresso"
  },
  "conferindo": {
   "en": "checking",
-  "es": "verificando"
+  "es": "verificando",
+  "it": "verifica"
  },
  "dedilhado": {
   "en": "fingerpicking",
-  "es": "punteo"
+  "es": "punteo",
+  "it": "arpeggio"
  },
  "dedo": {
   "en": "fingers",
-  "es": "dedos"
+  "es": "dedos",
+  "it": "dita"
  },
  "desconectado": {
   "en": "disconnected",
-  "es": "desconectado"
+  "es": "desconectado",
+  "it": "scollegato"
  },
  "desligado": {
   "en": "off",
-  "es": "apagado"
+  "es": "apagado",
+  "it": "spento"
  },
  "desligar": {
   "en": "turn off",
-  "es": "apagar"
+  "es": "apagar",
+  "it": "spegni"
  },
  "distorcido": {
   "en": "distorted",
-  "es": "distorsionado"
+  "es": "distorsionado",
+  "it": "distorto"
  },
  "equilibrado": {
   "en": "balanced",
-  "es": "equilibrado"
+  "es": "equilibrado",
+  "it": "equilibrato"
  },
  "fechada": {
   "en": "closed",
-  "es": "cerrada"
+  "es": "cerrada",
+  "it": "chiusa"
  },
  "fraco": {
   "en": "weak",
-  "es": "débil"
+  "es": "débil",
+  "it": "debole"
  },
  "gabinete": {
   "en": "cabinet",
-  "es": "gabinete"
+  "es": "gabinete",
+  "it": "cabinet"
  },
  "gravando": {
   "en": "recording",
-  "es": "grabando"
+  "es": "grabando",
+  "it": "registrazione"
  },
  "grave": {
   "en": "bass",
-  "es": "grave"
+  "es": "grave",
+  "it": "bassi"
  },
  "graves": {
   "en": "bass",
-  "es": "graves"
+  "es": "graves",
+  "it": "bassi"
  },
  "igreja": {
   "en": "church",
-  "es": "iglesia"
+  "es": "iglesia",
+  "it": "chiesa"
  },
  "importado": {
   "en": "imported",
-  "es": "importado"
+  "es": "importado",
+  "it": "importato"
  },
  "ligado": {
   "en": "on",
-  "es": "encendido"
+  "es": "encendido",
+  "it": "acceso"
  },
  "ligar": {
   "en": "turn on",
-  "es": "encender"
+  "es": "encender",
+  "it": "accendi"
  },
  "limpo": {
   "en": "clean",
-  "es": "limpio"
+  "es": "limpio",
+  "it": "pulito"
  },
  "macio": {
   "en": "soft",
-  "es": "suave"
+  "es": "suave",
+  "it": "morbido"
  },
  "microfone": {
   "en": "microphone",
-  "es": "micrófono"
+  "es": "micrófono",
+  "it": "microfono"
  },
  "mola": {
   "en": "spring",
-  "es": "resorte"
+  "es": "resorte",
+  "it": "molla"
  },
  "navegador": {
   "en": "browser",
-  "es": "navegador"
+  "es": "navegador",
+  "it": "browser"
  },
  "nenhum": {
   "en": "none",
-  "es": "ninguno"
+  "es": "ninguno",
+  "it": "nessuno"
  },
  "nenhuma": {
   "en": "none",
-  "es": "ninguna"
+  "es": "ninguna",
+  "it": "nessuna"
  },
  "palco": {
   "en": "stage",
-  "es": "escenario"
+  "es": "escenario",
+  "it": "palco"
  },
  "palheta": {
   "en": "pick",
-  "es": "púa"
+  "es": "púa",
+  "it": "plettro"
  },
  "parado": {
   "en": "stopped",
-  "es": "detenido"
+  "es": "detenido",
+  "it": "fermo"
  },
  "pesado": {
   "en": "heavy",
-  "es": "pesado"
+  "es": "pesado",
+  "it": "pesante"
  },
  "ponteado": {
   "en": "picked",
-  "es": "punteado"
+  "es": "punteado",
+  "it": "fraseggio"
  },
  "pronto": {
   "en": "ready",
-  "es": "listo"
+  "es": "listo",
+  "it": "pronto"
  },
  "quente": {
   "en": "warm",
-  "es": "cálido"
+  "es": "cálido",
+  "it": "caldo"
  },
  "recebido": {
   "en": "received",
-  "es": "recibido"
+  "es": "recibido",
+  "it": "ricevuto"
  },
  "saturou": {
   "en": "clipped",
-  "es": "saturó"
+  "es": "saturó",
+  "it": "ha saturato"
  },
  "seco": {
   "en": "dry",
-  "es": "seco"
+  "es": "seco",
+  "it": "secco"
  },
  "suave": {
   "en": "soft",
-  "es": "suave"
+  "es": "suave",
+  "it": "morbido"
  },
  "vazio": {
   "en": "empty",
-  "es": "vacío"
+  "es": "vacío",
+  "it": "vuoto"
  },
  "viola": {
   "en": "viola caipira",
-  "es": "viola caipira"
+  "es": "viola caipira",
+  "it": "viola caipira"
  },
  "vira": {
   "en": "becomes",
-  "es": "se vuelve"
+  "es": "se vuelve",
+  "it": "diventa"
  },
  "editado": {
   "en": "edited",
-  "es": "editado"
+  "es": "editado",
+  "it": "modificato"
  }
 }

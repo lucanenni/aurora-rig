@@ -1,26 +1,32 @@
 {
  "Mais": {
   "en": "More",
-  "es": "Más"
+  "es": "Más",
+  "it": "Altro"
  },
  "Mais abas": {
   "en": "More tabs",
-  "es": "Más pestañas"
+  "es": "Más pestañas",
+  "it": "Altre schede"
  },
  "Versão do pedal, simulação e idioma": {
   "en": "Pedal version, simulation and language",
-  "es": "Versión del pedal, simulación e idioma"
+  "es": "Versión del pedal, simulación e idioma",
+  "it": "Versione del pedale, simulazione e lingua"
  },
  "Preset": {
   "en": "Preset",
-  "es": "Preset"
+  "es": "Preset",
+  "it": "Preset"
  },
  "no app estão diferentes dos que estão no pedal (edições que ainda não foram salvas nele).": {
   "en": "in the app differ from the ones on the pedal (edits not saved to it yet).",
-  "es": "en la app son diferentes de los que están en el pedal (cambios aún no guardados en él)."
+  "es": "en la app son diferentes de los que están en el pedal (cambios aún no guardados en él).",
+  "it": "nell’app sono diversi da quelli che sono nel pedale (modifiche non ancora salvate su di esso)."
  },
  "no app está diferente do que está no pedal (edições que ainda não foram salvas nele).": {
   "en": "in the app differs from the one on the pedal (edits not saved to it yet).",
-  "es": "en la app es diferente del que está en el pedal (cambios aún no guardados en él)."
+  "es": "en la app es diferente del que está en el pedal (cambios aún no guardados en él).",
+  "it": "nell’app è diverso da quello che è nel pedale (modifiche non ancora salvate su di esso)."
  }
 }

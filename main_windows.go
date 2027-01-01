@@ -32,7 +32,8 @@ func main() {
 	if err != nil {
 		aviso(traduz("A porta 47821 está ocupada por outro programa.\n\nFeche-o e abra o Aurora RIG de novo.",
 			"Port 47821 is being used by another program.\n\nClose it and open Aurora RIG again.",
-			"El puerto 47821 está ocupado por otro programa.\n\nCiérralo y abre Aurora RIG de nuevo."))
+			"El puerto 47821 está ocupado por otro programa.\n\nCiérralo y abre Aurora RIG de nuevo.",
+			"La porta 47821 è occupata da un altro programma.\n\nChiudilo e riapri Aurora RIG."))
 		return
 	}
 	go func() { _ = http.Serve(ln, servidor()) }()
@@ -50,7 +51,8 @@ func main() {
 	if w == nil {
 		aviso(traduz("Este computador não tem o Microsoft Edge WebView2.\n\nInstale em https://go.microsoft.com/fwlink/p/?LinkId=2124703 e abra de novo.",
 			"This computer does not have Microsoft Edge WebView2.\n\nInstall it from https://go.microsoft.com/fwlink/p/?LinkId=2124703 and open the app again.",
-			"Esta computadora no tiene Microsoft Edge WebView2.\n\nInstálalo desde https://go.microsoft.com/fwlink/p/?LinkId=2124703 y abre la app de nuevo."))
+			"Esta computadora no tiene Microsoft Edge WebView2.\n\nInstálalo desde https://go.microsoft.com/fwlink/p/?LinkId=2124703 y abre la app de nuevo.",
+			"Questo computer non ha Microsoft Edge WebView2.\n\nInstallalo da https://go.microsoft.com/fwlink/p/?LinkId=2124703 e riapri l’app."))
 		return
 	}
 	defer w.Destroy()
@@ -214,6 +216,8 @@ func idiomaSistema() string {
 		return "pt"
 	case 0x0a:
 		return "es"
+	case 0x10:
+		return "it"
 	}
 	return "en"
 }
@@ -236,10 +240,11 @@ func (logAviso) Write(p []byte) (int, error) {
 			return len(p), nil
 		}
 	}
-	aviso(traduz("O Aurora RIG não conseguiu abrir a janela (WebView2):", "Aurora RIG could not open its window (WebView2):", "Aurora RIG no pudo abrir la ventana (WebView2):") +
+	aviso(traduz("O Aurora RIG não conseguiu abrir a janela (WebView2):", "Aurora RIG could not open its window (WebView2):", "Aurora RIG no pudo abrir la ventana (WebView2):", "Aurora RIG non è riuscito ad aprire la finestra (WebView2):") +
 		"\n\n" + msg + "\n\n" +
 		traduz("Reinicie o computador ou reinstale o WebView2 em https://go.microsoft.com/fwlink/p/?LinkId=2124703.",
 			"Restart the computer or reinstall WebView2 from https://go.microsoft.com/fwlink/p/?LinkId=2124703.",
-			"Reinicia la computadora o reinstala WebView2 desde https://go.microsoft.com/fwlink/p/?LinkId=2124703."))
+			"Reinicia la computadora o reinstala WebView2 desde https://go.microsoft.com/fwlink/p/?LinkId=2124703.",
+			"Riavvia il computer o reinstalla WebView2 da https://go.microsoft.com/fwlink/p/?LinkId=2124703."))
 	return len(p), nil
 }

@@ -1,18 +1,22 @@
 {
  "Idioma": {
   "en": "Language",
-  "es": "Idioma"
+  "es": "Idioma",
+  "it": "Lingua"
  },
  "Idioma · Language · Idioma": {
   "en": "Idioma · Language · Idioma",
-  "es": "Idioma · Language · Idioma"
+  "es": "Idioma · Language · Idioma",
+  "it": "Idioma · Language · Lingua"
  },
  "O app recarrega a tela. As alterações que ainda não foram salvas no pedal continuam guardadas no app.": {
   "en": "The app reloads the screen. Changes not yet saved to the pedal stay stored in the app.",
-  "es": "La app recarga la pantalla. Los cambios que aún no se guardaron en el pedal siguen guardados en la app."
+  "es": "La app recarga la pantalla. Los cambios que aún no se guardaron en el pedal siguen guardados en la app.",
+  "it": "L’app ricarica la schermata. Le modifiche non ancora salvate sul pedale restano conservate nell’app."
  },
  "Trocar o idioma?": {
   "en": "Change the language?",
-  "es": "¿Cambiar el idioma?"
+  "es": "¿Cambiar el idioma?",
+  "it": "Cambiare lingua?"
  }
 }

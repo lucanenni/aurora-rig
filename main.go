@@ -24,17 +24,19 @@ const (
 const paginaDoProjeto = "https://github.com/lucasrmonteiro07/aurora-rig/"
 
 // traduz escolhe a frase pelo idioma do sistema (os avisos do programa aparecem antes da tela do app).
-func traduz(pt, en, es string) string {
+func traduz(pt, en, es, it string) string {
 	switch idiomaSistema() {
 	case "pt":
 		return pt
 	case "es":
 		return es
+	case "it":
+		return it
 	}
 	return en
 }
 
-// idiomaDeLocale: "pt_BR.UTF-8", "es-AR", "en_US" → "pt", "es", "en".
+// idiomaDeLocale: "pt_BR.UTF-8", "es-AR", "it_IT", "en_US" → "pt", "es", "it", "en".
 func idiomaDeLocale(l string) string {
 	l = strings.ToLower(l)
 	switch {
@@ -42,6 +44,8 @@ func idiomaDeLocale(l string) string {
 		return "pt"
 	case strings.HasPrefix(l, "es"):
 		return "es"
+	case strings.HasPrefix(l, "it"):
+		return "it"
 	case l == "" || l == "c" || l == "posix":
 		return "pt"
 	}

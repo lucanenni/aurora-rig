@@ -1,4 +1,4 @@
-// Junta as traduções (tools/i18n/trad-*.json: { "pt": { en, es } }) em web/i18n/en.js e es.js.
+// Junta as traduções (tools/i18n/trad-*.json: { "pt": { en, es, it } }) em web/i18n/en.js, es.js e it.js.
 // Confere que cada tradução tem os mesmos {0}, {1}… do original.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 const DIR = new URL("./i18n/", import.meta.url), OUT = new URL("../web/i18n/", import.meta.url);
@@ -7,7 +7,7 @@ for (const f of readdirSync(DIR).filter((x) => /^trad-.*\.json$/.test(x)).sort((
 const ph = (s) => (s.match(/\{\d+\}/g) || []).sort().join();
 const bad = [];
 mkdirSync(OUT, { recursive: true });
-for (const lang of ["en", "es"]) {
+for (const lang of ["en", "es", "it"]) {
   const d = {};
   for (const [pt, tr] of Object.entries(all)) {
     const v = tr?.[lang];

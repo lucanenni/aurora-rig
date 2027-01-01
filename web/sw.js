@@ -8,7 +8,7 @@ const FILES = [
   "./", "index.html", "app.css", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
   "app.js", "cablib.js", "capture.js", "delaysync.js", "footctl.js", "i18n.js", "ir.js", "looper.js", "match.js", "metro-timer.js",
   "metronome.js", "midi.js", "nam.js", "nam-worker.js", "pad.js", "pitch.js", "pitch-worklet.js", "presets.js", "protocol.js", "recorder.js", "setlist.js", "share.js", "tuner.js", "update.js",
-  "version.js", "i18n/en.js", "i18n/es.js",
+  "version.js", "i18n/en.js", "i18n/es.js", "i18n/it.js",
 ];
 const WAIT_MS = 3000; // rede fraca (uma barra, Wi-Fi de hotel): passa a usar a cópia guardada em vez de ficar na abertura
 

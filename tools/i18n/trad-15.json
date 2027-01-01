@@ -1,42 +1,52 @@
 {
  ", e a escolhida no topo é": {
   "en": ", but the version selected at the top is",
-  "es": ", y la elegida arriba es"
+  "es": ", y la elegida arriba es",
+  "it": ", e quella scelta in alto è"
  },
  ". Cada versão tem os seus knobs e a sua faixa de valores.": {
   "en": ". Each version has its own knobs and range of values.",
-  "es": ". Cada versión tiene sus propias perillas y su rango de valores."
+  "es": ". Cada versión tiene sus propias perillas y su rango de valores.",
+  "it": ". Ogni versione ha le sue manopole e la sua gamma di valori."
  },
  "Ajustar os valores": {
   "en": "Adjust the values",
-  "es": "Ajustar los valores"
+  "es": "Ajustar los valores",
+  "it": "Adatta i valori"
  },
  "Isto foi salvo na versão": {
   "en": "This was saved for",
-  "es": "Esto se guardó en la versión"
+  "es": "Esto se guardó en la versión",
+  "it": "Questo è stato salvato nella versione"
  },
  "Isto foi salvo na versão {0}, e o pedal ligado é da versão {1}. Os valores abaixo foram ajustados para a faixa dela, e o som vai ser outro.": {
   "en": "This was saved in the {0} version, and the connected pedal is the {1} version. The values below were adjusted to its range, so it will sound different.",
-  "es": "Esto se guardó en la versión {0}, y el pedal conectado es de la versión {1}. Los valores de abajo se ajustaron a su rango, y el sonido será otro."
+  "es": "Esto se guardó en la versión {0}, y el pedal conectado es de la versión {1}. Los valores de abajo se ajustaron a su rango, y el sonido será otro.",
+  "it": "Questo è stato salvato nella versione {0}, e il pedale collegato è della versione {1}. I valori qui sotto sono stati adattati alla sua gamma, e il suono sarà diverso."
  },
  "Trocar de versão": {
   "en": "Switch version",
-  "es": "Cambiar de versión"
+  "es": "Cambiar de versión",
+  "it": "Cambia versione"
  },
  "Trocar de versão?": {
   "en": "Switch version?",
-  "es": "¿Cambiar de versión?"
+  "es": "¿Cambiar de versión?",
+  "it": "Cambiare versione?"
  },
  "Troque de versão para carregar os valores originais. Sem trocar, eles são ajustados para a faixa da versão escolhida, e o som vai ser outro.": {
   "en": "Switch version to load the original values. Without switching, they are adjusted to the range of the selected version, so it will sound different.",
-  "es": "Cambia de versión para cargar los valores originales. Sin cambiar, se ajustan al rango de la versión elegida, y el sonido será otro."
+  "es": "Cambia de versión para cargar los valores originales. Sin cambiar, se ajustan al rango de la versión elegida, y el sonido será otro.",
+  "it": "Cambia versione per caricare i valori originali. Senza cambiare, vengono adattati alla gamma della versione scelta, e il suono sarà diverso."
  },
  "Valores da versão {0} ajustados para a faixa da versão {1}.": {
   "en": "Values from the {0} version adjusted to the range of the {1} version.",
-  "es": "Valores de la versión {0} ajustados al rango de la versión {1}."
+  "es": "Valores de la versión {0} ajustados al rango de la versión {1}.",
+  "it": "Valori della versione {0} adattati alla gamma della versione {1}."
  },
  "O app não reconheceu a versão do pedal ligado, e os valores tocam nele assim que forem carregados. Só troque se ele for mesmo da versão {0}.": {
   "en": "The app didn't recognize the version of the connected pedal, and the values play on it as soon as they are loaded. Only switch if it really is the {0} version.",
-  "es": "La app no reconoció la versión del pedal conectado, y los valores suenan en él en cuanto se cargan. Cambia solo si de verdad es de la versión {0}."
+  "es": "La app no reconoció la versión del pedal conectado, y los valores suenan en él en cuanto se cargan. Cambia solo si de verdad es de la versión {0}.",
+  "it": "L’app non ha riconosciuto la versione del pedale collegato, e i valori suonano su di esso appena caricati. Cambia solo se è davvero della versione {0}."
  }
 }

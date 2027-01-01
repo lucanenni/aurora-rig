@@ -317,7 +317,7 @@
  "Base de violões": {
   "en": "Acoustic guitar bases",
   "es": "Base de guitarras acústicas",
-  "it": "Basi di chitarre acustiche"
+  "it": "Archivio chitarre acustiche"
  },
  "Bass Wall": {
   "en": "Bass Wall",
@@ -347,7 +347,7 @@
  "Blues crocante": {
   "en": "Crunchy blues",
   "es": "Blues crujiente",
-  "it": "Blues croccante"
+  "it": "Blues crunch"
  },
  "Blues do Texas": {
   "en": "Texas blues",
@@ -372,7 +372,7 @@
  "Bossa de nylon": {
   "en": "Nylon bossa",
   "es": "Bossa de nylon",
-  "it": "Bossa in nylon"
+  "it": "Bossa su nylon"
  },
  "Brilhante e projetado, médio um pouco recuado. O som de muito violão de igreja e de escola.": {
   "en": "Bright and projecting, mids slightly pulled back. The sound of many church and school acoustic guitars.",
@@ -432,7 +432,7 @@
  "Chicken pickin' estalado": {
   "en": "Snappy chicken pickin'",
   "es": "Chicken pickin' chasqueante",
-  "it": "Chicken pickin’ scoppiettante"
+  "it": "Chicken pickin’ schioccante"
  },
  "Chorus {0}/7": {
   "en": "Chorus {0}/7",
@@ -547,7 +547,7 @@
  "Corpo de violão microfonado, grave mais natural.": {
   "en": "Miked acoustic guitar body, more natural bass.",
   "es": "Cuerpo de guitarra acústica con micrófono, graves más naturales.",
-  "it": "Cassa dell'acustica microfonata, bassi più naturali."
+  "it": "Corpo di chitarra ripreso col microfono, bassi più naturali."
  },
  "Corpo menor e cintura fina: notas separadas e equilibradas. Fingerstyle e dedilhado.": {
   "en": "Smaller body and slim waist: separated, balanced notes. Fingerstyle and fingerpicking.",
@@ -757,7 +757,7 @@
  "estilo parlor antigo (Martin 0-17)": {
   "en": "old parlor style (Martin 0-17)",
   "es": "estilo parlor antigua (Martin 0-17)",
-  "it": "stile parlor antica (Martin 0-17)"
+  "it": "stile parlor d’epoca (Martin 0-17)"
  },
  "estilo reverb de sala pequena": {
   "en": "small-room reverb style",
@@ -877,7 +877,7 @@
  "Gospel drive de solo": {
   "en": "Gospel solo drive",
   "es": "Drive gospel para solo",
-  "it": "Drive gospel da solo"
+  "it": "Drive gospel per assoli"
  },
  "Grava a IR do seu amplificador ou caixa com um microfone": {
   "en": "Records the IR of your amp or cabinet with a microphone",
@@ -1092,7 +1092,7 @@
  "Metal apertado": {
   "en": "Tight metal",
   "es": "Metal apretado",
-  "it": "Metal stretto"
+  "it": "Metal serrato"
  },
  "Metrônomo: desligar": {
   "en": "Metronome: off",
@@ -1142,7 +1142,7 @@
  "Mola cheia de surf sobre um limpo.": {
   "en": "Surf spring full of splash over a clean tone.",
   "es": "Resorte surf lleno de chapoteo sobre un limpio.",
-  "it": "Molla piena da surf su un pulito."
+  "it": "Riverbero a molla surf su un pulito."
  },
  "Motown de dedo": {
   "en": "Fingerstyle Motown",
@@ -1177,7 +1177,7 @@
  "Na base, o mais parecido é": {
   "en": "On the base, the closest is",
   "es": "En la base, lo más parecido es",
-  "it": "Sulla base, il più simile è"
+  "it": "Nell’archivio, il più simile è"
  },
  "Nada foi gravado.": {
   "en": "Nothing was recorded.",
@@ -1237,7 +1237,7 @@
  "Não tocou: {0}": {
   "en": "Didn't play: {0}",
   "es": "No sonó: {0}",
-  "it": "Non ha suonato: {0}"
+  "it": "Riproduzione fallita: {0}"
  },
  "Nenhum": {
   "en": "None",
@@ -1332,7 +1332,7 @@
  "O preset": {
   "en": "The preset",
   "es": "El preset",
-  "it": "Preset"
+  "it": "Il preset"
  },
  "O Preset {0} mudou depois": {
   "en": "Preset {0} changed afterwards",
@@ -1402,7 +1402,7 @@
  "ouve a entrada do pedal (“USB-Audio”) sozinho; sem ela, usa o microfone. A barra": {
   "en": "listens to the pedal's input (“USB-Audio”) alone; without it, it uses the microphone. The bar",
   "es": "escucha solo la entrada del pedal (“USB-Audio”); sin ella, usa el micrófono. La barra",
-  "it": "ascolta solo l’ingresso del pedale (“USB-Audio”); senza, usa il microfono. La barra"
+  "it": "ascolta automaticamente l’ingresso del pedale (“USB-Audio”); senza, usa il microfono. La barra"
  },
  "Ouvir a atual": {
   "en": "Listen to current",
@@ -1447,17 +1447,17 @@
  "Para chegar mais perto, grave o corpo “Doze Cordas” da Base de violões (aba Gabinetes) num gabinete e use-o neste timbre.": {
   "en": "To get closer, record the “Twelve Strings” body from the Acoustic guitar bases (Cabinets tab) to a cabinet and use it in this tone.",
   "es": "Para acercarte más, graba el cuerpo “Doce Cuerdas” de la Base de guitarras acústicas (pestaña Gabinetes) en un gabinete y úsalo en este tono.",
-  "it": "Per avvicinarti, scrivi il corpo “Dodici corde” delle Basi di chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
+  "it": "Per avvicinarti, scrivi il corpo “Dodici corde” dell’Archivio chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
  },
  "Para chegar mais perto, grave o corpo “Fundo Redondo” da Base de violões (aba Gabinetes) num gabinete e use-o neste timbre.": {
   "en": "To get closer, record the “Round Back” body from the Acoustic guitar bases (Cabinets tab) to a cabinet and use it in this tone.",
   "es": "Para acercarte más, graba el cuerpo “Fondo Redondo” de la Base de guitarras acústicas (pestaña Gabinetes) en un gabinete y úsalo en este tono.",
-  "it": "Per avvicinarti, scrivi il corpo “Fondo rotondo” delle Basi di chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
+  "it": "Per avvicinarti, scrivi il corpo “Fondo rotondo” dell’Archivio chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
  },
  "Para chegar mais perto, grave o corpo “Parlor” da Base de violões (aba Gabinetes) num gabinete e use-o neste timbre.": {
   "en": "To get closer, record the “Parlor” body from the Acoustic guitar bases (Cabinets tab) to a cabinet and use it in this tone.",
   "es": "Para acercarte más, graba el cuerpo “Parlor” de la Base de guitarras acústicas (pestaña Gabinetes) en un gabinete y úsalo en este tono.",
-  "it": "Per avvicinarti, scrivi il corpo “Parlor” delle Basi di chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
+  "it": "Per avvicinarti, scrivi il corpo “Parlor” dell’Archivio chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
  },
  "Para o limpo das estrofes, use “Clean dos anos 80” em outro preset.": {
   "en": "For the clean verses, use “80s Clean” on another preset.",
@@ -1722,7 +1722,7 @@
  "Sala grande para dedilhado e voz e violão.": {
   "en": "Big room for fingerpicking and voice and acoustic guitar.",
   "es": "Sala grande para punteo y voz con guitarra acústica.",
-  "it": "Sala ampia per arpeggi e voce e chitarra."
+  "it": "Sala ampia per arpeggi e per voce e chitarra."
  },
  "Salvar no pedal?": {
   "en": "Save to pedal?",
@@ -1772,7 +1772,7 @@
  "Sertanejo de viola": {
   "en": "Sertanejo viola",
   "es": "Sertanejo de viola",
-  "it": "Sertanejo di viola"
+  "it": "Sertanejo con viola caipira"
  },
  "setor precisa ter {0} bytes": {
   "en": "sector must be {0} bytes",
@@ -1932,7 +1932,7 @@
  "Tocando a atual": {
   "en": "Playing current",
   "es": "Sonando la actual",
-  "it": "Sto suonando l’attuale"
+  "it": "In ascolto: l’attuale"
  },
  "Tocando no pedal agora: {0}": {
   "en": "Now playing on the pedal: {0}",

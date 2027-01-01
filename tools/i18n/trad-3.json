@@ -622,7 +622,7 @@
  "Djent seco e apertado": {
   "en": "Dry, tight djent",
   "es": "Djent seco y apretado",
-  "it": "Djent secco e stretto"
+  "it": "Djent secco e serrato"
  },
  "Dó#": {
   "en": "C#",
@@ -737,12 +737,12 @@
  "estilo pré de violão de nylon": {
   "en": "nylon-string acoustic preamp style",
   "es": "estilo previo de guitarra de nylon",
-  "it": "stile preamp per chitarra in nylon"
+  "it": "stile preamp per chitarra classica"
  },
  "estilo reverb de sala curta": {
   "en": "short room reverb style",
   "es": "estilo reverb de sala corta",
-  "it": "stile riverbero di stanza corto"
+  "it": "stile riverbero a stanza corta"
  },
  "estilo violão de 12 cordas": {
   "en": "12-string acoustic style",
@@ -1117,7 +1117,7 @@
  "Montar na Pedaleira": {
   "en": "Add to Pedalboard",
   "es": "Montar en la Pedalera",
-  "it": "Monta nella Pedaliera"
+  "it": "Monta sulla pedaliera"
  },
  "mostra o nível do sinal: se acender": {
   "en": "shows the signal level: if it lights up",
@@ -1152,7 +1152,7 @@
  "Na CUBE Baby a ordem dos efeitos é fixa: na tábua você escolhe o som de cada etapa, e ela já mostra cada pedal no lugar certo.": {
   "en": "On the CUBE Baby the effects order is fixed: on the board you choose the sound of each stage, and it already shows each pedal in the right place.",
   "es": "En la CUBE Baby el orden de los efectos es fijo: en el tablero eliges el sonido de cada etapa y ya muestra cada pedal en su lugar.",
-  "it": "Nella CUBE Baby l’ordine degli effetti è fisso: sulla tavola scegli il suono di ogni stadio, e lei mostra già ogni pedale al posto giusto."
+  "it": "Nella CUBE Baby l’ordine degli effetti è fisso: sulla pedaliera scegli il suono di ogni stadio, e ogni pedale è già al posto giusto."
  },
  "Nada para desfazer.": {
   "en": "Nothing to undo.",
@@ -1192,7 +1192,7 @@
  "Não tocou: {0}.": {
   "en": "Didn't play: {0}.",
   "es": "No sonó: {0}.",
-  "it": "Non ha suonato: {0}."
+  "it": "Riproduzione fallita: {0}."
  },
  "Nenhum backup ainda": {
   "en": "No backups yet",
@@ -1302,7 +1302,7 @@
  "o que combina com o drive (hoje o Gab. {0})": {
   "en": "what goes with the drive (today Cab {0})",
   "es": "lo que combina con el drive (hoy el Gab. {0})",
-  "it": "quello che si abbina al drive (oggi il Cab. {0})"
+  "it": "quello che si abbina al drive (ora il Cab. {0})"
  },
  "o que este timbre já faz na CUBE; o resto fica na guitarra ou em outros pedais.": {
   "en": "what this tone already does on the CUBE; the rest is up to the guitar or other pedals.",
@@ -1312,7 +1312,7 @@
  "O segredo é o contraste: limpo com chorus nas estrofes e distorção grossa nos refrões. Monte um preset para cada parte e troque no pé.": {
   "en": "The secret is contrast: clean with chorus on the verses and thick distortion on the choruses. Build a preset for each part and switch with your foot.",
   "es": "El secreto es el contraste: limpio con chorus en las estrofas y distorsión gruesa en los estribillos. Arma un preset para cada parte y cambia con el pie.",
-  "it": "Il segreto è il contrasto: pulito con chorus nelle strofe e distorsione grossa nei ritornelli. Prepara un preset per ogni parte e cambia col piede."
+  "it": "Il segreto è il contrasto: pulito con chorus nelle strofe e distorsione pesante nei ritornelli. Prepara un preset per ogni parte e cambia col piede."
  },
  "o trecho está em silêncio": {
   "en": "the section is silent",
@@ -1407,17 +1407,17 @@
  "Para chegar mais perto, grave o corpo “Dread Jacarandá” da Base de violões (aba Gabinetes) num gabinete e use-o neste timbre.": {
   "en": "To get closer, record the “Dread Jacarandá” body from the Acoustic body library (Cabinets tab) to a cabinet and use it on this tone.",
   "es": "Para acercarte más, graba el cuerpo “Dread Jacarandá” de la Base de guitarras acústicas (pestaña Gabinetes) en un gabinete y úsalo en este tono.",
-  "it": "Per avvicinarti, scrivi il corpo “Dread Palissandro” delle Basi di chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
+  "it": "Per avvicinarti, scrivi il corpo “Dread Palissandro” dell’Archivio chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
  },
  "Para chegar mais perto, grave o corpo “Japonês Brilhante” da Base de violões (aba Gabinetes) num gabinete e use-o neste timbre.": {
   "en": "To get closer, record the “Japonês Brilhante” body from the Acoustic body library (Cabinets tab) to a cabinet and use it on this tone.",
   "es": "Para acercarte más, graba el cuerpo “Japonês Brilhante” de la Base de guitarras acústicas (pestaña Gabinetes) en un gabinete y úsalo en este tono.",
-  "it": "Per avvicinarti, scrivi il corpo “Giapponese brillante” delle Basi di chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
+  "it": "Per avvicinarti, scrivi il corpo “Giapponese brillante” dell’Archivio chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
  },
  "Para chegar mais perto, grave o corpo “Super Jumbo” da Base de violões (aba Gabinetes) num gabinete e use-o neste timbre.": {
   "en": "To get closer, record the “Super Jumbo” body from the Acoustic body library (Cabinets tab) to a cabinet and use it on this tone.",
   "es": "Para acercarte más, graba el cuerpo “Super Jumbo” de la Base de guitarras acústicas (pestaña Gabinetes) en un gabinete y úsalo en este tono.",
-  "it": "Per avvicinarti, scrivi il corpo “Super Jumbo” delle Basi di chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
+  "it": "Per avvicinarti, scrivi il corpo “Super Jumbo” dell’Archivio chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
  },
  "Para usar um arquivo, clique em “Trocar…” no gabinete ou em Importar. Soltar na janela não abre nada.": {
   "en": "To use a file, click “Replace…” on the cabinet or Import. Dropping onto the window opens nothing.",
@@ -1477,7 +1477,7 @@
  "Placa longa para worship e voz e violão.": {
   "en": "Long plate for worship and voice and acoustic guitar.",
   "es": "Plate largo para alabanza y voz con guitarra acústica.",
-  "it": "Plate lungo per worship e voce e chitarra."
+  "it": "Plate lungo per worship e per voce e chitarra."
  },
  "põe o {0} por cima dele;": {
   "en": "puts {0} on top of it;",
@@ -1857,7 +1857,7 @@
  "Tocando o Gabinete {0} do arquivo": {
   "en": "Playing Cabinet {0} from the file",
   "es": "Reproduciendo el Gabinete {0} del archivo",
-  "it": "Suono il Cabinet {0} del file"
+  "it": "Riproduzione del Cabinet {0} del file"
  },
  "Todos": {
   "en": "All",

@@ -52,7 +52,7 @@
  "“{0}” guardado em Meus timbres.": {
   "en": "“{0}” saved to My tones.",
   "es": "“{0}” guardado en Mis tonos.",
-  "it": "“{0}” salvato in I miei suoni."
+  "it": "“{0}” salvato in “I miei suoni”."
  },
  "“{0}” já tem {1} cenas. Remova uma para pôr outra.": {
   "en": "“{0}” already has {1} scenes. Remove one to add another.",
@@ -167,7 +167,7 @@
  "a IR nova": {
   "en": "the new IR",
   "es": "la IR nueva",
-  "it": "la IR nuova"
+  "it": "la nuova IR"
  },
  "A ordem dos pedais": {
   "en": "The order of the pedals",
@@ -297,7 +297,7 @@
  "Arraste um pedal da prateleira para a tábua, ou toque num espaço vazio para escolher. A pedaleira inteira vira o": {
   "en": "Drag a pedal from the shelf to the board, or tap an empty slot to choose. The whole pedalboard becomes the",
   "es": "Arrastra un pedal del estante a la tabla, o toca un espacio vacío para elegir. Toda la pedalera se convierte en el",
-  "it": "Trascina un pedale dallo scaffale sulla tavola, o tocca uno spazio vuoto per scegliere. L’intera pedaliera diventa il"
+  "it": "Trascina un pedale dallo scaffale sulla pedaliera, o tocca uno spazio vuoto per scegliere. L’intera pedaliera diventa il"
  },
  "até {0} original(is) de gabinete (os já guardados aqui não são trocados)": {
   "en": "up to {0} cabinet original(s) (the ones already saved here are not replaced)",
@@ -497,7 +497,7 @@
  "como estão no editor na memória do pedal{0}.": {
   "en": "as they are in the editor in the pedal's memory{0}.",
   "es": "como están en el editor en la memoria del pedal{0}.",
-  "it": "come sono nell’editor nella memoria del pedale{0}."
+  "it": "così come sono nell’editor nella memoria del pedale{0}."
  },
  "COMP": {
   "en": "COMP",
@@ -572,7 +572,7 @@
  "Corta o médio anasalado do captador e deixa o violão mais aberto.": {
   "en": "Cuts the nasal mids of the pickup and opens up the acoustic guitar.",
   "es": "Corta los medios nasales de la pastilla y abre más la guitarra acústica.",
-  "it": "Taglia i medi nasali del pickup e apre la chitarra acustica."
+  "it": "Taglia i medi nasali del pickup e rende più aperta la chitarra acustica."
  },
  "Country com slapback": {
   "en": "Country with slapback",
@@ -617,7 +617,7 @@
  "Dedilhado com sala": {
   "en": "Fingerpicking with room",
   "es": "Fingerpicking con sala",
-  "it": "Arpeggio con stanza"
+  "it": "Arpeggio con riverbero di stanza"
  },
  "Definir a tecla desta cena": {
   "en": "Set this scene's key",
@@ -722,7 +722,7 @@
  "editando: pise numa chave para escolher": {
   "en": "editing: step on a footswitch to choose",
   "es": "editando: pisa un footswitch para elegir",
-  "it": "modifica: premi un footswitch per scegliere"
+  "it": "in modifica: premi un footswitch per scegliere"
  },
  "Editor": {
   "en": "Editor",
@@ -872,7 +872,7 @@
  "Folk de quintal": {
   "en": "Backyard folk",
   "es": "Folk de patio",
-  "it": "Folk da cortile"
+  "it": "Folk da veranda"
  },
  "formato de WAV não suportado ({0} bits, tipo {1})": {
   "en": "unsupported WAV format ({0} bits, type {1})",
@@ -1427,7 +1427,7 @@
  "Os nomes vêm da aba Gabinetes: se você gravou uma caixa da base num gabinete, ela aparece aqui com o desenho e o som dela.{0}": {
   "en": "The names come from the Cabinets tab: if you wrote a base cabinet into a slot, it shows up here with its design and sound.{0}",
   "es": "Los nombres vienen de la pestaña Gabinetes: si grabaste una caja de la base en un gabinete, aparece aquí con su diseño y su sonido.{0}",
-  "it": "I nomi vengono dalla scheda Cabinet: se hai scritto in un cabinet una cassa della base, compare qui con il suo disegno e il suo suono.{0}"
+  "it": "I nomi vengono dalla scheda Cabinet: se hai scritto in un cabinet un corpo dell’archivio, compare qui con il suo disegno e il suo suono.{0}"
  },
  "Os valores lidos não cabem na {0}. Confira a versão escolhida no topo antes de salvar.": {
   "en": "The values read don't fit the {0}. Check the version chosen at the top before saving.",
@@ -1467,17 +1467,17 @@
  "Para chegar mais perto, grave o corpo “Auditório Moderno” da Base de violões (aba Gabinetes) num gabinete e use-o neste timbre.": {
   "en": "To get closer, write the “Modern Auditorium” body from the acoustic guitar base (Cabinets tab) into a cabinet and use it on this tone.",
   "es": "Para acercarte más, graba el cuerpo “Auditorio Moderno” de la base de guitarras acústicas (pestaña Gabinetes) en un gabinete y úsalo en este tono.",
-  "it": "Per avvicinarti, scrivi il corpo “Auditorium Moderno” delle Basi di chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
+  "it": "Per avvicinarti, scrivi il corpo “Auditorium Moderno” dell’Archivio chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
  },
  "Para chegar mais perto, grave o corpo “Dread Mogno” da Base de violões (aba Gabinetes) num gabinete e use-o neste timbre.": {
   "en": "To get closer, write the “Mahogany Dread” body from the acoustic guitar base (Cabinets tab) into a cabinet and use it on this tone.",
   "es": "Para acercarte más, graba el cuerpo “Dread Caoba” de la base de guitarras acústicas (pestaña Gabinetes) en un gabinete y úsalo en este tono.",
-  "it": "Per avvicinarti, scrivi il corpo “Dread Mogano” delle Basi di chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
+  "it": "Per avvicinarti, scrivi il corpo “Dread Mogno” dell’Archivio chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
  },
  "Para chegar mais perto, grave o corpo “Palco Cutaway” da Base de violões (aba Gabinetes) num gabinete e use-o neste timbre.": {
   "en": "To get closer, write the “Stage Cutaway” body from the acoustic guitar base (Cabinets tab) into a cabinet and use it on this tone.",
   "es": "Para acercarte más, graba el cuerpo “Escenario Cutaway” de la base de guitarras acústicas (pestaña Gabinetes) en un gabinete y úsalo en este tono.",
-  "it": "Per avvicinarti, scrivi il corpo “Palco Cutaway” delle Basi di chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
+  "it": "Per avvicinarti, scrivi il corpo “Palco Cutaway” dell’Archivio chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
  },
  "Para não perder essa IR, o app guarda a de agora como o original deste gabinete antes de gravar. O original antigo fica no arquivo “Baixar os originais”.": {
   "en": "So you don't lose this IR, the app saves the current one as this cabinet's original before writing. The old original stays in the “Download originals” file.",
@@ -1507,7 +1507,7 @@
  "Pedal MIDI de pé: {0}": {
   "en": "MIDI foot pedal: {0}",
   "es": "Pedal MIDI de pie: {0}",
-  "it": "Pedale MIDI a pedana: {0}"
+  "it": "Controller MIDI a pedale: {0}"
  },
  "Pedal Volume": {
   "en": "Pedal Volume",
@@ -1902,7 +1902,7 @@
  "Toque o CLICK e pise uma nota curta junto com um clique.": {
   "en": "Press CLICK and play a short note along with the click.",
   "es": "Pulsa CLICK y toca una nota corta junto con el clic.",
-  "it": "Suona il CLICK e suona una nota corta insieme a un clic."
+  "it": "Avvia il CLICK e suona una nota corta insieme a un clic."
  },
  "Treble booster dos anos 60: realça o agudo e empurra o amp para o crunch.": {
   "en": "60s treble booster: lifts the treble and pushes the amp into crunch.",

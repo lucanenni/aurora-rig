@@ -487,7 +487,7 @@
  "corpo do violão (IR)": {
   "en": "acoustic guitar body (IR)",
   "es": "cuerpo de guitarra acústica (IR)",
-  "it": "cassa della chitarra (IR)"
+  "it": "cassa della chitarra acustica (IR)"
  },
  "Corpo gigante: grave que preenche a sala e brilho de cordas. Batida forte de country e sertanejo.": {
   "en": "Giant body: deep low end that fills the room and string sparkle. Hard country and sertanejo strumming.",
@@ -622,7 +622,7 @@
  "Dread Mogno": {
   "en": "Dread Mogno",
   "es": "Dread Mogno",
-  "it": "Dread Mogano"
+  "it": "Dread Mogno"
  },
  "Drive dinâmico que responde ao volume da guitarra.": {
   "en": "Dynamic drive that responds to your guitar's volume.",
@@ -1002,7 +1002,7 @@
  "Ligue no USB: o app conecta sozinho": {
   "en": "Plug in the USB: the app connects by itself",
   "es": "Conecta el USB: la app se conecta sola",
-  "it": "Collega l’USB: l’app si connette da sola"
+  "it": "Collega il cavo USB: l’app si connette da sola"
  },
  "Limpar busca e filtro": {
   "en": "Clear search and filter",
@@ -1107,7 +1107,7 @@
  "Monte o seu palco": {
   "en": "Build your stage",
   "es": "Arma tu escenario",
-  "it": "Costruisci il tuo palco"
+  "it": "Allestisci il tuo palco"
  },
  "Mostra o que muda e põe no editor; só vai para o pedal com “Salvar no pedal”": {
   "en": "Shows what changes and puts it in the editor; it only goes to the pedal with “Save to pedal”",
@@ -1202,7 +1202,7 @@
  "no Palco).": {
   "en": "in Stage).",
   "es": "en Escenario).",
-  "it": "in Palco)."
+  "it": "nella scheda Palco)."
  },
  "no pedal": {
   "en": "on the pedal",
@@ -1307,7 +1307,7 @@
  "O som atual do Preset {0}": {
   "en": "Current sound of Preset {0}",
   "es": "El sonido actual del Preset {0}",
-  "it": "Suono attuale del Preset {0}"
+  "it": "Il suono attuale del Preset {0}"
  },
  "O take chegou ao limite de {0} s e foi guardado.": {
   "en": "The take hit the {0} s limit and was saved.",
@@ -1327,7 +1327,7 @@
  "Ombro Caído": {
   "en": "Ombro Caído",
   "es": "Ombro Caído",
-  "it": "Spalle spioventi"
+  "it": "Ombro Caído"
  },
  "Open G": {
   "en": "Open G",
@@ -1412,22 +1412,22 @@
  "Para chegar mais perto, grave o corpo “Clássico de Nylon” da Base de violões (aba Gabinetes) num gabinete e use-o neste timbre.": {
   "en": "To get closer, record the “Nylon Classical” body from the Acoustic body library (Cabinets tab) to a cabinet and use it in this tone.",
   "es": "Para acercarte más, graba el cuerpo “Clásico de Nylon” de la Base de guitarras acústicas (pestaña Gabinetes) en un gabinete y úsalo en este tono.",
-  "it": "Per avvicinarti, scrivi il corpo “Classica in nylon” delle Basi di chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
+  "it": "Per avvicinarti, scrivi il corpo “Classica in nylon” dell’Archivio chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
  },
  "Para chegar mais perto, grave o corpo “Folk OM” da Base de violões (aba Gabinetes) num gabinete e use-o neste timbre.": {
   "en": "To get closer, record the “Folk OM” body from the Acoustic body library (Cabinets tab) to a cabinet and use it in this tone.",
   "es": "Para acercarte más, graba el cuerpo “Folk OM” de la Base de guitarras acústicas (pestaña Gabinetes) en un gabinete y úsalo en este tono.",
-  "it": "Per avvicinarti, scrivi il corpo “Folk OM” delle Basi di chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
+  "it": "Per avvicinarti, scrivi il corpo “Folk OM” dell’Archivio chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
  },
  "Para chegar mais perto, grave o corpo “Ombro Caído” da Base de violões (aba Gabinetes) num gabinete e use-o neste timbre.": {
   "en": "To get closer, record the “Ombro Caído” body from the Acoustic body library (Cabinets tab) to a cabinet and use it in this tone.",
   "es": "Para acercarte más, graba el cuerpo “Ombro Caído” de la Base de guitarras acústicas (pestaña Gabinetes) en un gabinete y úsalo en este tono.",
-  "it": "Per avvicinarti, scrivi il corpo “Spalle spioventi” delle Basi di chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
+  "it": "Per avvicinarti, scrivi il corpo “Ombro Caído” dell’Archivio chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
  },
  "Para chegar mais perto, grave o corpo “Viola Caipira” da Base de violões (aba Gabinetes) num gabinete e use-o neste timbre.": {
   "en": "To get closer, record the “Viola Caipira” body from the Acoustic body library (Cabinets tab) to a cabinet and use it in this tone.",
   "es": "Para acercarte más, graba el cuerpo “Viola Caipira” de la Base de guitarras acústicas (pestaña Gabinetes) en un gabinete y úsalo en este tono.",
-  "it": "Per avvicinarti, scrivi il corpo “Viola Caipira” delle Basi di chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
+  "it": "Per avvicinarti, scrivi il corpo “Viola Caipira” dell’Archivio chitarre acustiche (scheda Cabinet) in un cabinet e usalo in questo suono."
  },
  "PARADO": {
   "en": "STOPPED",
@@ -1467,7 +1467,7 @@
  "Pedal MIDI de pé": {
   "en": "MIDI foot pedal",
   "es": "Pedal MIDI de pie",
-  "it": "Pedale MIDI a pedana"
+  "it": "Controller MIDI a pedale"
  },
  "Pedal não conectado.": {
   "en": "Pedal not connected.",
@@ -1572,7 +1572,7 @@
  "Quente e amadeirado, agudo redondo. Perfeito para acompanhar voz sem brigar com ela.": {
   "en": "Warm and woody, round highs. Perfect for accompanying vocals without fighting them.",
   "es": "Cálida y amaderada, agudos redondos. Perfecta para acompañar la voz sin pelear con ella.",
-  "it": "Caldo e legnoso, alti rotondi. Perfetto per accompagnare la voce senza litigarci."
+  "it": "Caldo e legnoso, alti rotondi. Perfetto per accompagnare la voce senza coprirla."
  },
  "Refazer (⌘⇧Z)": {
   "en": "Redo (⌘⇧Z)",
@@ -1812,7 +1812,7 @@
  "Tirar a chave de {0}": {
   "en": "Remove the key from {0}",
   "es": "Quitar la tecla de {0}",
-  "it": "Togli il tasto da {0}"
+  "it": "Togli il tasto assegnato a {0}"
  },
  "Tocando {0} no pedal, sem gravar. Girar o IR CAB ou voltar volta ao gabinete gravado.": {
   "en": "Playing {0} on the pedal, without recording. Turning IR CAB or going back returns to the recorded cabinet.",
@@ -1822,7 +1822,7 @@
  "Tocar o CLICK": {
   "en": "Play the CLICK",
   "es": "Tocar el CLICK",
-  "it": "Suona il CLICK"
+  "it": "Avvia il CLICK"
  },
  "TONE": {
   "en": "TONE",
@@ -1967,12 +1967,12 @@
  "Voltar": {
   "en": "Back",
   "es": "Volver",
-  "it": "Torna"
+  "it": "Indietro"
  },
  "Voltou ao que está gravado no pedal.": {
   "en": "Back to what's recorded on the pedal.",
   "es": "Volvió a lo que está grabado en el pedal.",
-  "it": "Ripristinato quanto memorizzato sul pedale."
+  "it": "Ripristinato il contenuto salvato sul pedale."
  },
  "Wah": {
   "en": "Wah",

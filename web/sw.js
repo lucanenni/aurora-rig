@@ -6,7 +6,7 @@ const CACHE = "aurora-rig-v1";
 // (inclusive os módulos que só carregam depois, como o idioma e o relógio do metrônomo). O teste confere a lista.
 const FILES = [
   "./", "index.html", "app.css", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
-  "app.js", "cablib.js", "capture.js", "delaysync.js", "footctl.js", "i18n.js", "ir.js", "looper.js", "match.js", "metro-timer.js",
+  "app.js", "cablib.js", "capture.js", "deck.js", "delaysync.js", "footctl.js", "i18n.js", "ir.js", "looper.js", "match.js", "metro-timer.js",
   "metronome.js", "midi.js", "nam.js", "nam-worker.js", "pad.js", "pitch.js", "pitch-worklet.js", "presets.js", "protocol.js", "recorder.js", "setlist.js", "share.js", "tuner.js", "update.js",
   "version.js", "i18n/en.js", "i18n/es.js", "i18n/it.js",
 ];

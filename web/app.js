@@ -17,6 +17,7 @@ import * as PIT from "./pitch.js";
 import { shareMessage, decodePreset } from "./share.js";
 import { FootCtl, sigOk, sigName, resolveAction, ACTIONS as FOOT_ACTIONS } from "./footctl.js";
 import { VERSION } from "./version.js";
+import { stomp, withoutHand, cleanHand } from "./deck.js";
 import { normalizeStage, songStep, songInfo, SONG_MAX } from "./setlist.js";
 import { checkLatest, newer, CHECK_EVERY, RELEASES_PAGE } from "./update.js";
 
@@ -384,11 +385,12 @@ function updateDirty() {
 }
 const snapshot = () => JSON.parse(JSON.stringify(state.edit));
 
-// Desfazer/refazer (Ctrl+Z, Ctrl+Y): cada passo é um retrato dos 3 presets. Mudanças seguidas com menos de
+// Desfazer/refazer (Ctrl+Z, Ctrl+Y): cada passo é um retrato dos 3 presets e da pedaleira montada desta versão. Mudanças seguidas com menos de
 // 600 ms entre elas (arrastar um knob, girar a roda) viram um passo só.
+const undoShot = () => ({ edit: snapshot(), deck: deckAll()[state.model] ?? {} });
 const undo = { past: [], future: [], base: null, at: 0, quiet: false };
 function undoTrack() {
-  const cur = snapshot();
+  const cur = undoShot();
   if (!undo.quiet && undo.base && JSON.stringify(cur) !== JSON.stringify(undo.base)) {
     const now = Date.now();
     if (now - undo.at > 600 || !undo.past.length) { undo.past.push(undo.base); if (undo.past.length > 100) undo.past.shift(); }
@@ -399,7 +401,7 @@ function undoTrack() {
   refreshUndo();
 }
 const undoBreak = () => (undo.at = 0); // a próxima mudança abre um passo novo
-function undoReset() { undo.past = []; undo.future = []; undo.at = 0; undo.base = snapshot(); refreshUndo(); }
+function undoReset() { undo.past = []; undo.future = []; undo.at = 0; undo.base = undoShot(); refreshUndo(); }
 function refreshUndo() {
   const u = $("#btnUndo"), r = $("#btnRedo");
   if (u) u.disabled = !undo.past.length;
@@ -409,9 +411,12 @@ function refreshUndo() {
 function undoStep(dir) {
   const from = dir < 0 ? undo.past : undo.future, to = dir < 0 ? undo.future : undo.past;
   if (!from.length) { toast(dir < 0 ? "Nada para desfazer." : "Nada para refazer."); return; }
-  const cur = snapshot(), snap = from.pop();
+  const cur = undoShot(), { edit: snap, deck } = from.pop();
   to.push(cur);
-  const changed = P.SLOTS.filter((s) => P.PARAMS.some((n) => cur[s][n] !== snap[s][n]));
+  const changed = P.SLOTS.filter((s) => P.PARAMS.some((n) => cur.edit[s][n] !== snap[s][n]));
+  const all = deckAll();
+  all[state.model] = deck;
+  store.set("deck", all);
   undo.quiet = true;
   try { restoreSnapshot(snap); } finally { undo.quiet = false; }
   undo.at = 0;
@@ -1342,12 +1347,13 @@ $("#btnCopy").addEventListener("click", async () => {
   undoBreak();
   applyParams(to, a);
   if (v === "swap") applyParams(from, b);
-  undoBreak();
   if (withDeck) {
     const da = deckAll()[model]?.[from] ?? {}, db = deckAll()[model]?.[to] ?? {};
     deckStore(JSON.parse(JSON.stringify(da)), to, model);
     if (v === "swap") deckStore(JSON.parse(JSON.stringify(db)), from, model);
+    undoTrack(); // a pedaleira entra no mesmo passo dos valores
   }
+  undoBreak();
   state.slot = to;
   renderAll();
   toast(v === "copy" ? `Preset ${from} copiado para o ${to}. Salve no pedal para manter.` : `Presets ${from} e ${to} trocados de lugar. Salve no pedal para manter.`, {
@@ -1569,6 +1575,7 @@ async function importAppData(d) {
     for (const sl of P.SLOTS) if (slots[sl] && typeof slots[sl] === "object" && deckEmptyAny(deck[model]?.[sl])) (deck[model] ??= {})[sl] = cleanDeckSlot(slots[sl]);
   }
   store.set("deck", deck);
+  undo.base = undoShot(); // importar não é passo do Ctrl+Z
   const stIn = x.stage && typeof x.stage === "object" && !Array.isArray(x.stage) ? x.stage : {};
   const stAll = stageAll();
   for (const [model, st] of Object.entries(stIn)) {
@@ -1588,8 +1595,9 @@ function cleanDeckSlot(d) {
   if (cab >= 1 && cab <= 8) out.cab = cab;
   for (const roles of Object.values(DECK_ROLES)) for (const r of roles) {
     const v = d[r.id];
-    if (v && typeof v.id === "string" && classicById(v.id)) out[r.id] = { id: v.id, on: v.on !== false };
+    if (v && typeof v.id === "string" && classicById(v.id)) out[r.id] = { id: v.id, on: v.on !== false, ...cleanHand(v.hand, P.PARAMS) };
   }
+  if (Object.keys(out).length) Object.assign(out, cleanHand(d.hand, P.PARAMS));
   return out;
 }
 $("#bkImport").addEventListener("change", async (e) => {
@@ -3255,7 +3263,7 @@ const DECK_ROLES = {
   guitar: [
     { id: "drive", stage: 2, label: "Drive", hint: "boost, drive, distorção ou fuzz", kinds: ["boost", "drive", "fuzz", "dist"], sec: "toneSection", own: ["type", "gain", "tone", "volume"], soft: ["cabinet", "reverb"] },
     { id: "mod", stage: 3, label: "Modulação", hint: "chorus, phaser ou vibe", kinds: ["mod"], sec: "delaySection", own: ["modulation"] },
-    { id: "space", stage: 3, label: "Eco e reverb", hint: "delay e ambiência", kinds: ["space"], sec: "delaySection", own: ["time", "feedback", "mix", "reverb"] },
+    { id: "space", stage: 3, label: "Eco e reverb", hint: "delay e ambiência", kinds: ["space"], sec: "delaySection", own: ["time", "feedback", "mix", "reverb"], wet: "irSection" },
   ],
   bass: [
     { id: "comp", stage: 1, label: "Compressor", hint: "compressão", kinds: ["comp"], sec: "toneSection", own: ["time"], soft: ["type", "gain", "tone", "modulation", "volume", "cabinet"] },
@@ -3276,7 +3284,8 @@ function deckStore(d, slot = state.slot, model = state.model) {
   store.set("deck", all);
 }
 const roleOf = (c) => DECK_ROLES[state.model].find((r) => r.kinds.includes(c.kind));
-const deckEmpty = (d) => !d.cab && !DECK_ROLES[state.model].some((r) => d[r.id]);
+const deckHasPedal = (d) => DECK_ROLES[state.model].some((r) => d[r.id] && classicById(d[r.id].id));
+const deckEmpty = (d) => !d.cab && !deckHasPedal(d);
 
 // A pedaleira → bytes do preset.
 function deckParams(d) {
@@ -3299,6 +3308,9 @@ function deckParams(d) {
   out.delaySection = live.some((x) => x.r.sec === "delaySection") ? 1 : 0;
   return out;
 }
+
+// O que "aplicar a pedaleira" deixa no preset: só com o gabinete escolhido, sem pedal, o resto do timbre fica como está.
+const deckTarget = (d, cur) => (deckHasPedal(d) ? deckParams(d) : { ...cur, cabinet: d.cab || cur.cabinet, irSection: d.cab ? 1 : cur.irSection });
 
 function cabInfo(n) {
   const s = irStore()[n];
@@ -3379,7 +3391,7 @@ function renderDeck() {
   }
   // a pedaleira está tocando? (se os knobs mudaram depois, avisa e oferece aplicar de novo)
   const empty = deckEmpty(d);
-  const synced = !empty && sameParams(state.edit[state.slot], deckParams(d));
+  const synced = !empty && sameParams(state.edit[state.slot], deckTarget(d, state.edit[state.slot]));
   $("#deckState").textContent = empty ? "" : synced ? `● tocando no Preset ${state.slot}` : `O Preset ${state.slot} mudou depois`;
   $("#deckState").classList.toggle("warn", !empty && !synced);
   $("#deckReapply").hidden = empty || synced;
@@ -3387,11 +3399,13 @@ function renderDeck() {
 }
 
 // Toda mudança na tábua vai ao pedal na hora, com Desfazer.
-function deckApply(d, msg) {
+// params: quando a mudança não refaz o preset inteiro (gabinete). Refazendo tudo, os ajustes guardados nos pedais saem.
+function deckApply(d, msg, params) {
   const before = snapshot(), prev = deckOf();
+  if (!params) { params = deckParams(d); d = withoutHand(d); }
   deckStore(d);
   const slot = state.slot;
-  applyParams(slot, deckParams(d));
+  applyParams(slot, params);
   const where = state.client?.connected ? "" : " Conecte e salve para levar ao pedal.";
   toast(`${msg}${where}`, { kind: "ok", action: { label: "Desfazer", run: ((sl, md) => () => { deckStore(prev, sl, md); restoreSnapshot(before); })(state.slot, state.model) } });
 }
@@ -3450,8 +3464,12 @@ async function deckPickCab() {
   const dlg = await ask("Escolher gabinete", html, "Usar este");
   if (!dlg) return;
   const n = +($("input[name=dcab]:checked", dlg)?.value ?? 0);
-  if (n === (d.cab || 0)) return;
-  deckApply({ ...d, cab: n }, n ? `Gabinete ${n} na pedaleira do Preset ${state.slot}.` : "Gabinete automático (o do drive).");
+  // só o gabinete muda: amp, drive, delay e o que foi girado à mão ficam como estão
+  const cur = state.edit[state.slot], params = { ...cur, cabinet: n || sugg, irSection: 1 };
+  if (n === (d.cab || 0) && sameParams(cur, params)) return;
+  const next = { ...d };
+  if (n) next.cab = n; else delete next.cab;
+  deckApply(next, n ? `Gabinete ${n} na pedaleira do Preset ${state.slot}.` : "Gabinete automático (o do drive).", params);
 }
 
 $("#deckBoard").addEventListener("click", (e) => {
@@ -3467,21 +3485,21 @@ $("#deckBoard").addEventListener("click", (e) => {
   }
   const foot = e.target.closest("[data-deck-foot]");
   if (foot) {
-    const id = foot.dataset.deckFoot, d = { ...deckOf() }, x = d[id];
-    const on = x.on === false;
-    d[id] = { ...x, on };
-    deckStore(d);
-    applyParams(state.slot, deckParams(d)); // pisar não pede Desfazer: é só pisar de novo
+    const id = foot.dataset.deckFoot, slot = state.slot;
+    const { params, deck } = stomp({ cur: state.edit[slot], prev: deckOf(), id, roles: DECK_ROLES[state.model], calc: deckParams });
+    deckStore(deck);
+    applyParams(slot, params); // pisar não pede Desfazer: é só pisar de novo, e o que foi girado à mão volta junto
     $(`#deckBoard [data-role="${id}"] .mini`)?.classList.add("stomped");
   }
 });
 $("#deckClear").addEventListener("click", () => {
   const before = snapshot(), prev = deckOf();
   deckStore({});
+  undoBreak(); undoTrack();
   renderDeck();
   toast(`Pedaleira do Preset ${state.slot} esvaziada. O som do preset não mudou.`, { action: { label: "Desfazer", run: ((sl, md) => () => { deckStore(prev, sl, md); restoreSnapshot(before); })(state.slot, state.model) } });
 });
-$("#deckReapply").addEventListener("click", () => deckApply(deckOf(), `Pedaleira aplicada de novo no Preset ${state.slot}.`));
+$("#deckReapply").addEventListener("click", () => { const d = deckOf(); deckApply(d, `Pedaleira aplicada de novo no Preset ${state.slot}.`, deckHasPedal(d) ? undefined : deckTarget(d, state.edit[state.slot])); });
 
 // Arrastar da prateleira: a tábua acende o lugar certo para aquele tipo de pedal.
 let dragRole = "";

@@ -3911,7 +3911,7 @@ async function stageAddDialog() {
   const lib = [...userLib().map((x) => ({ ...x, genre: "Meus timbres" })), ...STARTER].filter((x) => x.model === state.model);
   const groups = {};
   lib.forEach((x, i) => (groups[x.genre || "Outros"] ??= []).push([i, x]));
-  const opts = Object.entries(groups).map(([g, l]) => `<optgroup label="${esc(g)}">${l.map(([i, x]) => `<option value="${i}">${esc(x.name)} · ${esc(M.amps[x.params.type]?.[0] ?? "")}</option>`).join("")}</optgroup>`).join("");
+  const opts = Object.entries(groups).map(([g, l]) => `<optgroup label="${esc(g)}">${l.map(([i, x]) => `<option value="${i}">${[x.name, M.amps[x.params.type]?.[0]].filter(Boolean).map(esc).join(" · ")}</option>`).join("")}</optgroup>`).join("");
   const d = await ask("Adicionar cena", `<fieldset class="radios"><legend class="sr-only">De onde vem a cena</legend>
       <label><input type="radio" name="scSrc" value="cur" checked> O som atual do Preset ${state.slot}</label>
       <label><input type="radio" name="scSrc" value="lib"> Um timbre da biblioteca</label></fieldset>
